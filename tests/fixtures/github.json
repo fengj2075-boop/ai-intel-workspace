@@ -1,0 +1,1 @@
+{"url": "https://api.github.com/repos/openai/openai-python", "utc": "2026-12-21T13:38:25+00:00", "result": "PASS", "http": 200, "type": "application/json", "quota": {"x-ratelimit-limit": "60", "x-ratelimit-remaining": "58", "x-ratelimit-reset": "1797863903"}, "full_name": "openai/openai-python", "stargazers_count": 32428, "forks_count": 5261, "updated_at": "2026-12-21T11:38:52Z"}

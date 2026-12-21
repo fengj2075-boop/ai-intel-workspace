@@ -1,0 +1,40 @@
+{
+  "commit": "9a2f1d73b1509c87d73a45f1b939018173602a0b",
+  "event": "push",
+  "run": {
+    "id": 50810398023,
+    "name": "Phase 0 smoke",
+    "status": "completed",
+    "conclusion": "success"
+  },
+  "job": {
+    "id": 156806748678,
+    "name": "smoke",
+    "status": "completed",
+    "conclusion": "success",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Verify runner",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      }
+    ]
+  },
+  "log_excerpt": [
+    "2026-12-21T13:24:02.8682267Z Python 3.14.4",
+    "2026-12-21T13:24:02.8683075Z phase0 runner OK"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "url": "https://api.github.com/repos/openai/openai-python",
+  "http": 403,
+  "quota": {
+    "x-ratelimit-remaining": "0"
+  },
+  "error": "API rate limit exceeded",
+  "rate_limit_probe": {
+    "url": "https://api.github.com/rate_limit",
+    "http": 200,
+    "core": {
+      "limit": 60,
+      "remaining": 0,
+      "reset": 1797860302,
+      "used": 60
+    }
+  }
+}

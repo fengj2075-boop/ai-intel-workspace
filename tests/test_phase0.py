@@ -84,3 +84,43 @@ def test_all_fixtures_are_safe():
         raw = path.read_bytes()
         assert not check_secrets.unsafe(path.name, raw)
         assert not {'headers', 'body', 'request', 'api_key'} & set(json.loads(raw))
+
+
+def test_gemini_evidence_matches_outcome():
+    data = sample('gemini')
+    assert data['model'] == probe.MODEL
+    assert data['url'] == probe.GOOGLE
+    if data['result'] == 'PASS':
+        assert data['http'] == 200 and data['ok_text']
+    else:
+        assert data['result'] == 'FAIL' and data['error']
+
+
+def test_runner_evidence():
+    proof = sample('actions')
+    assert proof['run']['conclusion'] == proof['job']['conclusion'] == 'success'
+    assert any(line.endswith(' phase0 runner OK') for line in proof['log_excerpt'])
+
+
+def test_no_secret_config_in_git():
+    assert probe.ROOT.joinpath('.gitignore').is_file()
+    rules = (probe.ROOT / '.gitignore').read_text().splitlines()
+    assert {'.env', '.cache/'} <= set(rules)
+
+
+def test_rate_limit_diagnostic():
+    data = sample('github-first')
+    assert data['http'] == 403
+    assert data['quota']['x-ratelimit-remaining'] == '0'
+    assert data['rate_limit_probe']['core']['remaining'] == 0
+
+
+@pytest.mark.parametrize('label,kind', [('github', 'repo'), ('release', 'release')])
+def test_public_api_evidence(label, kind):
+    record = sample(label)
+    assert record['url'] == dict((n, url) for n, url, _ in probe.jobs())[label]
+    if record['result'] == 'PASS':
+        assert record['http'] == 200 and probe.valid(kind, record)
+        assert record['quota']['x-ratelimit-remaining'].isdigit()
+    else:
+        assert record['result'] == 'FAIL' and record['error']
