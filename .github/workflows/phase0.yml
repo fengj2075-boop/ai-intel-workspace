@@ -1,0 +1,16 @@
+name: Phase 0 smoke
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/phase0.yml']
+permissions: {}
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Verify runner
+        run: |
+          python3 --version
+          echo "phase0 runner OK"

@@ -1,0 +1,4 @@
+id,name,kind,url,feed_url,source_type,enabled,note
+yt-openai,OpenAI,youtube,https://www.youtube.com/channel/UCXZCJLdBC09xxGZ6gcdrc6A,https://www.youtube.com/feeds/videos.xml?channel_id=UCXZCJLdBC09xxGZ6gcdrc6A,官方发布,false,阶段0示例
+blog-openai,OpenAI News,blog,https://openai.com/news/,https://openai.com/news/rss.xml,官方发布,false,阶段0示例
+repo-openai,openai/openai-python,github_repo,https://github.com/openai/openai-python,,官方发布,false,阶段0示例

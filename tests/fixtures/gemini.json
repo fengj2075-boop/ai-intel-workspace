@@ -1,0 +1,1 @@
+{"url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent", "utc": "2026-12-21T13:19:05+00:00", "model": "gemini-3.1-flash-lite", "result": "FAIL", "http": 400, "type": "application/json", "quota": {}, "error": "INVALID_ARGUMENT", "reasons": []}
