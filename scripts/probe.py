@@ -14,7 +14,9 @@ ROOT = Path(__file__).resolve().parents[1]
 FIX = ROOT / 'tests' / 'fixtures'
 MODEL = 'gemini-3.1-flash-lite'
 GITHUB = 'https://api.github.com/repos/openai/openai-python'
-GOOGLE = 'https://generativelanguage.googleapis.com/v1beta/models/' + MODEL + ':generateContent'
+MODEL_BASE = 'https://generativelanguage.googleapis.com/v1beta/models'
+MODELS = MODEL_BASE + '?pageSize=1000'
+GOOGLE = MODEL_BASE + '/' + MODEL + ':generateContent'
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -24,6 +26,22 @@ class NoRedirect(HTTPRedirectHandler):
 
 def select(data, names):
     return {k: data[k] for k in names.split() if k in data}
+
+
+def google_error(err, key):
+    """Keep diagnostics, never provider metadata, credentials or project IDs."""
+    def clean(value):
+        if not isinstance(value, str):
+            return None
+        text = value.replace(key, '[REDACTED]') if key else value
+        text = re.sub(r'https?://\S+|projects/[\w.-]+|\b\d{7,}\b|[\w.-]+@[\w.-]+', '[REDACTED]', text)
+        text = re.sub(r'(?i)(?:AIza|AQ\.|ghp_|github_pat_|sk-)[\w.-]+|[\w-]{35,}', '[REDACTED]', text)
+        return text[:500]
+
+    details = (err.get('details') or []) + (err.get('errors') or [])
+    reasons = [clean(d.get('reason')) for d in [err, *details] if isinstance(d, dict) and d.get('reason')]
+    return {'status': clean(err.get('status')), 'message': clean(err.get('message')),
+            'reason': reasons[0] if reasons else None}
 
 
 def feed(body):
@@ -61,6 +79,12 @@ def decode(kind, body):
     if kind == 'feed':
         return feed(body)
     doc = json.loads(body)
+    if kind == 'models':
+        models = doc.get('models', [])
+        match = next((m for m in models if m.get('name') == 'models/' + MODEL), {})
+        return {'count': len(models), 'more_pages': bool(doc.get('nextPageToken')),
+                'name': match.get('name'),
+                'generateContent': 'generateContent' in match.get('supportedGenerationMethods', [])}
     if kind == 'repo':
         return select(doc, 'full_name stargazers_count forks_count updated_at')
     if kind == 'release':
@@ -81,17 +105,19 @@ def check(url, kind):
     out = {'url': url, 'utc': dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')}
     headers = {'User-Agent': 'ai-intel-workspace/0.1'}
     payload = None
-    if kind == 'gemini':
+    if kind in ('gemini', 'models'):
         out['model'] = MODEL
         key = os.environ.get('GEMINI_API_KEY', '').strip()
         if not key:
             return dict(out, error='missing GEMINI_API_KEY', result='SKIP')
-        if url != GOOGLE:
+        if url != {'gemini': GOOGLE, 'models': MODELS}[kind]:
             raise ValueError('unexpected destination')
         headers['x-goog-api-key'] = key
+    if kind == 'gemini':
+        headers['Content-Type'] = 'application/json'
         payload = json.dumps({'contents': [{'parts': [{'text': 'Reply only OK'}]}],
                               'generationConfig': {'maxOutputTokens': 16}}).encode()
-    opener = build_opener(NoRedirect) if payload else build_opener()
+    opener = build_opener(NoRedirect) if 'x-goog-api-key' in headers else build_opener()
     out['result'] = 'FAIL'
     try:
         try:
@@ -101,17 +127,14 @@ def check(url, kind):
         with response as r:
             out['http'] = r.code
             out['type'] = r.headers.get_content_type()
-            if kind in ('repo', 'release', 'gemini'):
+            if kind in ('repo', 'release', 'gemini', 'models'):
                 out['quota'] = {k.lower(): v for k, v in r.headers.items()
                                 if k.lower() in ('x-ratelimit-remaining', 'x-ratelimit-limit',
                                                  'x-ratelimit-reset', 'retry-after') and v.isdigit()}
             if r.code != 200:
-                if kind == 'gemini':
+                if kind in ('gemini', 'models'):
                     err = json.loads(r.read(65536)).get('error', {})
-                    out['error'] = err.get('status', 'HTTP error')
-                    out['reasons'] = [x['reason'] for x in err.get('details', []) if 'reason' in x]
-                    if 'location' in err.get('message','').lower():
-                        out['location_restriction'] = True
+                    out['error'] = google_error(err, key)
                 elif out.get('quota', {}).get('x-ratelimit-remaining') == '0':
                     out['error'] = 'rate limit exhausted'
                 else:
@@ -140,6 +163,8 @@ def check(url, kind):
 
 
 def valid(kind, out):
+    if kind == 'models':
+        return out['name'] == 'models/' + MODEL and out['generateContent']
     if kind == 'page':
         return out.get('html')
     if kind == 'feed':
@@ -160,6 +185,7 @@ def jobs():
     yield 'deepmind', 'https://deepmind.google/blog/rss.xml', 'feed'
     yield 'github', GITHUB, 'repo'
     yield 'release', GITHUB + '/releases/latest', 'release'
+    yield 'models', MODELS, 'models'
     yield 'gemini', GOOGLE, 'gemini'
 
 
@@ -168,17 +194,25 @@ def main(args):
     if not args or set(args) - {task[0] for task in tasks}:
         raise SystemExit('Specify probe names: ' + ' '.join(t[0] for t in tasks))
     failed = False
+    if 'gemini' in args and 'models' not in args:
+        args = [*args, 'models']
+    confirmed = False
     for name, url, kind in tasks:
         if name not in args:
             continue
+        if kind == 'gemini' and not confirmed:
+            print('gemini SKIP: model not confirmed')
+            continue
         result = check(url, kind)
+        if kind == 'models':
+            confirmed = result['result'] == 'PASS'
         failed |= result['result'] != 'PASS'
         line = json.dumps(result, ensure_ascii=True)
         if os.environ.get('GEMINI_API_KEY') and os.environ['GEMINI_API_KEY'] in line:
             raise SystemExit('blocked sensitive response')
         print(name, line, flush=True)
         if result['result'] != 'SKIP':
-            (FIX / (name + '.json')).write_text(line + '\n', encoding='utf-8')
+            (FIX / (name + '.json')).write_text(line + '\n', encoding='utf-8', newline='\n')
     return int(failed)
 
 

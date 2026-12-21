@@ -124,3 +124,66 @@ def test_public_api_evidence(label, kind):
         assert record['quota']['x-ratelimit-remaining'].isdigit()
     else:
         assert record['result'] == 'FAIL' and record['error']
+
+
+def test_model_listing_and_400_control():
+    assert probe.valid('models', sample('models'))
+    assert not probe.valid('models', probe.decode('models', '{"models":[]}'))
+    control = sample('gemini-400')
+    assert control['http'] == 400
+    assert 'Cannot bind query parameter' in control['error']['message']
+    assert control['error']['reason'] is None
+
+
+def test_gemini_headers_and_order(monkeypatch, tmp_path):
+    from email.message import Message
+    from io import BytesIO
+    calls = []
+    key = 'offline'
+    monkeypatch.setenv('GEMINI_API_KEY', key)
+    monkeypatch.setattr(probe, 'FIX', tmp_path)
+
+    class Offline:
+        def open(self, req, timeout):
+            calls.append(req.get_method())
+            assert key not in req.full_url
+            assert req.get_header('X-goog-api-key') == key
+            if req.get_method() == 'GET':
+                assert req.full_url == probe.MODELS
+                body = {'models': [{'name': 'models/' + probe.MODEL,
+                                    'supportedGenerationMethods': ['generateContent']}]}
+            else:
+                assert req.full_url == probe.GOOGLE
+                assert req.get_header('Content-type') == 'application/json'
+                assert json.loads(req.data)['contents'][0]['parts'][0]['text'] == 'Reply only OK'
+                body = {'candidates': [{'content': {'parts': [{'text': 'OK'}]}}]}
+            response = BytesIO(json.dumps(body).encode())
+            response.code = 200
+            response.headers = Message()
+            return response
+
+    monkeypatch.setattr(probe, 'build_opener', lambda handler: Offline())
+    assert probe.main(['gemini']) == 0
+    assert calls == ['GET', 'POST']
+    assert all(key not in p.read_text() for p in tmp_path.iterdir())
+
+
+def test_unconfirmed_model_blocks_generation(monkeypatch, tmp_path):
+    monkeypatch.setattr(probe, 'FIX', tmp_path)
+    calls = []
+
+    def unavailable(url, kind):
+        calls.append(kind)
+        return {'result': 'FAIL'}
+
+    monkeypatch.setattr(probe, 'check', unavailable)
+    assert probe.main(['gemini']) == 1
+    assert calls == ['models']
+
+
+def test_google_error_redaction_and_reasons():
+    err = {'message': 'Invalid demo-value for projects/example', 'details': [{'reason': 'BAD_INPUT'}]}
+    result = probe.google_error(err, 'demo-value')
+    assert result['message'] == 'Invalid [REDACTED] for [REDACTED]'
+    assert result['reason'] == 'BAD_INPUT'
+    assert probe.google_error({'errors': [{'reason': 'legacy'}]}, '')['reason'] == 'legacy'

@@ -10,11 +10,20 @@
 - `data/sources.csv` 保存三个公开示例。GitHub 仓库没有订阅地址，留空。
 - `tests/fixtures/` 只存公开响应中的必要字段、统计和错误类别，不存正文、请求头、密钥或完整报错。
 - `web/` 和 `prompts/` 预留给后续阶段。
-- `.github/workflows/phase0.yml` 验证标准 Linux 运行器。只在工作流文件推入 main 或手动触发时执行。无仓库写权限，不读取 Secrets。
+- `.github/workflows/phase0.yml` 使用标准 Linux 运行器。只在工作流文件推入 main 或手动触发时执行。仓库内容只读，不使用 Gemini 密钥。
 
 ## 离线检查
 
-建议使用 Python 3.12。仅测试需要 pytest，环境已有时跳过安装。在仓库根目录执行。
+本地和 Actions 固定使用 **Python 3.12.x**，补丁版本可不同。仓库根目录的 `.python-version` 指定 3.12。只用 pytest 做离线测试，探测脚本只用标准库。Windows 下先用已安装的 Python 3.12 解释器创建虚拟环境。
+
+```powershell
+python --version
+# 只有上面显示 Python 3.12.x 才继续，否则换成 3.12 解释器的完整路径
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+在 Python 3.12 虚拟环境中执行以下命令。文本文件按 `.gitattributes` 统一为 LF，PNG 保留原始二进制数据。
 
 ```sh
 python -m pip install -r requirements.txt
@@ -38,7 +47,7 @@ GitHub 的两次请求均不带认证。剩余额度为零时，等待响应给�
 
 ### Gemini 单次验证
 
-先在 AI Studio 确认当前项目和模型仍有免费额度。只在需要验证时单独执行。请求内容仅为 `Reply only OK`。未配置环境变量时跳过。失败不自动重试。用量与剩余配额分别记录，空配额字段表示响应未提供相应信息。
+先在 AI Studio 确认当前项目和模型仍有免费额度。每次运行先发一次模型列表请求，只有确认目标模型支持 generateContent 才发一次生成请求。可用 `python scripts/probe.py models` 单独检查列表。密钥只通过 x-goog-api-key 请求头发送，生成请求明确指定 application/json。请求内容仅为 `Reply only OK`。未配置环境变量时跳过。失败不自动重试。用量与剩余配额分别记录，空配额字段表示响应未提供相应信息。
 
 已设置进程环境变量 `GEMINI_API_KEY` 时执行 `python scripts/probe.py gemini`。如仅在本机根目录 .env 中保存了单行配置，可在新的 PowerShell 会话执行以下命令。不要打印环境变量或上传 .env。
 
@@ -49,4 +58,4 @@ try { python scripts/probe.py gemini } finally { Remove-Item Env:GEMINI_API_KEY 
 
 ## 运行器验收
 
-打开 [Phase 0 smoke](https://github.com/fengj2075-boop/ai-intel-workspace/actions/workflows/phase0.yml)，查看对应提交的 smoke 任务中 Verify runner 步骤。运行器成功只证明工作流可以执行，不证明云端可以访问订阅源或 Gemini。
+打开 [Phase 0 smoke](https://github.com/fengj2075-boop/ai-intel-workspace/actions/workflows/phase0.yml)，查看对应提交的 Verify runner 和 Offline tests 步骤。工作流验证 Python 3.12、离线样例和密钥检查，不向外部数据源或 Gemini 发出探测请求。
