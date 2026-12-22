@@ -16,9 +16,11 @@ def test_examples_have_public_evidence():
         reader = csv.DictReader(f)
         assert reader.fieldnames == 'id name kind url feed_url source_type enabled note'.split()
         rows = list(reader)
-    assert len(rows) == 3
-    assert {r['kind'] for r in rows} == {'youtube', 'blog', 'github_repo'}
-    for row in rows:
+    # Only the original examples have phase 0 connectivity fixtures.
+    examples = [r for r in rows if r['id'] in ('yt-openai', 'blog-openai', 'repo-openai')]
+    assert len(examples) == 3
+    assert {r['kind'] for r in examples} == {'youtube', 'blog', 'github_repo'}
+    for row in examples:
         for field, suffix in [('url', ''), ('feed_url', '-feed')]:
             if row[field]:
                 proof = sample(row['id'] + suffix)

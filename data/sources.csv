@@ -1,4 +1,15 @@
 id,name,kind,url,feed_url,source_type,enabled,note
-yt-openai,OpenAI,youtube,https://www.youtube.com/channel/UCXZCJLdBC09xxGZ6gcdrc6A,https://www.youtube.com/feeds/videos.xml?channel_id=UCXZCJLdBC09xxGZ6gcdrc6A,官方发布,false,阶段0示例
-blog-openai,OpenAI News,blog,https://openai.com/news/,https://openai.com/news/rss.xml,官方发布,false,阶段0示例
+yt-openai,OpenAI,youtube,https://www.youtube.com/channel/UCXZCJLdBC09xxGZ6gcdrc6A,https://www.youtube.com/feeds/videos.xml?channel_id=UCXZCJLdBC09xxGZ6gcdrc6A,官方发布,true,@OpenAI
+yt-anthropic,Anthropic,youtube,https://www.youtube.com/channel/UCrDwWp7EBBv4NwvScIpBDOA,https://www.youtube.com/feeds/videos.xml?channel_id=UCrDwWp7EBBv4NwvScIpBDOA,官方发布,true,@anthropic-ai
+yt-deepmind,Google DeepMind,youtube,https://www.youtube.com/channel/UCP7jMXSY2xbc3KCAE0MHQ-A,https://www.youtube.com/feeds/videos.xml?channel_id=UCP7jMXSY2xbc3KCAE0MHQ-A,官方发布,true,@GoogleDeepMind
+yt-huggingface,Hugging Face,youtube,https://www.youtube.com/channel/UCHlNU7kIZhRgSbhHvFoy72w,https://www.youtube.com/feeds/videos.xml?channel_id=UCHlNU7kIZhRgSbhHvFoy72w,官方发布,true,@HuggingFace
+yt-karpathy,Andrej Karpathy,youtube,https://www.youtube.com/channel/UCXUPKJO5MZQN11PqgIvyuvQ,https://www.youtube.com/feeds/videos.xml?channel_id=UCXUPKJO5MZQN11PqgIvyuvQ,本人发布,true,@AndrejKarpathy
+yt-two-minute-papers,Two Minute Papers,youtube,https://www.youtube.com/channel/UCbfYPyITQ-7l4upoX8nvctg,https://www.youtube.com/feeds/videos.xml?channel_id=UCbfYPyITQ-7l4upoX8nvctg,媒体转述,true,@TwoMinutePapers
+yt-yannic-kilcher,Yannic Kilcher,youtube,https://www.youtube.com/channel/UCZHmQk67mSJgfCCTn7xBfew,https://www.youtube.com/feeds/videos.xml?channel_id=UCZHmQk67mSJgfCCTn7xBfew,本人发布,true,@YannicKilcher
+yt-ai-explained,AI Explained,youtube,https://www.youtube.com/channel/UCNJ1Ymd5yFuUPtn21xtRbbw,https://www.youtube.com/feeds/videos.xml?channel_id=UCNJ1Ymd5yFuUPtn21xtRbbw,媒体转述,true,@aiexplained-official
+blog-openai,OpenAI News,blog,https://openai.com/news/,https://openai.com/news/rss.xml,官方发布,true,
+blog-deepmind,Google DeepMind,blog,https://deepmind.google/blog/,https://deepmind.google/blog/rss.xml,官方发布,true,
+blog-huggingface,Hugging Face Blog,blog,https://huggingface.co/blog,https://huggingface.co/blog/feed.xml,官方发布,true,
+blog-google-research,Google Research,blog,https://research.google/blog/,https://research.google/blog/rss/,官方发布,true,
+blog-nvidia,NVIDIA Technical Blog,blog,https://developer.nvidia.com/blog/,https://developer.nvidia.com/blog/feed,官方发布,true,
 repo-openai,openai/openai-python,github_repo,https://github.com/openai/openai-python,,官方发布,false,阶段0示例

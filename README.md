@@ -1,13 +1,13 @@
 # AI 情报工作台
 
-当前为阶段 0，只验证运行环境、官方订阅源、GitHub REST API 和 Gemini。三个示例均停用，不代表正式名单。探测程序按参数点名验证示例，不入库、不自动标注、不定时运行。
+当前为阶段 1。手动运行采集脚本，将公开订阅源的新条目写入本地 JSON。尚未启用 AI 标注、事件归并或定时任务。
 
 先读 [仓库规则](AGENTS.md)、[设计方案](docs/design.md) 和 [终版原型](docs/prototype.png)。
 
 ## 目录
 
-- `scripts/` 放连通性探测和提交前检查。运行时只用 Python 3 标准库。
-- `data/sources.csv` 保存三个公开示例。GitHub 仓库没有订阅地址，留空。
+- `scripts/` 放采集、连通性探测和提交前检查。运行时只用 Python 3.12 标准库。
+- `data/sources.csv` 启用 8 个 YouTube 频道和 5 个官方博客。保留阶段 0 的 GitHub 仓库示例并禁用。
 - `tests/fixtures/` 只存公开响应中的必要字段、统计和错误类别，不存正文、请求头、密钥或完整报错。
 - `web/` 和 `prompts/` 预留给后续阶段。
 - `.github/workflows/phase0.yml` 使用标准 Linux 运行器。只在工作流文件推入 main 或手动触发时执行。仓库内容只读，不使用 Gemini 密钥。
@@ -34,9 +34,25 @@ python scripts/check_secrets.py
 
 测试不联网。提交前在暂存后再执行一次检查。发现可疑内容就停止提交，检查器不打印命中的值。正则无法覆盖全部敏感信息，还需人工检查暂存内容。
 
-## 手动摸底
+## 阶段 1 采集
 
-使用有可用 TLS 证书库的 Python 3。每个指定目标请求一次，样例会覆盖同名 JSON，非零退出码表示至少有一项失败或跳过。时间用 UTC。运行前确认 CSV 仍为仓库示例。
+在已激活的 Python 3.12 环境下，从仓库根目录执行以下命令。无需登录、密钥或缓存。
+
+```sh
+python scripts/collect.py
+```
+
+来源表中只有 enabled 为 true 且 kind 为 youtube 或 blog 的行会被请求。频道 ID 已从公开频道页一次性解析，日常只读固定订阅源。要停用某一来源，把 enabled 改为 false。博客域名仅限当前名单，添加新域名须先核对官方出处并更新允许列表。
+
+- 每次加载现有 `data/items.json`，按规范化链接去重后追加。去掉片段和常见跟踪参数，保留视频 ID，按规范化 URL 的 UTF-8 字节计算 SHA-256。首次运行会读取源中当前可见的历史条目。
+- 新条目标为 pending。简介去除 HTML、链接和邮件地址后最多保留 300 个字符；无简介时只用标题。脚本不读取字幕或文章正文。标注阶段应在成功时立即清空 pending_excerpt，采集器也会在保存时清理已标注条目的残留片段。
+- `data/run_log.json` 按 UTC 日期和来源追加，同日运行多次保留多条。控制台 new 是新增数，skipped 是字段缺失或不合规则的条目数，重复项不计入这两个数字。再次运行只在来源有更新时新增。
+- 每个请求超时 20 秒。网络故障、XML 解析失败和可重试的服务器错误最多重试两次，HTTP 429 不重试。任一来源失败会记录错误，继续其他来源，最后以非零状态退出。避免多个进程同时写入同一目录。
+- 每次提交前复核变更并执行 `python scripts/check_secrets.py`。真实采集与离线测试分开，`python -m pytest -q -s tests/test_collect.py::test_broken_feed` 可在临时目录复现损坏地址和正常源并存的情况。
+
+## 阶段 0 手动摸底
+
+使用有可用 TLS 证书库的 Python 3.12。每个指定目标请求一次，样例会覆盖同名 JSON，非零退出码表示至少有一项失败或跳过。时间用 UTC。阶段 1 日常采集不需要执行这些命令。
 
 ```sh
 python scripts/probe.py yt-openai yt-openai-feed blog-openai blog-openai-feed repo-openai deepmind

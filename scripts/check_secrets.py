@@ -6,7 +6,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 RULES = [
     rb'AIza[\w-]{35}|AQ\.[\w.-]{30,}',
-    rb'gh[pousr]_[\w-]{20,}|github_pat_[\w-]{20,}|sk-[\w-]{20,}',
+    # Avoid treating the end of words like "risk-" in article slugs as keys.
+    rb'gh[pousr]_[\w-]{20,}|github_pat_[\w-]{20,}|(?<![A-Za-z0-9])sk-[\w-]{20,}',
     rb'-----BEGIN (?:RSA |OPENSSH |EC )?PRIVATE KEY-----',
     rb'(?i)\b(?:authorization|proxy-authorization|cookie|set-cookie)\s*:\s*\S+',
     rb'(?i)\b(?:api[_-]?key|gemini_api_key|x-goog-api-key|password|token|secret|access_token|github_token)["\x27]?\s*[:=]\s*["\x27]?[\w./+=-]{8,}',
