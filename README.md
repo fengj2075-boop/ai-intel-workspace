@@ -9,7 +9,7 @@
 - `scripts/` 放采集、连通性探测和提交前检查。运行时只用 Python 3.12 标准库。
 - `data/sources.csv` 启用 8 个 YouTube 频道和 5 个官方博客。保留阶段 0 的 GitHub 仓库示例并禁用。
 - `tests/fixtures/` 只存公开响应中的必要字段、统计和错误类别，不存正文、请求头、密钥或完整报错。
-- `web/status.html` 展示标注运行状态，`prompts/label_v1.md` 保存标注规则。
+- `web/status.html` 展示标注运行状态并忽略 merge-offline，`prompts/label_v2.md` 保存当前标注规则。保留 v1 用于历史对照。
 - `.github/workflows/phase0.yml` 使用标准 Linux 运行器。只在工作流文件推入 main 或手动触发时执行。仓库内容只读，不使用 Gemini 密钥。
 
 ## 离线检查
@@ -61,7 +61,9 @@ $env:GEMINI_API_KEY = ([IO.File]::ReadAllText((Join-Path $PWD '.env')).Trim() -s
 try { python scripts/label.py } finally { Remove-Item Env:GEMINI_API_KEY }
 ```
 
-- 一次命令包含标注与归并。使用 gemini-3.1-flash-lite，每轮最多两次标注、一次归并。按发布时间倒序，每批最多 20 条。首批 JSON 或字段无效时整批重试一次，占第二个标注名额。第二批或归并无剩余额度时留待下轮。HTTP 429 停止本轮所有请求。
+- 使用 gemini-3.1-flash-lite，每轮合计最多 6 次请求。按发布时间倒序，最多 4 次常规标注，每次最多 20 条，共最多 80 条。另有 1 次常规归并。标注和归并共用 1 次额外重试，仅用于 JSON 或字段校验失败。额度用完后留待下一轮。HTTP 429 停止本轮所有请求。
+- 请求指定 responseMimeType 为 application/json，responseSchema 限定字段、编号、分数和标注条数。校验失败即使重试成功也会在 run_log.json 留下最多 500 字的脱敏诊断，仅显示结构、允许的字段名和短数字，隐藏自由文本。
+- label_v2 禁止跨条目推测产品类型或用途。每 20 条最多 2 条给 5 分，未满一批最多 1 条。若模型超额，按发布时间保留最新的最高分，其余回落到 4 分并输出调整数。
 - 成功立即清除简介。每批最终失败才累计一次，仍为 pending 时保留片段供下次运行使用，无需 .cache。累计五次或发布超过 14 天即转 failed 并按版权规则删除片段。打开 [运行状态](web/status.html) 查看失败列表，本地双击打开时选择 data/items.json。仅人工决定后续处理。
 - 归并近 7 天的已标注条目，按最早发布时间确定首发。模型提议的组合还须每对标题去除常见虚词后的词集交并比至少 50%，证据不足时各自成事件，双语摘要用作单条事件标题。保留已有确认、选题和跨出窗口的事件。模型失败保留原事件文件。
 - run_log.json 用 label 和 merge 标识任务，new_count 记录成功标注数或新增事件 ID 数。merge-offline 为本次离线修正记录。下次运行自动重新选取 pending，按发布时间排序，积压时可能顺延。

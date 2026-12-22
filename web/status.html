@@ -22,6 +22,7 @@ const counts = document.querySelector('#counts')
 const list = document.querySelector('section')
 const picker = document.querySelector('label')
 function render(rows) {
+  rows = rows.filter(x => x.source_id !== 'merge-offline')
   const failed = rows.filter(x => x.status === 'failed')
   const count = state => rows.filter(x => x.status === state).length
   counts.textContent = `已标注 ${count('labeled')}　待标注 ${count('pending')}　失败 ${failed.length}`

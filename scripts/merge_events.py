@@ -65,8 +65,9 @@ def merge(directory, items, now, client):
     previous = read_array(path)
     eligible = {x['id']: x for x in items if x['status'] == 'labeled'
                 and now - timedelta(days=7) <= datetime.fromisoformat(x['published_at']) <= now}
+    labeled = {x['id'] for x in items if x['status'] == 'labeled'}
     keep = [e for e in previous if e['status'] == '已确认' or e['topic_candidate']
-            or not set(e['item_ids']).issubset(eligible)]
+            or (set(e['item_ids']).issubset(labeled) and not set(e['item_ids']).issubset(eligible))]
     for old in keep:
         for identity in old['item_ids']:
             eligible.pop(identity, None)

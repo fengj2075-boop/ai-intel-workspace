@@ -8,7 +8,7 @@ import pytest
 
 from scripts.collect import read_array, save, utc
 from scripts import label
-from scripts.gemini import Gemini
+from scripts.gemini import Gemini, preview
 
 NOW = datetime(2026, 12, 22, tzinfo=UTC)
 FIX = Path(__file__).parent / 'fixtures' / 'gemini_batches.json'
@@ -37,8 +37,17 @@ def simulate(monkeypatch, tmp_path):
             assert req.get_method() == 'POST' and '?' not in req.full_url
             assert req.get_header('X-goog-api-key') == 'test-value'
             assert req.get_header('Content-type') == 'application/json'
-            text = json.loads(req.data)['contents'][0]['parts'][0]['text']
+            body = json.loads(req.data)
+            config = body['generationConfig']
+            assert config['responseMimeType'] == 'application/json'
+            schema = config['responseSchema']
+            assert schema['type'] == 'ARRAY'
+            assert set(schema['items']['required']) == set(schema['items']['properties'])
+            text = body['contents'][0]['parts'][0]['text']
             rows = json.loads(text.splitlines()[-1])
+            if 'source_type' in rows[0]:
+                assert schema['minItems'] == schema['maxItems'] == len(rows) <= 20
+                assert '不得推测产品类型或用途' in text
             requests.append(rows)
             response = next(answers)
             if isinstance(response, int):
@@ -57,19 +66,22 @@ def simulate(monkeypatch, tmp_path):
 
 
 def test_selection_budget_and_merge(tmp_path, simulate):
-    data = setup_data(tmp_path, 43)
+    data = setup_data(tmp_path, 83)
     data[3]['title'] = data[4]['title'] = 'Sample launch'
     data[-1]['summary_basis'] = 'title'
     save(tmp_path / 'items.json', data)
-    calls, items = simulate('label', 'label', 'merge')
-    assert list(map(len, calls)) == [20, 20, 40]
-    assert calls[0][0]['title'] == '42' and 'description' not in calls[0][0]
+    calls, items = simulate('missing', 'label', 'label', 'label', 'label', 'merge')
+    assert list(map(len, calls)) == [20, 20, 20, 20, 20, 80]
+    assert calls[0] == calls[1]
+    assert calls[0][0]['title'] == '82' and 'description' not in calls[0][0]
+    assert sum(x['relevance'] == 5 for x in items[3:]) == 8
+    assert '模型字段' in read_array(tmp_path / 'run_log.json')[0]['error']
     assert all(i['status'] == 'pending' for i in items[:3])
     assert all(i['status'] == 'labeled' and not i['pending_excerpt']
-               and i['credibility'] == '本人发布' and i['prompt_version'] == 'label_v1'
+               and i['credibility'] == '本人发布' and i['prompt_version'] == 'label_v2'
                and i['labeled_at'].endswith('Z') for i in items[3:])
     events = read_array(tmp_path / 'events.json')
-    assert len(events) == 39 and events[-1]['item_ids'] == ['3', '4']
+    assert len(events) == 79 and events[-1]['item_ids'] == ['3', '4']
     assert events[-1]['first_seen_at'] == items[3]['published_at']
     assert all(e['status'] == '待核实' for e in events)
 
@@ -126,10 +138,44 @@ def test_invalid_last_batch_and_merge_preserve_state(tmp_path, simulate):
     path = tmp_path / 'events.json'
     previous = [dict(status='已确认', item_ids=['old'], event_id='old', first_seen_at=utc(NOW))]
     save(path, previous)
-    calls, items = simulate('label', 'missing', 'broken')
-    assert len(calls) == 3 and items[0]['status'] == 'pending'
+    calls, items = simulate('label', 'missing', 'missing', 'broken')
+    assert len(calls) == 4 and items[0]['status'] == 'pending'
     assert read_array(path) == previous
     assert read_array(tmp_path / 'run_log.json')[-1]['status'] == 'failed'
+
+
+def test_merge_can_use_reserve(tmp_path, simulate):
+    setup_data(tmp_path, 3)
+    calls, rows = simulate('label', 'broken', 'empty')
+    assert calls[1] == calls[2] and len(calls) == 3
+    assert sum(x['relevance'] == 5 for x in rows) == 1
+    assert len(read_array(tmp_path / 'events.json')) == 3
+    assert 'JSON 无效' in read_array(tmp_path / 'run_log.json')[1]['error']
+
+
+def test_pending_relabel_drops_stale_unconfirmed_summary(tmp_path, simulate):
+    setup_data(tmp_path)
+    path = tmp_path / 'events.json'
+    save(path, [dict(status='待核实', topic_candidate=False, item_ids=['0'], event_id='old')])
+    simulate('broken', 'missing')
+    assert read_array(path) == []
+    assert '缺少' in read_array(tmp_path / 'run_log.json')[-2]['error']
+
+
+def test_length_diagnostic_identifies_item_without_body():
+    obj = json.loads(FIX.read_text(encoding='utf8'))['label']
+    row = json.loads(obj['candidates'][0]['content']['parts'][0]['text'])[0]
+    row['summary_zh'] = '文' * 61
+    with pytest.raises(label.FieldError, match='n=1 summary_zh 61 字超过 60'):
+        label.validate([row], [{'source_type': '官方发布'}])
+
+
+def test_redacted_invalid_preview():
+    raw = '{"n":1,"summary_zh":"test-value","private":"me@example.org","url":"https://example.org"}'
+    output = preview(raw * 100, label.FIELDS)
+    assert len(output) == 500 and 'summary_zh' in output
+    assert all(s not in output for s in ['test-value', 'example', 'private', 'https'])
+    assert 'test-value' not in preview('["unterminated test-value', label.FIELDS)
 
 
 @pytest.mark.parametrize('field,value', [('summary_zh', '中'*61), ('summary_en', 'a '*31),

@@ -1,6 +1,7 @@
 """One shared, non-redirecting Gemini client per run."""
 import json
 import os
+import re
 from http.client import HTTPException
 from urllib.error import HTTPError
 from urllib.request import Request, build_opener
@@ -15,6 +16,15 @@ else:
 
 class Failure(Exception):
     """Only fixed, public diagnostics may be recorded."""
+    recorded = False
+
+
+class InvalidResponse(Failure):
+    recorded = True
+
+
+class FieldError(ValueError):
+    """Construct only from local field names and validated integer counts."""
 
 
 def schema(fields):
@@ -26,29 +36,49 @@ def valid_text(value):
     return isinstance(value, str) and bool(value.strip()) and '://' not in value
 
 
+def preview(text, fields):
+    """Preserve JSON structure, known keys and small scores, never free text."""
+    def mask(match):
+        fragment = match.group()
+        if fragment.startswith('"') and fragment[1:-1] in fields:
+            return fragment
+        if fragment.isascii() and fragment.isdigit() and len(fragment) <= 2:
+            return fragment
+        return '"…"'
+
+    pattern = r'"(?:[^"\\]|\\.)*"|[^{}\[\],:\s"]+|"'
+    return re.sub(pattern, mask, text)[:500]
+
+
 class Gemini:
     def __init__(self):
         self.opener = build_opener(NoRedirect())
-        self.calls = {'label': 0, 'merge': 0}
+        self.calls = {'label': 0, 'merge': 0, 'retry': 0}
+        self.on_invalid = lambda job, error: None
         self.stopped = False
 
     def available(self, job):
-        return not self.stopped and self.calls[job] < {'label': 2, 'merge': 1}[job]
+        return not self.stopped and self.calls[job] < {'label': 4, 'merge': 1, 'retry': 1}[job]
 
-    def once(self, job, prompt, rows, fields):
+    def once(self, job, prompt, rows, fields, slot):
         key = os.environ.get('GEMINI_API_KEY', '').strip()
         if not key:
             self.stopped = True
             raise Failure('缺少 GEMINI_API_KEY')
+        output = schema(fields)
+        if job == 'label':
+            output.update(minItems=len(rows), maxItems=len(rows))
+            output['items']['properties'] = dict(fields, n={'type': 'INTEGER', 'minimum': 1,
+                                                           'maximum': len(rows)})
         body = {
             'contents': [{'parts': [{'text': prompt + '\n' + json.dumps(rows, ensure_ascii=False)}]}],
             'generationConfig': {'responseMimeType': 'application/json',
-                                 'responseSchema': schema(fields)},
+                                 'responseSchema': output},
         }
         request = Request(GOOGLE, data=json.dumps(body, ensure_ascii=False).encode(),
                           headers={'Content-Type': 'application/json', 'x-goog-api-key': key},
                           method='POST')
-        self.calls[job] += 1
+        self.calls[slot] += 1
         try:
             with self.opener.open(request, timeout=120) as response:
                 content = response.read()
@@ -58,24 +88,43 @@ class Gemini:
         except (OSError, HTTPException, ValueError):
             raise Failure('网络或连接错误') from None
 
+        self.sample = preview(content.decode('utf8', errors='replace'), fields)
         candidate = json.loads(content)['candidates'][0]
+        text = ''.join(p['text'] for p in candidate['content']['parts'] if not p.get('thought'))
+        self.sample = preview(text, fields)
         if candidate.get('finishReason', 'STOP') != 'STOP':
             raise ValueError
-        result = json.loads(''.join(p['text'] for p in candidate['content']['parts']
-                                    if not p.get('thought')))
+        result = json.loads(text)
         decoded = json.dumps(result, ensure_ascii=False)
         if key in decoded or unsafe('response', decoded.encode()) or not isinstance(result, list):
             raise ValueError
-        if any(not isinstance(r, dict) or r.keys() != fields.keys() for r in result):
-            raise ValueError
+        for pos, row in enumerate(result, 1):
+            if not isinstance(row, dict):
+                raise FieldError(f'第 {pos} 项非对象')
+            missing = fields.keys() - row.keys()
+            if missing:
+                raise FieldError(f'第 {pos} 项缺少 {",".join(sorted(missing))}')
+            if row.keys() != fields.keys():
+                raise FieldError(f'第 {pos} 项多余字段')
         return result
 
     def generate(self, job, prompt, rows, fields, validate):
-        while self.available(job):
+        slot = job
+        while self.available(slot):
+            self.sample = ''
             try:
-                return validate(self.once(job, prompt, rows, fields))
-            except (ValueError, TypeError, KeyError, IndexError, AttributeError, RecursionError):
-                if not self.available(job):
-                    raise Failure('模型 JSON 或字段无效') from None
+                result = self.once(job, prompt, rows, fields, slot)
+                return validate(result)
+            except (ValueError, TypeError, KeyError, IndexError, AttributeError, RecursionError) as exc:
+                reason = '模型字段或响应结构无效'
+                if isinstance(exc, json.JSONDecodeError):
+                    reason = f'JSON 无效，位置 {exc.pos}'
+                elif isinstance(exc, FieldError):
+                    reason = f'模型字段无效，{exc}'
+                self.on_invalid(job, f'{reason} | {self.sample}'[:500])
+                if not self.available('retry'):
+                    raise InvalidResponse(reason) from None
+                slot = 'retry'
+                prompt += f'\n上次输出未通过校验（{reason}）。请纠正后重新输出完整数组。'
                 print(f'{job}: invalid response, retrying')
         raise Failure('请求预算已用完')
