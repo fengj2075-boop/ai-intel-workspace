@@ -1,0 +1,72 @@
+{
+  "label": {
+    "candidates": [
+      {
+        "finishReason": "STOP",
+        "content": {
+          "parts": [
+            {
+              "text": "[{\"n\":1,\"summary_zh\":\"示例模型发布。\",\"summary_en\":\"A sample model launches.\",\"info_type\":\"新模型与产品发布\",\"relevance\":5,\"credibility\":\"官方发布\"}]"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "broken": {
+    "candidates": [
+      {
+        "finishReason": "STOP",
+        "content": {
+          "parts": [
+            {
+              "text": "["
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "missing": {
+    "candidates": [
+      {
+        "finishReason": "STOP",
+        "content": {
+          "parts": [
+            {
+              "text": "[{\"n\":1}]"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "merge": {
+    "candidates": [
+      {
+        "finishReason": "STOP",
+        "content": {
+          "parts": [
+            {
+              "text": "[{\"ids\":[2,1],\"title_zh\":\"示例发布\",\"title_en\":\"Sample launch\"}]"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "empty": {
+    "candidates": [
+      {
+        "finishReason": "STOP",
+        "content": {
+          "parts": [
+            {
+              "text": "[]"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

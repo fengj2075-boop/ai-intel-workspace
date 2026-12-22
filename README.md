@@ -1,6 +1,6 @@
 # AI 情报工作台
 
-当前为阶段 1。手动运行采集脚本，将公开订阅源的新条目写入本地 JSON。尚未启用 AI 标注、事件归并或定时任务。
+当前为阶段 2。采集后可手动运行 Gemini 标注与事件归并。尚未开启定时任务。
 
 先读 [仓库规则](AGENTS.md)、[设计方案](docs/design.md) 和 [终版原型](docs/prototype.png)。
 
@@ -9,7 +9,7 @@
 - `scripts/` 放采集、连通性探测和提交前检查。运行时只用 Python 3.12 标准库。
 - `data/sources.csv` 启用 8 个 YouTube 频道和 5 个官方博客。保留阶段 0 的 GitHub 仓库示例并禁用。
 - `tests/fixtures/` 只存公开响应中的必要字段、统计和错误类别，不存正文、请求头、密钥或完整报错。
-- `web/` 和 `prompts/` 预留给后续阶段。
+- `web/status.html` 展示标注运行状态，`prompts/label_v1.md` 保存标注规则。
 - `.github/workflows/phase0.yml` 使用标准 Linux 运行器。只在工作流文件推入 main 或手动触发时执行。仓库内容只读，不使用 Gemini 密钥。
 
 ## 离线检查
@@ -51,6 +51,20 @@ python scripts/collect.py
 - `data/run_log.json` 按 UTC 日期和来源追加，同日运行多次保留多条。控制台 new 是新增数，skipped 是字段缺失或不合规则的条目数，重复项不计入这两个数字。再次运行只在来源有更新时新增。
 - 每个 GET 请求超时 20 秒。网络故障、XML 解析失败和可重试的服务器错误最多重试两次，分别等待 2 秒和 4 秒，HTTP 429 不重试。任一来源失败会记录错误，继续其他来源，最后以非零状态退出。避免多个进程同时写入同一目录。
 - 每次提交前复核变更并执行 `python scripts/check_secrets.py`。真实采集与离线测试分开，`python -m pytest -q -s tests/test_collect.py::test_broken_feed` 可在临时目录复现损坏地址和正常源并存的情况。
+
+## 阶段 2 标注与事件归并
+
+使用 Python 3.12，先激活虚拟环境。已有环境变量 GEMINI_API_KEY 时只运行 `python scripts/label.py`。本机可从已忽略的 .env 加载单行变量，在 PowerShell 运行以下命令。请只使用未关联付费结算的免费项目。
+
+```powershell
+$env:GEMINI_API_KEY = ([IO.File]::ReadAllText((Join-Path $PWD '.env')).Trim() -split '=',2)[1]
+try { python scripts/label.py } finally { Remove-Item Env:GEMINI_API_KEY }
+```
+
+- 一次命令包含标注与归并。使用 gemini-3.1-flash-lite，每轮最多两次标注、一次归并。按发布时间倒序，每批最多 20 条。首批 JSON 或字段无效时整批重试一次，占第二个标注名额。第二批或归并无剩余额度时留待下轮。HTTP 429 停止本轮所有请求。
+- 成功立即清除简介。每批最终失败才累计一次，仍为 pending 时保留片段供下次运行使用，无需 .cache。累计五次或发布超过 14 天即转 failed 并按版权规则删除片段。打开 [运行状态](web/status.html) 查看失败列表，本地双击打开时选择 data/items.json。仅人工决定后续处理。
+- 归并近 7 天的已标注条目，按最早发布时间确定首发。模型提议的组合还须每对标题去除常见虚词后的词集交并比至少 50%，证据不足时各自成事件，双语摘要用作单条事件标题。保留已有确认、选题和跨出窗口的事件。模型失败保留原事件文件。
+- run_log.json 用 label 和 merge 标识任务，new_count 记录成功标注数或新增事件 ID 数。merge-offline 为本次离线修正记录。下次运行自动重新选取 pending，按发布时间排序，积压时可能顺延。
 
 ## 阶段 0 手动摸底
 

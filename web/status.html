@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>标注运行状态 · AI 情报工作台</title>
+<style>
+body{margin:6vh auto;padding:0 20px;max-width:740px;font:16px/1.65 system-ui;color:#182d46;background:#f4f7fb}
+main{background:white;border:1px solid #dde4ef;border-radius:16px;padding:24px}
+h1{font-size:24px;margin:0}h2{font-size:17px;color:#a03627}
+article{padding:12px 0;border-top:1px solid #dde4ef}a{color:#164fa3;overflow-wrap:anywhere}
+p{color:#52617a}small{display:block}
+</style>
+<main>
+<h1>标注运行状态</h1>
+<p id="counts" role="status">正在读取条目…</p>
+<label hidden>请选择本地 data/items.json <input type="file" accept=".json"></label>
+<h2>待人工处理</h2>
+<section></section>
+</main>
+<script>
+const counts = document.querySelector('#counts')
+const list = document.querySelector('section')
+const picker = document.querySelector('label')
+function render(rows) {
+  const failed = rows.filter(x => x.status === 'failed')
+  const count = state => rows.filter(x => x.status === state).length
+  counts.textContent = `已标注 ${count('labeled')}　待标注 ${count('pending')}　失败 ${failed.length}`
+  list.textContent = failed.length ? '' : '当前没有失败条目。'
+  for (const item of failed) {
+    const card = document.createElement('article')
+    const link = document.createElement('a')
+    link.textContent = item.title
+    if (/^https?:\/\//i.test(item.url)) link.href = item.url
+    link.rel = 'noreferrer'
+    const detail = document.createElement('small')
+    detail.textContent = `${item.source_id} · ${item.last_error} · 累计失败 ${item.retry_count} 次`
+    card.append(link, detail)
+    list.append(card)
+  }
+}
+function local() {
+  picker.hidden = false
+  counts.textContent = '选择文件后仅在本机读取。'
+  list.replaceChildren()
+}
+picker.querySelector('input').onchange = async event => {
+  try { render(JSON.parse(await event.target.files[0].text())) } catch { local() }
+}
+if (location.protocol === 'file:') local()
+else fetch('../data/items.json', {cache:'no-store'}).then(r => r.json()).then(render).catch(local)
+</script>
+</html>

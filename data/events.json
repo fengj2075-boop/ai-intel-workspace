@@ -1,0 +1,231 @@
+[
+  {
+    "event_id": "95fe45e9371fd362e917b3a68ace78193c6ffc08536c55d6da5800bfc880485e",
+    "title_zh": "Qodo团队将代码审查模型从GPT-5.6 Sol升级至GPT-6 Sol，开发者对漏洞标记的采纳率提升约20%。",
+    "title_en": "Qodo reported a 20% increase in developer action rates on flagged bugs after upgrading to GPT-6 Sol.",
+    "first_source_id": "yt-openai",
+    "first_seen_at": "2026-12-21T19:00:34Z",
+    "item_ids": [
+      "0d9c524d8b3d4524725b00334c4eaef2d017c6f1f94fd83b85a204db64fdeb9f"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
+    "event_id": "2d2a761e16a5b9053efb291f9a51deaebf605e18e077fedc8784289b27a4fb04",
+    "title_zh": "DFlash2 drafters模型在笔记本电脑和手机上运行LFM3的速度提升最高可达4.5倍。",
+    "title_en": "DFlash2 drafters boost LFM3 performance on laptops and phones by up to 4.5x.",
+    "first_source_id": "blog-huggingface",
+    "first_seen_at": "2026-12-21T18:12:39Z",
+    "item_ids": [
+      "67626c11204e8ab4f9dea6b14845afa606a4e6a87b259e3358b0e833a76e48a5"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
+    "event_id": "1a4e3032b6e80588d98d3d1838d7cbd622d68107059186ff7dbb3cffdd744acc",
+    "title_zh": "OpenAI发布假日短片《Last One Out》，并介绍了一款名为Skydive的工具。",
+    "title_en": "OpenAI released a holiday short film and introduced a tool called Skydive.",
+    "first_source_id": "yt-openai",
+    "first_seen_at": "2026-12-21T17:25:22Z",
+    "item_ids": [
+      "c5cb3ba50cda730124f1cc222c8e0fb9412333842ac25981b3ba4654219a39fe"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
+    "event_id": "4bc3ea1b5873a40d26ad48212d63ac6f5ffc994b203674dab823657767d27e55",
+    "title_zh": "探讨如何在Isaac Sim和Jetson Orin Nano中实现Microduck的智能体控制。",
+    "title_en": "Discussing agentic control of Microduck within Isaac Sim and Jetson Orin Nano.",
+    "first_source_id": "blog-huggingface",
+    "first_seen_at": "2026-12-21T17:08:49Z",
+    "item_ids": [
+      "52890464b930b8e67fe19c59a1fa2cc44da6553cc815283b74f3861ec4517c8c"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
+    "event_id": "56d3042ef0c35b58012c8a7e210a169e0808640903999c5fd55f92f08a352154",
+    "title_zh": "OpenAI利用GPT-Ada模型在两周内完成了两款游戏的开发，展示了AI在游戏制作中的应用潜力。",
+    "title_en": "OpenAI built two games in two weeks using GPT-Ada, showcasing AI's potential in game development.",
+    "first_source_id": "yt-openai",
+    "first_seen_at": "2026-12-21T14:12:43Z",
+    "item_ids": [
+      "7b347ef77ecbab0957bfcbe56d7c1c9792ad9ea0c3eeb2e45ee469d4eb7b43a6"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
+    "event_id": "6eddb8d88736b819326e057d13a67bf14b791f6eb1c48fcc8e8ff998ab5a62c0",
+    "title_zh": "物理学家利用OpenAI Voyager平台的GPT-Ada模型在宇宙学和粒子物理学领域取得进展。",
+    "title_en": "Physicists are using GPT-Ada via OpenAI Voyager to advance research in cosmology and particle physics.",
+    "first_source_id": "yt-openai",
+    "first_seen_at": "2026-12-21T14:12:19Z",
+    "item_ids": [
+      "6f02e66c6ec27b9d0c9f34d2dea6436f92a0a48589c7e69313fff9c094a8d7e1"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
+    "event_id": "2b27eec0a86c0fc8ef3c42d06ee79eef95b38ddafc0fdced442b644e9f1d454f",
+    "title_zh": "OpenAI Voyager 计划推出",
+    "title_en": "Launch of the OpenAI Voyager initiative",
+    "first_source_id": "blog-openai",
+    "first_seen_at": "2026-12-21T14:00:00Z",
+    "item_ids": [
+      "9935b53850acd7226995d22619fd9ce2acbb4a5531c178cd8544a5366a4230f1",
+      "736da729fa197c8dadef0e5e02bf39a7e051cb6f98a0daf63adcbb7ab7379433"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
+    "event_id": "0b363d72c034591ce20a69ef1a7df8b2eb31f94a54b3e91dfd1b6784e836e34c",
+    "title_zh": "研究人员通过GPT-Ada模型在模拟加速膨胀宇宙及实时模拟标准模型方面取得进展。",
+    "title_en": "Researchers are using GPT-Ada to model an accelerating universe and simulate the Standard Model.",
+    "first_source_id": "blog-openai",
+    "first_seen_at": "2026-12-21T06:00:00Z",
+    "item_ids": [
+      "446ffdd3202a17c57ae8693bda3e6d6d9657f7ed4f613fc3541b1dcf54cee1b3"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
+    "event_id": "9b6bceffc12da258b22a9135923a28f54dd3c7bf0f1203a2abe406e99e452832",
+    "title_zh": "OpenAI展示了利用GPT-Ada模型快速开发游戏的能力，包括改编作品与从零构建项目。",
+    "title_en": "OpenAI demonstrates rapid game development capabilities using GPT-Ada, from adaptations to new projects.",
+    "first_source_id": "blog-openai",
+    "first_seen_at": "2026-12-21T05:44:00Z",
+    "item_ids": [
+      "7686e777aa8296aa1571d7e93b061b4f5ec97fd32b95b687915d7522fbb78ff2"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
+    "event_id": "4998edc61bd900043337876e8d79282869e1e2fb184771bfe84072388b8c1b03",
+    "title_zh": "OpenAI推出专用于漏洞研究和二进制逆向工程的GPT-6.2 Cyber模型，可通过Daybreak Red访问。",
+    "title_en": "OpenAI introduced GPT-6.2 Cyber for vulnerability research, accessible through Daybreak Red.",
+    "first_source_id": "blog-openai",
+    "first_seen_at": "2026-12-21T00:00:00Z",
+    "item_ids": [
+      "7bcfd617ed679f324479c874c8106c8fb58a3e78411c4a1ce2c7e5aeac096ccf"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
+    "event_id": "ee343e6ec90106addde929be462b17622e31bf213d3189594ec27475f209774c",
+    "title_zh": "Hebbia利用GPT-6.3 Astra模型优化了工作流程，将处理任务的步骤减少了40%。",
+    "title_en": "Hebbia reduced task steps by 40% using the GPT-6.3 Astra model.",
+    "first_source_id": "blog-openai",
+    "first_seen_at": "2026-12-21T00:00:00Z",
+    "item_ids": [
+      "8d12fe1fc95325c9ac779a82c7bd648a4ca2ab4ace7dea8f1c24b7b5dba52770"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
+    "event_id": "3b1ac7deed9bc859a266663d6770de73fd417f41c5dee1cddd439eb129f00c61",
+    "title_zh": "Skydive是一款支持与ChatGPT实时协作的工具，可用于字幕生成、游戏互动及视频编辑。",
+    "title_en": "Skydive is a tool for real-time collaboration with ChatGPT, supporting captioning, gaming, and video editing.",
+    "first_source_id": "yt-openai",
+    "first_seen_at": "2026-12-20T19:55:19Z",
+    "item_ids": [
+      "ca1f52eb65ec8d68b07ae259bffc20c5ec52c6bad9774ca359bdd04150ca04fa"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
+    "event_id": "23703fc9267f0add922c3301d182dffc1418094232666a7c31d952e36da848a5",
+    "title_zh": "OpenAI发布面向开发者的GPT-6.3 Astra，支持Codex集成及Persistent模式以辅助复杂项目开发。",
+    "title_en": "OpenAI introduced GPT-6.3 Astra for developers, featuring Codex integration and a new Persistent mode.",
+    "first_source_id": "yt-openai",
+    "first_seen_at": "2026-12-19T17:04:35Z",
+    "item_ids": [
+      "53b86d294b15ad858ecceee75d7234fabd3f2e9ff06a6acad2d3b821f6d0283c"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
+    "event_id": "25863acdbe14e4f86436a500589abfdf60e9444657187469c9e035ad73ac0cda",
+    "title_zh": "OpenAI举办Built for ChatGPT黑客松，开发者在一天内构建了多种插件项目。",
+    "title_en": "OpenAI hosted the 'Built for ChatGPT' hackathon, where developers built various plugins in one day.",
+    "first_source_id": "yt-openai",
+    "first_seen_at": "2026-12-19T15:00:35Z",
+    "item_ids": [
+      "4d08097aabdc084980195a2679bb599af17bc59dd63f299c1d5a84472f1705d3"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
+    "event_id": "562991a834359e4a37d1ec5a792137db89ed5bdf91246f74e39e6a9d76b91575",
+    "title_zh": "GPT-6.3 Astra发布，增强了长对话理解、多模态解析及高级代码与可视化设计能力。",
+    "title_en": "GPT-6.3 Astra launches with improved long-context reasoning, multimodal processing, and coding capabilities.",
+    "first_source_id": "yt-openai",
+    "first_seen_at": "2026-12-18T23:37:19Z",
+    "item_ids": [
+      "65e998e516ce2d14089012191ebf2d6e75a3b4c9b4c284f03283fd3f6c27a2ce"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
+    "event_id": "e5fa270c8b41f9067c9937c423cedb8581a9f618703d9167aaf6227a4c52cc2b",
+    "title_zh": "文章讨论了欧洲搜索引擎数据共享规定可能给用户隐私带来的风险。",
+    "title_en": "Article discusses privacy risks associated with Europe's search data sharing mandate.",
+    "first_source_id": "blog-google-research",
+    "first_seen_at": "2026-12-18T22:05:00Z",
+    "item_ids": [
+      "64e711f047d971ae997d7b35b4cf6a691dd691f95c9f8f74052ce8fe8a017fb0"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
+    "event_id": "bab4648b3cf192ed73ad20297fb9b90d4931e6aac7ffdc23e67f3e83faffed95",
+    "title_zh": "介绍ChatGPT Voice功能，支持用户通过语音进行创作或互动。",
+    "title_en": "Introduction to ChatGPT Voice, enabling users to create and interact through speech.",
+    "first_source_id": "yt-openai",
+    "first_seen_at": "2026-12-18T19:52:10Z",
+    "item_ids": [
+      "6a198dce69ad9038df2ce9514935dcabd7940227492a9cc82266610526db8cf5"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
+    "event_id": "0b42f9eda89fb0a33520fb77e41b086bf45a0f2422575435483716679e6efcd7",
+    "title_zh": "利用Gemini模型进行数学证明发现的相关研究。",
+    "title_en": "Research on using Gemini for mathematical proof discovery.",
+    "first_source_id": "blog-google-research",
+    "first_seen_at": "2026-12-18T19:40:00Z",
+    "item_ids": [
+      "c42093e44f560e9b4cb91690c55f672ed704a5ba75ec62d46cd506e739c45d70"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
+    "event_id": "e4df2e59db2dea25411bd6f6663363239bdff168b4b5754c336562a1e6657bf4",
+    "title_zh": "探讨如何通过改进模块化Dynamo在容器中运行推理引擎，以提升GPU的Token生成效率。",
+    "title_en": "Discussing the use of modular Dynamo for running inference engines to improve GPU token generation efficiency.",
+    "first_source_id": "blog-nvidia",
+    "first_seen_at": "2026-12-18T17:00:00Z",
+    "item_ids": [
+      "d19121d78f4ce34539e6ce303055f231bca866d7a6573a86e6f6cc8b79e64c0e"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  }
+]
