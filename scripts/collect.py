@@ -29,12 +29,29 @@ BLOGS = {'openai.com', 'deepmind.google', 'huggingface.co', 'research.google',
          'developer.nvidia.com'}
 YOUTUBE = 'www.youtube.com'
 MAX_BYTES = 32 * 1024 * 1024
+WINDOW = dt.timedelta(days=7)
+PER_SOURCE = 10
 TRACKING = {'fbclid', 'gclid', 'dclid', 'msclkid', 'mc_cid', 'mc_eid', 'si'}
 SENSITIVE = {'token', 'key', 'signature', 'access_token', 'api_key', 'password', 'auth'}
 
 
 class InvalidFeed(ValueError):
     """Only use fixed, non-sensitive error messages."""
+
+
+def channel_id(value):
+    value = value.strip()
+    if re.fullmatch(r'[A-Za-z0-9_-]{22}', value):
+        return 'UC' + value
+    if re.fullmatch(r'UC[A-Za-z0-9_-]{22}', value):
+        return value
+    raise InvalidFeed('invalid YouTube channel ID')
+
+
+def verify_channel(node, source):
+    value = node.findtext(YT + 'channelId')
+    if value is not None and channel_id(value) != source['feed_url'].split('=')[-1]:
+        raise InvalidFeed('unexpected channel')
 
 
 def utc(value):
@@ -73,7 +90,7 @@ def validate_feed(source):
         raise InvalidFeed('invalid feed URL')
     if source['kind'] == 'youtube':
         if (url.netloc != YOUTUBE or url.path != '/feeds/videos.xml'
-                or not re.fullmatch(r'channel_id=UC[\w-]{22}', url.query)):
+                or not re.fullmatch(r'channel_id=UC[A-Za-z0-9_-]{22}', url.query)):
             raise InvalidFeed('invalid YouTube feed')
     elif url.netloc not in BLOGS or url.query:
         raise InvalidFeed('unapproved blog feed')
@@ -135,7 +152,7 @@ def read_entry(node, atom, source, host):
         link = next((el.get('href', '') for el in node.findall(ATOM + 'link')
                      if el.get('rel', 'alternate') == 'alternate'), '')
         title = node.findtext(ATOM + 'title') or ''
-        stamp = node.findtext(ATOM + 'published') or node.findtext(ATOM + 'updated') or ''
+        stamp = node.findtext(ATOM + 'published') or ''
         desc = node.findtext(MEDIA + 'group/' + MEDIA + 'description') or node.findtext(ATOM + 'summary')
     else:
         link = node.findtext('link') or ''
@@ -147,9 +164,7 @@ def read_entry(node, atom, source, host):
     if (urlsplit(url).hostname != host or not title or unsafe('item', (url + '\n' + title).encode())):
         raise ValueError('invalid public item')
     if source['kind'] == 'youtube':
-        channel = node.findtext(YT + 'channelId')
-        if channel and channel != source['feed_url'].split('=')[-1]:
-            raise InvalidFeed('unexpected channel')
+        verify_channel(node, source)
     snippet = excerpt(desc or '')
     return dict(id=hashlib.sha256(url.encode()).hexdigest(), source_id=source['id'],
                 url=url, title=title, published_at=published(stamp), fetched_at=utc(dt.datetime.now(dt.UTC)),
@@ -162,6 +177,8 @@ def read_entry(node, atom, source, host):
 def parse_feed(body, source):
     host = validate_feed(source)
     root = ET.fromstring(body)
+    if source['kind'] == 'youtube':
+        verify_channel(root, source)
     atom = root.tag == ATOM + 'feed'
     if atom:
         nodes = root.findall(ATOM + 'entry')
@@ -194,7 +211,7 @@ def load_source(source, download):
         except (OSError, HTTPException, ET.ParseError, EOFError):
             if attempt == 2:
                 raise
-        time.sleep(2 ** attempt)
+        time.sleep(2 ** (attempt + 1))
 
 
 def reason(exc):
@@ -221,8 +238,22 @@ def save(path, rows):
     temp.replace(path)
 
 
-def collect(directory=DATA, download=fetch):
-    day = dt.datetime.now(dt.UTC).date().isoformat()
+def recent(batch, now):
+    # Select a stable window BEFORE checking stored URLs. Otherwise each rerun
+    # would backfill the next ten entries of an unchanged feed.
+    cutoff = now - WINDOW
+    picked = {}
+    for row in sorted(batch, key=lambda r: r['published_at'], reverse=True):
+        if cutoff <= dt.datetime.fromisoformat(row['published_at']) <= now:
+            picked.setdefault(row['url'], row)
+            if len(picked) == PER_SOURCE:
+                break
+    return picked.values()
+
+
+def collect(directory=DATA, download=fetch, *, now=None):
+    now = (now or dt.datetime.now(dt.UTC)).astimezone(dt.UTC).replace(microsecond=0)
+    day = now.date().isoformat()
     items = read_array(directory / 'items.json')
     # A successful label must never retain source text on a subsequent save.
     for item in items:
@@ -241,7 +272,7 @@ def collect(directory=DATA, download=fetch):
         skipped = 0
         try:
             batch, skipped = load_source(src, download)
-            for item in batch:
+            for item in recent(batch, now):
                 if item['url'] not in seen:
                     seen.add(item['url'])
                     items.append(item)

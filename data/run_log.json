@@ -3,91 +3,91 @@
     "date": "2026-12-22",
     "source_id": "yt-openai",
     "status": "success",
-    "new_count": 15,
+    "new_count": 10,
     "error": ""
   },
   {
     "date": "2026-12-22",
     "source_id": "yt-anthropic",
     "status": "success",
-    "new_count": 15,
+    "new_count": 3,
     "error": ""
   },
   {
     "date": "2026-12-22",
     "source_id": "yt-deepmind",
     "status": "success",
-    "new_count": 15,
+    "new_count": 6,
     "error": ""
   },
   {
     "date": "2026-12-22",
     "source_id": "yt-huggingface",
     "status": "success",
-    "new_count": 15,
+    "new_count": 1,
     "error": ""
   },
   {
     "date": "2026-12-22",
     "source_id": "yt-karpathy",
     "status": "success",
-    "new_count": 15,
+    "new_count": 0,
     "error": ""
   },
   {
     "date": "2026-12-22",
     "source_id": "yt-two-minute-papers",
     "status": "success",
-    "new_count": 15,
+    "new_count": 2,
     "error": ""
   },
   {
     "date": "2026-12-22",
     "source_id": "yt-yannic-kilcher",
     "status": "success",
-    "new_count": 15,
+    "new_count": 0,
     "error": ""
   },
   {
     "date": "2026-12-22",
     "source_id": "yt-ai-explained",
     "status": "success",
-    "new_count": 15,
+    "new_count": 1,
     "error": ""
   },
   {
     "date": "2026-12-22",
     "source_id": "blog-openai",
     "status": "success",
-    "new_count": 1483,
+    "new_count": 10,
     "error": ""
   },
   {
     "date": "2026-12-22",
     "source_id": "blog-deepmind",
     "status": "success",
-    "new_count": 99,
+    "new_count": 5,
     "error": ""
   },
   {
     "date": "2026-12-22",
     "source_id": "blog-huggingface",
     "status": "success",
-    "new_count": 100,
+    "new_count": 10,
     "error": ""
   },
   {
     "date": "2026-12-22",
     "source_id": "blog-google-research",
     "status": "success",
-    "new_count": 97,
+    "new_count": 5,
     "error": ""
   },
   {
     "date": "2026-12-22",
     "source_id": "blog-nvidia",
     "status": "success",
-    "new_count": 100,
+    "new_count": 10,
     "error": ""
   },
   {
@@ -150,14 +150,14 @@
     "date": "2026-12-22",
     "source_id": "blog-openai",
     "status": "success",
-    "new_count": 2,
+    "new_count": 0,
     "error": ""
   },
   {
     "date": "2026-12-22",
     "source_id": "blog-deepmind",
     "status": "success",
-    "new_count": 1,
+    "new_count": 0,
     "error": ""
   },
   {
@@ -171,7 +171,7 @@
     "date": "2026-12-22",
     "source_id": "blog-google-research",
     "status": "success",
-    "new_count": 3,
+    "new_count": 0,
     "error": ""
   },
   {
