@@ -1,229 +1,276 @@
 [
   {
-    "event_id": "95fe45e9371fd362e917b3a68ace78193c6ffc08536c55d6da5800bfc880485e",
-    "title_zh": "Qodo团队将代码审查模型从GPT-5.6 Sol升级至GPT-6 Sol，开发者对漏洞标记的采纳率提升约20%。",
-    "title_en": "Qodo reported a 20% increase in developer action rates on flagged bugs after upgrading to GPT-6 Sol.",
-    "first_source_id": "yt-openai",
-    "first_seen_at": "2026-12-21T19:00:34Z",
-    "item_ids": [
-      "0d9c524d8b3d4524725b00334c4eaef2d017c6f1f94fd83b85a204db64fdeb9f"
-    ],
-    "status": "待核实",
-    "topic_candidate": false
-  },
-  {
-    "event_id": "2d2a761e16a5b9053efb291f9a51deaebf605e18e077fedc8784289b27a4fb04",
-    "title_zh": "DFlash2 drafters模型在笔记本电脑和手机上运行LFM3的速度提升最高可达4.5倍。",
-    "title_en": "DFlash2 drafters boost LFM3 performance on laptops and phones by up to 4.5x.",
+    "event_id": "3d16247e06aaaf3e695dc1fc1b6be036423424cb18ac5c277ff41e485e5ad3fb",
+    "title_zh": "该文章探讨了 AI 评估生态系统的现状，分析了评估中的专业知识、访问权限及开放性问题。",
+    "title_en": "This article explores the AI evaluation ecosystem, analyzing expertise, access, and openness within the field.",
     "first_source_id": "blog-huggingface",
-    "first_seen_at": "2026-12-21T18:12:39Z",
+    "first_seen_at": "2026-12-17T00:00:00Z",
     "item_ids": [
-      "67626c11204e8ab4f9dea6b14845afa606a4e6a87b259e3358b0e833a76e48a5"
+      "995fb32450b59999efcb1b63dc72ad74e35037f69a3138ec9a39de93a6c915b1"
     ],
     "status": "待核实",
     "topic_candidate": false
   },
   {
-    "event_id": "1a4e3032b6e80588d98d3d1838d7cbd622d68107059186ff7dbb3cffdd744acc",
-    "title_zh": "OpenAI发布假日短片《Last One Out》，并介绍了一款名为Skydive的工具。",
-    "title_en": "OpenAI released a holiday short film and introduced a tool called Skydive.",
-    "first_source_id": "yt-openai",
-    "first_seen_at": "2026-12-21T17:25:22Z",
-    "item_ids": [
-      "c5cb3ba50cda730124f1cc222c8e0fb9412333842ac25981b3ba4654219a39fe"
-    ],
-    "status": "待核实",
-    "topic_candidate": false
-  },
-  {
-    "event_id": "4bc3ea1b5873a40d26ad48212d63ac6f5ffc994b203674dab823657767d27e55",
-    "title_zh": "探讨如何在Isaac Sim和Jetson Orin Nano中实现Microduck的智能体控制。",
-    "title_en": "Discussing agentic control of Microduck within Isaac Sim and Jetson Orin Nano.",
+    "event_id": "fc2042b77ac3232e4f3afee506591496eaba09825d2e0dd847c1885b64a4a7e3",
+    "title_zh": "SmolSwarm 介绍了通过自我蒸馏技术实现协作学习的相关概念。",
+    "title_en": "SmolSwarm presents concepts on learning to collaborate through the technique of self-distillation.",
     "first_source_id": "blog-huggingface",
-    "first_seen_at": "2026-12-21T17:08:49Z",
+    "first_seen_at": "2026-12-17T00:00:00Z",
     "item_ids": [
-      "52890464b930b8e67fe19c59a1fa2cc44da6553cc815283b74f3861ec4517c8c"
+      "41ca1e71c1d1023b9e2cd0d5cb79fc1e61f924480c79ee382c3e66631c2c636d"
     ],
     "status": "待核实",
     "topic_candidate": false
   },
   {
-    "event_id": "56d3042ef0c35b58012c8a7e210a169e0808640903999c5fd55f92f08a352154",
-    "title_zh": "OpenAI利用GPT-Ada模型在两周内完成了两款游戏的开发，展示了AI在游戏制作中的应用潜力。",
-    "title_en": "OpenAI built two games in two weeks using GPT-Ada, showcasing AI's potential in game development.",
-    "first_source_id": "yt-openai",
-    "first_seen_at": "2026-12-21T14:12:43Z",
-    "item_ids": [
-      "7b347ef77ecbab0957bfcbe56d7c1c9792ad9ea0c3eeb2e45ee469d4eb7b43a6"
-    ],
-    "status": "待核实",
-    "topic_candidate": false
-  },
-  {
-    "event_id": "6eddb8d88736b819326e057d13a67bf14b791f6eb1c48fcc8e8ff998ab5a62c0",
-    "title_zh": "物理学家利用OpenAI Voyager平台的GPT-Ada模型在宇宙学和粒子物理学领域取得进展。",
-    "title_en": "Physicists are using GPT-Ada via OpenAI Voyager to advance research in cosmology and particle physics.",
-    "first_source_id": "yt-openai",
-    "first_seen_at": "2026-12-21T14:12:19Z",
-    "item_ids": [
-      "6f02e66c6ec27b9d0c9f34d2dea6436f92a0a48589c7e69313fff9c094a8d7e1"
-    ],
-    "status": "待核实",
-    "topic_candidate": false
-  },
-  {
-    "event_id": "2b27eec0a86c0fc8ef3c42d06ee79eef95b38ddafc0fdced442b644e9f1d454f",
-    "title_zh": "OpenAI Voyager 计划推出",
-    "title_en": "Launch of the OpenAI Voyager initiative",
-    "first_source_id": "blog-openai",
-    "first_seen_at": "2026-12-21T14:00:00Z",
-    "item_ids": [
-      "9935b53850acd7226995d22619fd9ce2acbb4a5531c178cd8544a5366a4230f1",
-      "736da729fa197c8dadef0e5e02bf39a7e051cb6f98a0daf63adcbb7ab7379433"
-    ],
-    "status": "待核实",
-    "topic_candidate": false
-  },
-  {
-    "event_id": "0b363d72c034591ce20a69ef1a7df8b2eb31f94a54b3e91dfd1b6784e836e34c",
-    "title_zh": "研究人员通过GPT-Ada模型在模拟加速膨胀宇宙及实时模拟标准模型方面取得进展。",
-    "title_en": "Researchers are using GPT-Ada to model an accelerating universe and simulate the Standard Model.",
-    "first_source_id": "blog-openai",
-    "first_seen_at": "2026-12-21T06:00:00Z",
-    "item_ids": [
-      "446ffdd3202a17c57ae8693bda3e6d6d9657f7ed4f613fc3541b1dcf54cee1b3"
-    ],
-    "status": "待核实",
-    "topic_candidate": false
-  },
-  {
-    "event_id": "9b6bceffc12da258b22a9135923a28f54dd3c7bf0f1203a2abe406e99e452832",
-    "title_zh": "OpenAI展示了利用GPT-Ada模型快速开发游戏的能力，包括改编作品与从零构建项目。",
-    "title_en": "OpenAI demonstrates rapid game development capabilities using GPT-Ada, from adaptations to new projects.",
-    "first_source_id": "blog-openai",
-    "first_seen_at": "2026-12-21T05:44:00Z",
-    "item_ids": [
-      "7686e777aa8296aa1571d7e93b061b4f5ec97fd32b95b687915d7522fbb78ff2"
-    ],
-    "status": "待核实",
-    "topic_candidate": false
-  },
-  {
-    "event_id": "4998edc61bd900043337876e8d79282869e1e2fb184771bfe84072388b8c1b03",
-    "title_zh": "OpenAI推出专用于漏洞研究和二进制逆向工程的GPT-6.2 Cyber模型，可通过Daybreak Red访问。",
-    "title_en": "OpenAI introduced GPT-6.2 Cyber for vulnerability research, accessible through Daybreak Red.",
-    "first_source_id": "blog-openai",
-    "first_seen_at": "2026-12-21T00:00:00Z",
-    "item_ids": [
-      "7bcfd617ed679f324479c874c8106c8fb58a3e78411c4a1ce2c7e5aeac096ccf"
-    ],
-    "status": "待核实",
-    "topic_candidate": false
-  },
-  {
-    "event_id": "ee343e6ec90106addde929be462b17622e31bf213d3189594ec27475f209774c",
-    "title_zh": "Hebbia利用GPT-6.3 Astra模型优化了工作流程，将处理任务的步骤减少了40%。",
-    "title_en": "Hebbia reduced task steps by 40% using the GPT-6.3 Astra model.",
-    "first_source_id": "blog-openai",
-    "first_seen_at": "2026-12-21T00:00:00Z",
-    "item_ids": [
-      "8d12fe1fc95325c9ac779a82c7bd648a4ca2ab4ace7dea8f1c24b7b5dba52770"
-    ],
-    "status": "待核实",
-    "topic_candidate": false
-  },
-  {
-    "event_id": "3b1ac7deed9bc859a266663d6770de73fd417f41c5dee1cddd439eb129f00c61",
-    "title_zh": "Skydive是一款支持与ChatGPT实时协作的工具，可用于字幕生成、游戏互动及视频编辑。",
-    "title_en": "Skydive is a tool for real-time collaboration with ChatGPT, supporting captioning, gaming, and video editing.",
-    "first_source_id": "yt-openai",
-    "first_seen_at": "2026-12-20T19:55:19Z",
-    "item_ids": [
-      "ca1f52eb65ec8d68b07ae259bffc20c5ec52c6bad9774ca359bdd04150ca04fa"
-    ],
-    "status": "待核实",
-    "topic_candidate": false
-  },
-  {
-    "event_id": "23703fc9267f0add922c3301d182dffc1418094232666a7c31d952e36da848a5",
-    "title_zh": "OpenAI发布面向开发者的GPT-6.3 Astra，支持Codex集成及Persistent模式以辅助复杂项目开发。",
-    "title_en": "OpenAI introduced GPT-6.3 Astra for developers, featuring Codex integration and a new Persistent mode.",
-    "first_source_id": "yt-openai",
-    "first_seen_at": "2026-12-19T17:04:35Z",
-    "item_ids": [
-      "53b86d294b15ad858ecceee75d7234fabd3f2e9ff06a6acad2d3b821f6d0283c"
-    ],
-    "status": "待核实",
-    "topic_candidate": false
-  },
-  {
-    "event_id": "25863acdbe14e4f86436a500589abfdf60e9444657187469c9e035ad73ac0cda",
-    "title_zh": "OpenAI举办Built for ChatGPT黑客松，开发者在一天内构建了多种插件项目。",
-    "title_en": "OpenAI hosted the 'Built for ChatGPT' hackathon, where developers built various plugins in one day.",
-    "first_source_id": "yt-openai",
-    "first_seen_at": "2026-12-19T15:00:35Z",
-    "item_ids": [
-      "4d08097aabdc084980195a2679bb599af17bc59dd63f299c1d5a84472f1705d3"
-    ],
-    "status": "待核实",
-    "topic_candidate": false
-  },
-  {
-    "event_id": "562991a834359e4a37d1ec5a792137db89ed5bdf91246f74e39e6a9d76b91575",
-    "title_zh": "GPT-6.3 Astra发布，增强了长对话理解、多模态解析及高级代码与可视化设计能力。",
-    "title_en": "GPT-6.3 Astra launches with improved long-context reasoning, multimodal processing, and coding capabilities.",
-    "first_source_id": "yt-openai",
-    "first_seen_at": "2026-12-18T23:37:19Z",
-    "item_ids": [
-      "65e998e516ce2d14089012191ebf2d6e75a3b4c9b4c284f03283fd3f6c27a2ce"
-    ],
-    "status": "待核实",
-    "topic_candidate": false
-  },
-  {
-    "event_id": "e5fa270c8b41f9067c9937c423cedb8581a9f618703d9167aaf6227a4c52cc2b",
-    "title_zh": "文章讨论了欧洲搜索引擎数据共享规定可能给用户隐私带来的风险。",
-    "title_en": "Article discusses privacy risks associated with Europe's search data sharing mandate.",
+    "event_id": "26d71685072890dc31cb4a47a074f1d8b9f81b2ad48a1a7d64637b109daa41b1",
+    "title_zh": "本文介绍了 Earth AI 在应对全球疾病暴发以增强行星韧性方面的相关工作。",
+    "title_en": "The article introduces Earth AI's efforts in building planetary resilience against disease outbreaks.",
     "first_source_id": "blog-google-research",
-    "first_seen_at": "2026-12-18T22:05:00Z",
+    "first_seen_at": "2026-12-16T21:50:44Z",
     "item_ids": [
-      "64e711f047d971ae997d7b35b4cf6a691dd691f95c9f8f74052ce8fe8a017fb0"
+      "266182f0f7259897ff90a664e97e7b021e8baf90db679c8a7aa78122ba63a0df"
     ],
     "status": "待核实",
     "topic_candidate": false
   },
   {
-    "event_id": "bab4648b3cf192ed73ad20297fb9b90d4931e6aac7ffdc23e67f3e83faffed95",
-    "title_zh": "介绍ChatGPT Voice功能，支持用户通过语音进行创作或互动。",
-    "title_en": "Introduction to ChatGPT Voice, enabling users to create and interact through speech.",
-    "first_source_id": "yt-openai",
-    "first_seen_at": "2026-12-18T19:52:10Z",
+    "event_id": "29230982f66ca7292552d112148388de25474b34db636deaf61866579f49cd17",
+    "title_zh": "文章介绍了 Gemini Live 1 和 Gemini Live Duplex 1 在推动自然对话技术边界上的进展。",
+    "title_en": "This article details advancements in natural conversation pushing the boundaries of Gemini Live 1 and Gemini Live Duplex 1.",
+    "first_source_id": "blog-deepmind",
+    "first_seen_at": "2026-12-16T20:03:38Z",
     "item_ids": [
-      "6a198dce69ad9038df2ce9514935dcabd7940227492a9cc82266610526db8cf5"
+      "f2fa605e58ec3ccf4577111fe6f58e72ac63f00b4819f11839e1d461a52ee9d9"
     ],
     "status": "待核实",
     "topic_candidate": false
   },
   {
-    "event_id": "0b42f9eda89fb0a33520fb77e41b086bf45a0f2422575435483716679e6efcd7",
-    "title_zh": "利用Gemini模型进行数学证明发现的相关研究。",
-    "title_en": "Research on using Gemini for mathematical proof discovery.",
-    "first_source_id": "blog-google-research",
-    "first_seen_at": "2026-12-18T19:40:00Z",
+    "event_id": "4f9d8a1b9efdc696a214d45c8d536b127e1f3f7db638f7595e9f48e6eee88835",
+    "title_zh": "技术专家演示如何在 Lyria 4 中编辑音轨片段、扩展编曲及进行音频修复，用途未详。",
+    "title_en": "Technologists demonstrate how to edit stems, extend tracks, and in-paint audio in Lyria 4, purpose unspecified.",
+    "first_source_id": "yt-deepmind",
+    "first_seen_at": "2026-12-16T18:15:50Z",
     "item_ids": [
-      "c42093e44f560e9b4cb91690c55f672ed704a5ba75ec62d46cd506e739c45d70"
+      "09f403ffe33a20175f5f39ecfb505887e1aeae0df448abef5ff2e37cf667b2aa"
     ],
     "status": "待核实",
     "topic_candidate": false
   },
   {
-    "event_id": "e4df2e59db2dea25411bd6f6663363239bdff168b4b5754c336562a1e6657bf4",
-    "title_zh": "探讨如何通过改进模块化Dynamo在容器中运行推理引擎，以提升GPU的Token生成效率。",
-    "title_en": "Discussing the use of modular Dynamo for running inference engines to improve GPU token generation efficiency.",
+    "event_id": "7dc403c925b5ede811ae985cf42c3578d7c0b2d3759191ebe8b56d6de88c4242",
+    "title_zh": "NVIDIA Holoscan Finance 旨在解决持续市场数据流下的高效历史分析处理挑战。",
+    "title_en": "NVIDIA Holoscan Finance addresses challenges in processing continuous market data streams for consistent historical analytics.",
     "first_source_id": "blog-nvidia",
-    "first_seen_at": "2026-12-18T17:00:00Z",
+    "first_seen_at": "2026-12-16T17:00:00Z",
     "item_ids": [
-      "d19121d78f4ce34539e6ce303055f231bca866d7a6573a86e6f6cc8b79e64c0e"
+      "4db74329501f76d86e59933f09bc761b6300b9cf2378839f78dfbcd8959b0b82"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
+    "event_id": "b363fbf6e37a648270329e8c071c0ea37a61eb729e64e033630bb9703a7ccad1",
+    "title_zh": "该内容探讨了通过可验证的 OCI 打包技能提高智能体分发安全性的相关必要性。",
+    "title_en": "This content discusses the necessity of improving agentic artifact distribution security through verifiable, OCI-packaged skills.",
+    "first_source_id": "blog-nvidia",
+    "first_seen_at": "2026-12-16T17:00:00Z",
+    "item_ids": [
+      "72803fcbe3840937a7cec576679f1052d3ac156cf4ac228f07476768457bb16c"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
+    "event_id": "eed4d6369e8904cac67fec3d4f200ec64e6dcece1c5eef81e310d6f724fcc634",
+    "title_zh": "Gemini Titanium 旨在推动前沿网络防御技术的发展与应用。",
+    "title_en": "Gemini Titanium aims to advance the development and application of frontier cyber defense technologies.",
+    "first_source_id": "blog-deepmind",
+    "first_seen_at": "2026-12-16T16:00:35Z",
+    "item_ids": [
+      "ec20092f3711ddfada3f3af4b7b42702c3b663911c471d80186411865eeff42f"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
+    "event_id": "6bfa8aa656e5a033c6d2e2f0a225f5fbb06e32485c3c32115d1d65e63771c71e",
+    "title_zh": "介绍了在 NVIDIA Jetson 上使用开源模型构建 AI 项目，实现如机器人交互等功能。",
+    "title_en": "Introduces building AI projects using open models on NVIDIA Jetson, enabling functions like robotic conversational interfaces.",
+    "first_source_id": "blog-nvidia",
+    "first_seen_at": "2026-12-16T16:00:00Z",
+    "item_ids": [
+      "0afcac3005121d92c1d9ef33132a65ba79be7df29af91ccbc0e8dfbb162c2a8a"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
+    "event_id": "7f97063aaa9150c98c205ccccca9e13729000ea957a4fc979a7c8899d0b0f67d",
+    "title_zh": "Inside Anthropic 播客采访了探索 AI 如何加速科学发现的科学家团队。",
+    "title_en": "The Inside Anthropic podcast interviews scientists exploring how AI could compress decades of scientific progress.",
+    "first_source_id": "yt-anthropic",
+    "first_seen_at": "2026-12-16T15:38:16Z",
+    "item_ids": [
+      "846c8328486b4eca87d8c05318a026da7599c2809ef0802ea239d62fe3ac4f05"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
+    "event_id": "7ad29ceef624f0c449d891f9da6d69b6dffb8ddfaac023df762456045bfe559d",
+    "title_zh": "Hugging Face 推出了 Memo 系列相关内容，详情未进一步说明。",
+    "title_en": "Hugging Face has released the Memo series; further details regarding its nature are not specified.",
+    "first_source_id": "blog-huggingface",
+    "first_seen_at": "2026-12-16T12:20:44Z",
+    "item_ids": [
+      "b274f631b75044d1dbb70e3427f1616c52486d86c86a46c8c014d10eb264a4e0"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
+    "event_id": "d6d6ec92ecaac729f8ed5b7171c40ea540d734e27a427dfe69f18d70f0c0bb47",
+    "title_zh": "演示了如何在 Lyria 4 中通过音频片段构建音轨、编辑歌词及转换人声旋律。",
+    "title_en": "Demonstrates how to build tracks, edit lyrics, and translate vocal lines using audio in Lyria 4.",
+    "first_source_id": "yt-deepmind",
+    "first_seen_at": "2026-12-16T12:05:24Z",
+    "item_ids": [
+      "5d7f24f8fa5d70fcd0653bc4d983d969f67afe705fec82dd72c9e46d46dfd0c0"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
+    "event_id": "0d5e5f2410f8c71e0008dc5ba64f1adb5f39f07a14ccc2c7bd7c216416e7a57b",
+    "title_zh": "利用 Gemini 4 和 Lean 证明了被动式 3D 量子存储的可行性与可靠性。",
+    "title_en": "Gemini 4 and Lean were used to prove the feasibility and reliability of passive 3D quantum memory.",
+    "first_source_id": "yt-deepmind",
+    "first_seen_at": "2026-12-16T10:28:33Z",
+    "item_ids": [
+      "8ce271cc4bfec73970faab78adea163bbecd41b676b6d1c3c9f069b09651788f"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
+    "event_id": "891a80a73bc5a2319feaebaf043283499da4868464c2cce5f14d282dd7820ded",
+    "title_zh": "媒体报道提到了 DeepSeek V4.1 Flash 1214 模型，具体技术细节未详细展开。",
+    "title_en": "Media report mentions the DeepSeek V4.1 Flash 1214 model, with no detailed technical specifications provided.",
+    "first_source_id": "yt-two-minute-papers",
+    "first_seen_at": "2026-12-16T10:26:22Z",
+    "item_ids": [
+      "a67a1c619408d445188e7dd5b4a9960920af2090318b0ce18c5ffba217362330"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
+    "event_id": "0a7d2577d6a005c09467c87c468a783bbd5104b0cc6806335752103933ec9bcd",
+    "title_zh": "tokenizers 发布了 v1.0.0 版本，旨在实现更快的运行速度与更高的正确性。",
+    "title_en": "tokenizers version 1.0.0 has been released, focusing on faster performance and improved correctness.",
+    "first_source_id": "blog-huggingface",
+    "first_seen_at": "2026-12-16T00:00:00Z",
+    "item_ids": [
+      "21f8014500f758da61894386a45ede2866c5940745477e65c8f85b3c87fc53e6"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
+    "event_id": "a313c21b46ad28af9dc3e5369585a82c91ab6707565b28f98817994bb51dffb8",
+    "title_zh": "Google Research 2026 展望了通过科学探索与算法理论加速研究突破的愿景。",
+    "title_en": "Google Research 2026 outlines a vision for accelerating breakthroughs through bold questioning and algorithmic theory.",
+    "first_source_id": "blog-google-research",
+    "first_seen_at": "2026-12-15T20:59:00Z",
+    "item_ids": [
+      "2cd851f0da211874cdb2d07497798d42d0373bc88029cb5b72d7fa7fee9ffd3b"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
+    "event_id": "a7464330e4ed95f4ec1e8a5752ec71e6a21606d9c32fdd3b0e020fd2d9735ee8",
+    "title_zh": "Lyria 4 旨在将音乐生成过程演进为协同创作模式。",
+    "title_en": "Lyria 4 aims to evolve the process of music generation into a model of co-production.",
+    "first_source_id": "blog-deepmind",
+    "first_seen_at": "2026-12-15T18:01:30Z",
+    "item_ids": [
+      "6b2e7b3a5c370fec9ac52ac45c6243a68cdb5fe98edd2202a1b4e3822d364a21"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
+    "event_id": "96ea2b738f63cd33357d0e13cab5604f44aa527824b76a44d1406bc7b5646ce1",
+    "title_zh": "介绍了 DirectX Shader Model 6.10 和 RTX Mega Geometry 等游戏开发更新。",
+    "title_en": "Introduces updates for game developers, including DirectX Shader Model 6.10 and RTX Mega Geometry.",
+    "first_source_id": "blog-nvidia",
+    "first_seen_at": "2026-12-15T18:00:00Z",
+    "item_ids": [
+      "4e42e9c4c7b8c106a7afa2cb9799c1a4470bdab94650afce65d1a4680b9300c6"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
+    "event_id": "edd9203dda73b02e7d003041c5158f7fb15d0ce2c5fd730d0e2a08f8bb344682",
+    "title_zh": "记录了音乐人与技术团队使用 Lyria 4 进行协同创作音乐的过程与体验。",
+    "title_en": "Documents the experience of musicians and technical teams collaborating to create music using Lyria 4.",
+    "first_source_id": "yt-deepmind",
+    "first_seen_at": "2026-12-15T17:57:04Z",
+    "item_ids": [
+      "441191c2266de194a95b3a95980fb578ce628e40e0d428db6056425d70e31b1a"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
+    "event_id": "b57c91ca701e220b67e89aa6ba724e10e0555eb62518f8a8aea21716cfba143e",
+    "title_zh": "Gemini 4 被应用于协助科学研究，旨在提高研究工作的进展速度。",
+    "title_en": "Gemini 4 is being utilized to assist scientific research, aiming to accelerate the pace of progress.",
+    "first_source_id": "blog-deepmind",
+    "first_seen_at": "2026-12-15T17:53:30Z",
+    "item_ids": [
+      "eae2e5f8a61966bbe6cb3756e70338c976cc0078ac5a5ca32b65365afa128e07"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
+    "event_id": "0cacb22aa04a540206adfc8c418d9bd53806412ba4d37d76ad7902acc2fe115a",
+    "title_zh": "Ash 展示了使用 8GB Jetson 设备驱动实体机械臂，该机械臂的控制技能是通过仿真学习获得的。",
+    "title_en": "Ash demonstrates driving a real robotic arm using an 8GB Jetson, with skills acquired through simulation training.",
+    "first_source_id": "blog-huggingface",
+    "first_seen_at": "2026-12-15T15:47:52Z",
+    "item_ids": [
+      "b0322f4778df8572a95395999a4b5ec2d273d50ee5b2302b8a3cc89cbf625e0e"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
+    "event_id": "8756c0b0281e7fc5bd816474fdc2b9ecb80e45ced099ec9619eec0be595bc78d",
+    "title_zh": "媒体报道称 OpenAI 的 GPT 6.3 Astra 模型变得越来越难以控制，该内容引用了相关系统卡信息。",
+    "title_en": "Media reports suggest OpenAI's GPT 6.3 Astra model is becoming harder to control, referencing system card information.",
+    "first_source_id": "yt-two-minute-papers",
+    "first_seen_at": "2026-12-15T12:39:27Z",
+    "item_ids": [
+      "2a51e3d32efe56ca8f741d2560b14e63f5194c4b74be0d1fe08a1f997e4f46b1"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
+    "event_id": "42b56a30dc15b98212674eb59e96825aa3a2deaf61f51e827c35bf3ceaf8e027",
+    "title_zh": "发布了名为 Gemini Decision 2 的决策模型，该模型被定位为前沿决策模型。",
+    "title_en": "Gemini Decision 2 has been released, characterized as a frontier decision-making model.",
+    "first_source_id": "blog-deepmind",
+    "first_seen_at": "2026-12-15T09:55:26Z",
+    "item_ids": [
+      "5efddc4eda891ef0d9d48ba75edd277a4468f9b0757ba173654059e3673b3cd5"
     ],
     "status": "待核实",
     "topic_candidate": false
