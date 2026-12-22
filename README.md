@@ -61,7 +61,7 @@ $env:GEMINI_API_KEY = ([IO.File]::ReadAllText((Join-Path $PWD '.env')).Trim() -s
 try { python scripts/label.py } finally { Remove-Item Env:GEMINI_API_KEY }
 ```
 
-- 使用 gemini-3.1-flash-lite，每轮合计最多 6 次请求。按发布时间倒序，最多 4 次常规标注，每次最多 20 条，共最多 80 条。另有 1 次常规归并。标注和归并共用 1 次额外重试，仅用于 JSON 或字段校验失败。额度用完后留待下一轮。HTTP 429 停止本轮所有请求。
+- 使用 gemini-3.1-flash-lite，每轮合计最多 6 次请求。按发布时间倒序，最多 4 次常规标注，每次最多 20 条，共最多 80 条。另有 1 次常规归并。标注和归并共用 1 次额外重试，用于 JSON 或字段校验失败、HTTP 503。额度用完后留待下一轮。HTTP 429 停止本轮所有请求。
 - 请求指定 responseMimeType 为 application/json，responseSchema 限定字段、编号、分数和标注条数。校验失败即使重试成功也会在 run_log.json 留下最多 500 字的脱敏诊断，仅显示结构、允许的字段名和短数字，隐藏自由文本。
 - label_v2 禁止跨条目推测产品类型或用途。每 20 条最多 2 条给 5 分，未满一批最多 1 条。若模型超额，按发布时间保留最新的最高分，其余回落到 4 分并输出调整数。
 - 成功立即清除简介。每批最终失败才累计一次，仍为 pending 时保留片段供下次运行使用，无需 .cache。累计五次或发布超过 14 天即转 failed 并按版权规则删除片段。打开 [运行状态](web/status.html) 查看失败列表，本地双击打开时选择 data/items.json。仅人工决定后续处理。

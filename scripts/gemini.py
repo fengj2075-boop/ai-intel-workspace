@@ -23,6 +23,10 @@ class InvalidResponse(Failure):
     recorded = True
 
 
+class TemporaryFailure(Failure):
+    """HTTP 503 may spend the shared retry if still available."""
+
+
 class FieldError(ValueError):
     """Construct only from local field names and validated integer counts."""
 
@@ -84,6 +88,8 @@ class Gemini:
                 content = response.read()
         except HTTPError as exc:
             self.stopped = exc.code in (401, 403, 429)
+            if exc.code == 503:
+                raise TemporaryFailure('HTTP 503') from None
             raise Failure(f'HTTP {exc.code}') from None
         except (OSError, HTTPException, ValueError):
             raise Failure('网络或连接错误') from None
@@ -115,6 +121,12 @@ class Gemini:
             try:
                 result = self.once(job, prompt, rows, fields, slot)
                 return validate(result)
+            except TemporaryFailure as exc:
+                if not self.available('retry'):
+                    raise
+                self.on_invalid(job, str(exc))
+                slot = 'retry'
+                print(f'{job}: HTTP 503, retrying')
             except (ValueError, TypeError, KeyError, IndexError, AttributeError, RecursionError) as exc:
                 reason = '模型字段或响应结构无效'
                 if isinstance(exc, json.JSONDecodeError):

@@ -153,6 +153,14 @@ def test_merge_can_use_reserve(tmp_path, simulate):
     assert 'JSON 无效' in read_array(tmp_path / 'run_log.json')[1]['error']
 
 
+def test_503_shares_the_single_reserve(tmp_path, simulate):
+    setup_data(tmp_path, 21)
+    calls, rows = simulate('label', 503, 'label', 'broken')
+    assert list(map(len, calls)) == [20, 1, 1, 21]
+    assert all(x['status'] == 'labeled' for x in rows)
+    assert read_array(tmp_path / 'run_log.json')[1]['error'] == 'HTTP 503'
+
+
 def test_pending_relabel_drops_stale_unconfirmed_summary(tmp_path, simulate):
     setup_data(tmp_path)
     path = tmp_path / 'events.json'
