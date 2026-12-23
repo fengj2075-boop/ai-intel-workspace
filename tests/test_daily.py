@@ -68,6 +68,28 @@ def test_verified_status_saved(data, tmp_path, monkeypatch):
     assert daily.read(tmp_path / 'status.json') == expected
 
 
+def test_dashboard_payload_and_status(data, tmp_path, monkeypatch):
+    folder = tmp_path / 'data'
+    folder.mkdir()
+    monkeypatch.setattr(daily, 'DATA', folder)
+    monkeypatch.setenv('COLLECT','partial')
+    web = tmp_path / 'web'
+    web.mkdir()
+    for name in ('index.html','dashboard.css','dashboard.js','status.html'):
+        (web / name).write_text(name)
+    (web / 'private.txt').write_text('omit')
+    for name in ['events.json','run_log.json','github_hot.json']:
+        daily.save(folder / name, [])
+    daily.save(folder/'items.json',[{'pending_excerpt':'excerpts stay out of Pages'}])
+    daily.stage()
+    public = daily.SITE / 'data'
+    assert (daily.SITE / 'index.html').read_text() == 'index.html'
+    assert not (daily.SITE / 'private.txt').exists()
+    assert {x.stem for x in public.iterdir()} == {'items','events','status','run_log','github_hot'}
+    assert daily.read(public/'items.json')[0]['pending_excerpt'] == ''
+    assert daily.read(public/'status.json')['collect']=='partial'
+
+
 @pytest.mark.parametrize('key', ['last_success_at','run_id','attempt'])
 def test_reject_stale_pages(data, key):
     current = daily.status('success','success','success','success','now')

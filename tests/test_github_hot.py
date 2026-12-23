@@ -27,7 +27,18 @@ def test_snapshots_dedup_exact_week_and_negative(tmp_path):
     gh.snapshot(path, rows, NOW.date()+timedelta(days=7))
     assert rows[0]['growth_7d'] == -5
     gh.snapshot(path, rows, NOW.date()+timedelta(days=8))
-    assert rows[0]['growth_7d'] is None
+    assert rows[0]['growth_7d'] == -5
+
+
+@pytest.mark.parametrize('ages,expected', [
+    ([6], 6), ([8], 8), ([8, 6], 6), ([6, 7, 8], 7), ([5, 9], None)])
+def test_growth_uses_real_snapshot_nearest_week(tmp_path, ages, expected):
+    path = tmp_path / 'stars_history.csv'
+    path.write_text('date,repo,stars\n' + ''.join(
+        f'{NOW.date()-timedelta(days=n)},example/demo,{125-n}\n' for n in ages))
+    rows = [FIX['repo'] | {'stars':125}]
+    gh.snapshot(path, rows, NOW.date())
+    assert rows[0]['growth_7d'] == expected
 
 
 def test_rank_by_growth_then_stars_and_update():

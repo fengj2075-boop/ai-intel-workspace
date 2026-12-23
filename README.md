@@ -1,12 +1,27 @@
 # AI 情报工作台
 
-当前为阶段 4。每天北京时间 08:00 计划运行采集、GitHub 热门、标注、事件归并并发布 [运行状态页](https://fengj2075-boop.github.io/ai-intel-workspace/)。
+当前为阶段 5。每天北京时间 08:00 计划运行采集、GitHub 热门、标注、事件归并并发布 [今日总览](https://fengj2075-boop.github.io/ai-intel-workspace/)。
+
+## 阶段 5 今日总览
+
+前端使用原生 HTML、CSS、JavaScript，无构建步骤。Pages 首页读取同站 data/ 下的 items、events、github_hot、run_log、status 五个 JSON 文件。支持中英文与双语切换、搜索当日事件、查看原文和切换热门/新兴项目。语言偏好保存在浏览器本地，存储不可用时仍可切换。收录链接仅展示占位提示。
+
+今日新条目按 fetched_at、今日新事件按 first_seen_at 判断，日期均以北京时间为准。待核实统计全部未确认事件。来源正常数取 13 个订阅源各自最近的运行记录，同日取最后一条。右栏运行详情列出五步结果、来源明细和待人工处理的条目。来源名称和 ID 对照表维护在 web/dashboard.js 中，变更订阅名单时需同步更新。
+
+本地预览时从仓库根目录执行以下命令，仅将网页和公开数据暂存到 .cache/preview，不会采集数据或调用 Gemini。打开 [本机预览](http://127.0.0.1:8080/)，用 Ctrl+C 停止。
+
+```powershell
+python -m scripts.daily preview
+python -m http.server 8080 --bind 127.0.0.1 --directory .cache/preview
+```
+
+本机 Chrome 截图见 [桌面](docs/screens/desktop.png) 和 [手机](docs/screens/mobile.png)。截图工具不参与部署。
 
 ## 阶段 4 GitHub 热门
 
 - 编辑 [关注名单](data/repos.csv) 中的 repo（owner/repo）和 tag，或编辑 [搜索条件](data/github_queries.csv) 的 query。仅使用官方 REST。每条搜索取近 30 天推送、公开且未归档的 Star 前 5 个仓库，合并名单并去重。标签来自名单与命中的查询。latest_release 是最新正式版本的标签，无版本或查询失败时为 null。
 - 在 Python 3.12 环境执行 `python scripts/github_hot.py`，再执行一次 `python scripts/label.py`。本机 GitHub 请求匿名，Actions 仅在 GitHub 步骤使用内置 GITHUB_TOKEN。无需个人令牌。403 或 429 时跳过本轮同类后续请求。run_log 中 github:search-* 的 error 字段兼作额度诊断，search_remaining 与 core_remaining 分开，判断成败以 status 为准。
-- [快照](data/stars_history.csv) 按 UTC 日期和仓库名去重，保留当天首次记录。增长为当前 Star 总数减去恰好 7 天前的快照，无快照即 null。先排有增长数据的仓库，再排缺少历史的项目，同分看 Star 总数和最近更新时间。新兴只筛选创建不足 90 天的项目。
+- [快照](data/stars_history.csv) 按 UTC 日期和仓库名去重，保留当天首次记录。增长用当前 Star 总数减去 6 到 8 天前最接近一周的真实快照，依次选 7、6、8 天前。窗口内无记录则为 null，不估算或插值。先排有增长数据的仓库，再排缺少历史的项目，同分看 Star 总数和最近更新时间。新兴只筛选创建不足 90 天的项目。
 - [热门数据](data/github_hot.json) 前五名缺少摘要或描述变更时，与新闻共用最多 4 批、每批最多 20 条，不新增 Gemini 预算。其余新闻留待下轮。只对超长或重复描述的条目使用共享重试，合格条目照常保存。结构损坏或编号错乱仍按批处理。未确认、未标为选题且仍在近 7 天范围的单条事件每天重新参加归并。
 
 ## 阶段 3 定时更新与排错
@@ -15,7 +30,7 @@
 2. 点击某次运行，再打开 daily 作业。Collect feeds 按来源打印结果，Label and merge events 显示请求数、标注结果和归并数量。标注入口内部执行 merge_events，共用一轮 Gemini 预算。仅此步骤读取 Actions Secret `GEMINI_API_KEY`。不要将密钥写入命令、日志或工作流文件。
 3. 查看 [运行记录](data/run_log.json) 和 [五步状态](data/status.json)。部分订阅源失败仅警告，collect 为 partial。GitHub 独立记录，失败不阻断其他步骤。全部订阅源失败、标注或归并失败、提交或部署失败会标红，仍尽力保存和发布有效数据。最近成功更新时间指最近一次发布并通过线上核对的版本，页面显示北京时间。
 4. Validate data 检测无效 JSON 或条目异常清空时回退条目和事件，保留可读日志，跳过部署并标红。Scan and commit data 失败时先检查密钥扫描及 contents 写权限。敏感内容不得推送。推送权限不足时以 Actions 日志为准。
-5. Pages 来源设为 GitHub Actions。同一工作流将 web/status.html 作为首页，只上传公开数据和状态，不发布待标注片段。若 Deploy Pages 或 Verify live 失败，检查 Pages 来源、github-pages 环境和 [线上状态](https://fengj2075-boop.github.io/ai-intel-workspace/data/status.json)。线上时间戳、运行编号及尝试次数须与本轮一致，持续不符则标红。仓库保留上次成功时间。
+5. Pages 来源设为 GitHub Actions。同一工作流将 web/index.html 作为首页，仅上传网页与公开 JSON，不发布待标注片段。若 Deploy Pages 或 Verify live 失败，检查 Pages 来源、github-pages 环境和 [线上状态](https://fengj2075-boop.github.io/ai-intel-workspace/data/status.json)。线上时间戳、运行编号及尝试次数须与本轮一致，持续不符则标红。仓库保留上次成功时间。
 6. github-actions[bot] 先提交数据，线上核对后再写回最终状态。各次提交前均扫描密钥，差异为空则跳过。提交信息为 `data: daily update YYYY-MM-DD`（UTC）。新日志和新状态也算变化。排错后可重新手动运行，不要依赖机器人提交触发其他工作流。
 
 先读 [仓库规则](AGENTS.md)、[设计方案](docs/design.md) 和 [终版原型](docs/prototype.png)。
@@ -25,7 +40,7 @@
 - `scripts/` 放采集、连通性探测和提交前检查。运行时只用 Python 3.12 标准库。
 - `data/sources.csv` 启用 8 个 YouTube 频道和 5 个官方博客。保留阶段 0 的 GitHub 仓库示例并禁用。
 - `tests/fixtures/` 只存公开响应中的必要字段、统计和错误类别，不存正文、请求头、密钥或完整报错。
-- `web/status.html` 展示标注运行状态并忽略 merge-offline，`prompts/label_v2.md` 保存当前标注规则。保留 v1 用于历史对照。
+- `web/status.html` 兼容旧链接，跳到首页右栏的来源运行状态。`prompts/label_v2.md` 保存当前标注规则。保留 v1 用于历史对照。
 - `.github/workflows/phase0.yml` 使用标准 Linux 运行器。只在工作流文件推入 main 或手动触发时执行。仓库内容只读，不使用 Gemini 密钥。
 
 ## 离线检查
@@ -80,7 +95,7 @@ try { python scripts/label.py } finally { Remove-Item Env:GEMINI_API_KEY }
 - 使用 gemini-3.1-flash-lite，每轮合计最多 6 次请求。按发布时间倒序，最多 4 次常规标注，每次最多 20 条，共最多 80 条。另有 1 次常规归并。标注和归并共用 1 次额外重试，用于 JSON 或字段校验失败、HTTP 503。额度用完后留待下一轮。HTTP 429 停止本轮所有请求。
 - 请求指定 responseMimeType 为 application/json，responseSchema 限定字段、编号、分数和标注条数。校验失败即使重试成功也会在 run_log.json 留下最多 500 字的脱敏诊断，仅显示结构、允许的字段名和短数字，隐藏自由文本。
 - label_v2 禁止跨条目推测产品类型或用途。每 20 条最多 2 条给 5 分，未满一批最多 1 条。若模型超额，按发布时间保留最新的最高分，其余回落到 4 分并输出调整数。
-- 成功立即清除简介。每批最终失败才累计一次，仍为 pending 时保留片段供下次运行使用，无需 .cache。累计五次或发布超过 14 天即转 failed 并按版权规则删除片段。打开 [运行状态](web/status.html) 查看失败列表，本地双击打开时选择 data/items.json。仅人工决定后续处理。
+- 成功立即清除简介。每批最终失败才累计一次，仍为 pending 时保留片段供下次运行使用，无需 .cache。累计五次或发布超过 14 天即转 failed 并按版权规则删除片段。打开 [运行状态](https://fengj2075-boop.github.io/ai-intel-workspace/#status) 展开运行详情查看失败列表。仅人工决定后续处理。
 - 归并近 7 天的已标注条目，按最早发布时间确定首发。模型提议的组合还须每对标题去除常见虚词后的词集交并比至少 50%，证据不足时各自成事件，双语摘要用作单条事件标题。保留已有确认、选题和跨出窗口的事件。模型失败保留原事件文件。
 - run_log.json 用 label 和 merge 标识任务，new_count 记录成功标注数或新增事件 ID 数。merge-offline 为本次离线修正记录。下次运行自动重新选取 pending，按发布时间排序，积压时可能顺延。
 

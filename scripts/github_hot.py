@@ -40,14 +40,15 @@ def csv_rows(path):
 def snapshot(path, rows, day):
     history = csv_rows(path) if path.exists() else []
     seen = {(r['date'], r['repo'].lower()): int(r['stars']) for r in history}
-    prior = (day - timedelta(days=7)).isoformat()
+    # Closest to one week, preferring the more recent observation on a tie.
+    prior = [(day - timedelta(days=n)).isoformat() for n in (7, 6, 8)]
     for r in rows:
         name = r['full_name']
         key = (day.isoformat(), name.lower())
         if key not in seen:
             history.append(dict(date=key[0], repo=name, stars=r['stars']))
             seen[key] = r['stars']
-        old = seen.get((prior, name.lower()))
+        old = next((seen[d, key[1]] for d in prior if (d, key[1]) in seen), None)
         r['growth_7d'] = None if old is None else r['stars'] - old
     tmp = path.with_suffix('.csv.tmp')
     with tmp.open('w', encoding='utf8', newline='') as f:

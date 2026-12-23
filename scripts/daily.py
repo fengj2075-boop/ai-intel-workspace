@@ -89,16 +89,21 @@ def status(collect, label, commit, deploy, stamp):
                 github=os.getenv('HOT_RESULT', 'skipped'), commit=commit, deploy=deploy)
 
 
-def stage():
-    public = SITE / 'data'
+def stage(*, preview=False):
+    site = CACHE / 'preview' if preview else SITE
+    public = site / 'data'
     public.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(DATA.parent / 'web/status.html', SITE / 'index.html')
-    for name in (*FILES[1:], 'sources.csv', 'github_hot.json'):
+    for name in ('index.html', 'dashboard.css', 'dashboard.js', 'status.html'):
+        shutil.copyfile(DATA.parent / 'web' / name, site / name)
+    for name in (*FILES[1:], 'github_hot.json'):
         shutil.copyfile(DATA / name, public / name)
     items = read(DATA / 'items.json')
     for item in items:
         item['pending_excerpt'] = ''
     save(public / 'items.json', items)
+    if preview:
+        shutil.copyfile(DATA / 'status.json', public / 'status.json')
+        return
     save(public / 'status.json', status(os.environ['COLLECT'], os.environ['LABEL'],
                                        'success', 'success', utc(datetime.now(UTC))))
 
@@ -163,6 +168,8 @@ if __name__ == '__main__':
                 print('github=' + github, file=output)
         case 'stage':
             stage()
+        case 'preview':
+            stage(preview=True)
         case 'verify':
             sys.exit(int(not verify(os.environ['PAGE_URL'], read(SITE / 'data/status.json'))))
         case 'finish':
