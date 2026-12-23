@@ -101,7 +101,7 @@ def test_projects_share_news_budget(tmp_path, simulate):
 
 def test_selection_budget_and_merge(tmp_path, simulate):
     data = setup_data(tmp_path, 83)
-    data[3]['title'] = data[4]['title'] = 'Sample launch'
+    data[3]['title'] = data[4]['title'] = 'ExampleLab introduces Aurora'
     data[-1]['summary_basis'] = 'title'
     save(tmp_path / 'items.json', data)
     calls, items = simulate('missing', 'label', 'label', 'label', 'label', 'merge')

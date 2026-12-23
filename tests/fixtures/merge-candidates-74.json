@@ -1,0 +1,71 @@
+{
+  "snapshot": "89f5142",
+  "groups": [
+    {
+      "ids": [
+        5,
+        7,
+        12,
+        19,
+        25
+      ],
+      "confidence": "high",
+      "shared_entities": [
+        "Lyria-4"
+      ],
+      "title_zh": "Lyria 4音乐生成与协作教程系列",
+      "title_en": "Lyria 4 Music Generation and Co-production Series"
+    },
+    {
+      "ids": [
+        53,
+        72
+      ],
+      "confidence": "high",
+      "shared_entities": [
+        "Hebbia",
+        "GPT-6.3"
+      ],
+      "title_zh": "Hebbia集成GPT-6.3提升分析效率",
+      "title_en": "Hebbia Improves Analysis Efficiency with GPT-6.3"
+    },
+    {
+      "ids": [
+        56,
+        57
+      ],
+      "confidence": "high",
+      "shared_entities": [
+        "OpenAI",
+        "Voyager"
+      ],
+      "title_zh": "推出OpenAI Voyager项目",
+      "title_en": "Introducing OpenAI Voyager"
+    },
+    {
+      "ids": [
+        55,
+        58
+      ],
+      "confidence": "high",
+      "shared_entities": [
+        "GPT-Ada"
+      ],
+      "title_zh": "物理学家利用GPT-Ada进行科学研究",
+      "title_en": "Physicists Using GPT-Ada for Research"
+    },
+    {
+      "ids": [
+        69,
+        71
+      ],
+      "confidence": "high",
+      "shared_entities": [
+        "ChatGPT",
+        "Financial Services"
+      ],
+      "title_zh": "金融服务版ChatGPT更新",
+      "title_en": "Updates to ChatGPT for Financial Services"
+    }
+  ]
+}

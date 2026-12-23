@@ -24,18 +24,6 @@
     "topic_candidate": false
   },
   {
-    "event_id": "81a90f19b4e497a73687ec45789d15d158b323a0a656b1a91d89648bb9313c34",
-    "title_zh": "新版 ChatGPT 金融服务版搭载 GPT-6.3 Astra。",
-    "title_en": "The new ChatGPT for Financial Services is powered by GPT-6.3 Astra.",
-    "first_source_id": "yt-openai",
-    "first_seen_at": "2026-12-22T19:47:14Z",
-    "item_ids": [
-      "21d402e8c92c0832fae40819c7586691f91966cb283b7d6918e1848ef294174a"
-    ],
-    "status": "待核实",
-    "topic_candidate": false
-  },
-  {
     "event_id": "ada2acab77f49b96ec485bce6df2c9a5e58c57ea5fa8f6837daff3897b8cbbe6",
     "title_zh": "Qodo 联合创始人讨论 AI 编程普及后的代码质量挑战。",
     "title_en": "Qodo co-founder discusses code quality challenges as AI programming becomes easier.",
@@ -48,13 +36,14 @@
     "topic_candidate": false
   },
   {
-    "event_id": "59a85013b2162f9daa3e9132f4ecdc87e1d0391cc572f0d21f228a81f0945ef2",
-    "title_zh": "金融版 ChatGPT 集成 GPT-6.3 Astra 并增强金融分析。",
-    "title_en": "ChatGPT for Financial Services integrates GPT-6.3 Astra for improved financial analysis.",
+    "event_id": "9121e587a74e442a1fb46bb181f9ab5d9151d83f122b9bd9ece78adcdf148813",
+    "title_zh": "金融服务版ChatGPT更新",
+    "title_en": "Updates to ChatGPT for Financial Services",
     "first_source_id": "blog-openai",
     "first_seen_at": "2026-12-22T19:00:00Z",
     "item_ids": [
-      "485b3725f878d0a2ea3e616c21dc54c943f5e826eea4820477d087db0ee87d58"
+      "485b3725f878d0a2ea3e616c21dc54c943f5e826eea4820477d087db0ee87d58",
+      "21d402e8c92c0832fae40819c7586691f91966cb283b7d6918e1848ef294174a"
     ],
     "status": "待核实",
     "topic_candidate": false
@@ -193,8 +182,8 @@
   },
   {
     "event_id": "2b27eec0a86c0fc8ef3c42d06ee79eef95b38ddafc0fdced442b644e9f1d454f",
-    "title_zh": "OpenAI 推出 Voyager 合作项目",
-    "title_en": "OpenAI introduces the Voyager project",
+    "title_zh": "推出OpenAI Voyager项目",
+    "title_en": "Introducing OpenAI Voyager",
     "first_source_id": "blog-openai",
     "first_seen_at": "2026-12-21T14:00:00Z",
     "item_ids": [
@@ -230,8 +219,8 @@
   },
   {
     "event_id": "a4142c322da89ac6c2bf0ef040846a4f4e2c51df8d5eae024a061827792b8468",
-    "title_zh": "Hebbia 利用 GPT-6.3 Astra 提升数据处理效率",
-    "title_en": "Hebbia improves processing efficiency with GPT-6.3 Astra",
+    "title_zh": "Hebbia集成GPT-6.3提升分析效率",
+    "title_en": "Hebbia Improves Analysis Efficiency with GPT-6.3",
     "first_source_id": "blog-openai",
     "first_seen_at": "2026-12-21T00:00:00Z",
     "item_ids": [

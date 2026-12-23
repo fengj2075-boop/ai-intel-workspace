@@ -48,7 +48,7 @@
         "content": {
           "parts": [
             {
-              "text": "[{\"ids\":[2,1],\"title_zh\":\"示例发布\",\"title_en\":\"Sample launch\"}]"
+              "text": "[{\"ids\":[2,1],\"confidence\":\"high\",\"shared_entities\":[\"ExampleLab\",\"Aurora\"],\"title_zh\":\"示例发布\",\"title_en\":\"Sample launch\"}]"
             }
           ]
         }

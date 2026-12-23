@@ -96,7 +96,8 @@ try { python scripts/label.py } finally { Remove-Item Env:GEMINI_API_KEY }
 - 请求指定 responseMimeType 为 application/json，responseSchema 限定字段、编号、分数和标注条数。校验失败即使重试成功也会在 run_log.json 留下最多 500 字的脱敏诊断，仅显示结构、允许的字段名和短数字，隐藏自由文本。
 - label_v2 禁止跨条目推测产品类型或用途。每 20 条最多 2 条给 5 分，未满一批最多 1 条。若模型超额，按发布时间保留最新的最高分，其余回落到 4 分并输出调整数。
 - 成功立即清除简介。每批最终失败才累计一次，仍为 pending 时保留片段供下次运行使用，无需 .cache。累计五次或发布超过 14 天即转 failed 并按版权规则删除片段。打开 [运行状态](https://fengj2075-boop.github.io/ai-intel-workspace/#status) 展开运行详情查看失败列表。仅人工决定后续处理。
-- 归并近 7 天的已标注条目，按最早发布时间确定首发。模型提议的组合还须每对标题去除常见虚词后的词集交并比至少 50%，证据不足时各自成事件，双语摘要用作单条事件标题。保留已有确认、选题和跨出窗口的事件。模型失败保留原事件文件。
+- 归并近 7 天的已标注条目，按最早发布时间确定首发。先从条目英文标题或原标题提取产品、模型、公司、数字与专名候选，英文摘要只辅助模型理解，不算实体证据。模型输出 confidence 和 shared_entities，仅保留 high、组内首尾相隔不超过 72 小时且至少两个不同实体能在每条标题中核实的同一事件。单独共享主题不足以合并，未通过的条目各自成事件。保留已确认、选题和跨出窗口的事件。模型失败保留原事件文件。
+- 离线回归命令为 `python -m pytest tests/test_merge_events.py -q`。74 条回放候选保存在 `tests/fixtures/merge-candidates-74.json`，编号对应提交 89f5142 中 items.json 按发布时间升序稳定排列后的序号（从 1 开始），不同于每日 7 天窗口内的编号。运行时只在作业输出中记录候选编号、置信度、已核实实体数和判定，不改变 events.json 字段。看板按 source_id 去重计数。
 - run_log.json 用 label 和 merge 标识任务，new_count 记录成功标注数或新增事件 ID 数。merge-offline 为本次离线修正记录。下次运行自动重新选取 pending，按发布时间排序，积压时可能顺延。
 
 ## 阶段 0 手动摸底
