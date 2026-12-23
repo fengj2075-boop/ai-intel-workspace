@@ -24,18 +24,6 @@
     "topic_candidate": false
   },
   {
-    "event_id": "02c7f5bf7e5b8b82dbdee04d3318da54d8b3483394142f88d2773c939693d92f",
-    "title_zh": "GPT-6.3 Astra 助力 Hebbia 减少分析步骤。",
-    "title_en": "GPT-6.3 Astra helps Hebbia achieve the same results in fewer steps.",
-    "first_source_id": "yt-openai",
-    "first_seen_at": "2026-12-22T19:48:07Z",
-    "item_ids": [
-      "87ea2f3a2f64dc951cb950b00cf79df2fd95b8c9ed498738a9e00df82c4d4114"
-    ],
-    "status": "待核实",
-    "topic_candidate": false
-  },
-  {
     "event_id": "81a90f19b4e497a73687ec45789d15d158b323a0a656b1a91d89648bb9313c34",
     "title_zh": "新版 ChatGPT 金融服务版搭载 GPT-6.3 Astra。",
     "title_en": "The new ChatGPT for Financial Services is powered by GPT-6.3 Astra.",
@@ -206,7 +194,7 @@
   {
     "event_id": "2b27eec0a86c0fc8ef3c42d06ee79eef95b38ddafc0fdced442b644e9f1d454f",
     "title_zh": "OpenAI 推出 Voyager 合作项目",
-    "title_en": "OpenAI launches Voyager collaboration project",
+    "title_en": "OpenAI introduces the Voyager project",
     "first_source_id": "blog-openai",
     "first_seen_at": "2026-12-21T14:00:00Z",
     "item_ids": [
@@ -241,6 +229,19 @@
     "topic_candidate": false
   },
   {
+    "event_id": "a4142c322da89ac6c2bf0ef040846a4f4e2c51df8d5eae024a061827792b8468",
+    "title_zh": "Hebbia 利用 GPT-6.3 Astra 提升数据处理效率",
+    "title_en": "Hebbia improves processing efficiency with GPT-6.3 Astra",
+    "first_source_id": "blog-openai",
+    "first_seen_at": "2026-12-21T00:00:00Z",
+    "item_ids": [
+      "8d12fe1fc95325c9ac779a82c7bd648a4ca2ab4ace7dea8f1c24b7b5dba52770",
+      "87ea2f3a2f64dc951cb950b00cf79df2fd95b8c9ed498738a9e00df82c4d4114"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
     "event_id": "4998edc61bd900043337876e8d79282869e1e2fb184771bfe84072388b8c1b03",
     "title_zh": "OpenAI 发布网络安全模型 GPT-6.2 Cyber。",
     "title_en": "OpenAI introduced GPT-6.2 Cyber, a new model for vulnerability research, accessible via Daybreak Red.",
@@ -248,18 +249,6 @@
     "first_seen_at": "2026-12-21T00:00:00Z",
     "item_ids": [
       "7bcfd617ed679f324479c874c8106c8fb58a3e78411c4a1ce2c7e5aeac096ccf"
-    ],
-    "status": "待核实",
-    "topic_candidate": false
-  },
-  {
-    "event_id": "ee343e6ec90106addde929be462b17622e31bf213d3189594ec27475f209774c",
-    "title_zh": "Hebbia 使用 GPT-6.3 Astra 提升数据处理流程效率。",
-    "title_en": "Hebbia integrated GPT-6.3 Astra to reduce the steps required for complex data analysis tasks.",
-    "first_source_id": "blog-openai",
-    "first_seen_at": "2026-12-21T00:00:00Z",
-    "item_ids": [
-      "8d12fe1fc95325c9ac779a82c7bd648a4ca2ab4ace7dea8f1c24b7b5dba52770"
     ],
     "status": "待核实",
     "topic_candidate": false
