@@ -362,5 +362,110 @@
     "status": "success",
     "new_count": 20,
     "error": ""
+  },
+  {
+    "date": "2026-12-23",
+    "source_id": "yt-openai",
+    "status": "success",
+    "new_count": 4,
+    "error": ""
+  },
+  {
+    "date": "2026-12-23",
+    "source_id": "yt-anthropic",
+    "status": "failed",
+    "new_count": 0,
+    "error": "HTTP 503"
+  },
+  {
+    "date": "2026-12-23",
+    "source_id": "yt-deepmind",
+    "status": "success",
+    "new_count": 0,
+    "error": ""
+  },
+  {
+    "date": "2026-12-23",
+    "source_id": "yt-huggingface",
+    "status": "failed",
+    "new_count": 0,
+    "error": "HTTP 503"
+  },
+  {
+    "date": "2026-12-23",
+    "source_id": "yt-karpathy",
+    "status": "failed",
+    "new_count": 0,
+    "error": "HTTP 503"
+  },
+  {
+    "date": "2026-12-23",
+    "source_id": "yt-two-minute-papers",
+    "status": "success",
+    "new_count": 1,
+    "error": ""
+  },
+  {
+    "date": "2026-12-23",
+    "source_id": "yt-yannic-kilcher",
+    "status": "success",
+    "new_count": 1,
+    "error": ""
+  },
+  {
+    "date": "2026-12-23",
+    "source_id": "yt-ai-explained",
+    "status": "failed",
+    "new_count": 0,
+    "error": "HTTP 503"
+  },
+  {
+    "date": "2026-12-23",
+    "source_id": "blog-openai",
+    "status": "success",
+    "new_count": 3,
+    "error": ""
+  },
+  {
+    "date": "2026-12-23",
+    "source_id": "blog-deepmind",
+    "status": "success",
+    "new_count": 1,
+    "error": ""
+  },
+  {
+    "date": "2026-12-23",
+    "source_id": "blog-huggingface",
+    "status": "success",
+    "new_count": 0,
+    "error": ""
+  },
+  {
+    "date": "2026-12-23",
+    "source_id": "blog-google-research",
+    "status": "success",
+    "new_count": 1,
+    "error": ""
+  },
+  {
+    "date": "2026-12-23",
+    "source_id": "blog-nvidia",
+    "status": "success",
+    "new_count": 0,
+    "error": ""
+  },
+  {
+    "date": "2026-12-23",
+    "source_id": "label",
+    "status": "success",
+    "new_count": 11,
+    "error": ""
+  },
+  {
+    "date": "2026-12-23",
+    "source_id": "merge",
+    "status": "success",
+    "new_count": 11,
+    "error": ""
   }
 ]

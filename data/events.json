@@ -1,5 +1,125 @@
 [
   {
+    "event_id": "5c79699ff8613e05033711df248f6fa16d7ff7b0aa587fbf7a0ca81fbe501036",
+    "title_zh": "Skydive 可在 ChatGPT 中创建并即时编辑视觉效果。",
+    "title_en": "Skydive allows for creating and live editing of visual effects within ChatGPT.",
+    "first_source_id": "yt-openai",
+    "first_seen_at": "2026-12-22T21:00:18Z",
+    "item_ids": [
+      "dd0d2bd75a98efa44946e9573e9ea897f6cf5e74d6307243f8794b39ade703a8"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
+    "event_id": "51c17e1b725d016d9f18742eebdd126e522b69fb5ec6fdebf641b33a931d06b9",
+    "title_zh": "论文讨论了稀疏注意力机制中的原生位置索引问题。",
+    "title_en": "The paper discusses native position reindexing for sparse attention mechanisms.",
+    "first_source_id": "yt-yannic-kilcher",
+    "first_seen_at": "2026-12-22T20:26:15Z",
+    "item_ids": [
+      "047fface4e53ea6b41851a6d2d6a1d06a1fa07da945ac36a642ba5ea3f6db224"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
+    "event_id": "81a90f19b4e497a73687ec45789d15d158b323a0a656b1a91d89648bb9313c34",
+    "title_zh": "新版 ChatGPT 金融服务版搭载 GPT-6.3 Astra。",
+    "title_en": "The new ChatGPT for Financial Services is powered by GPT-6.3 Astra.",
+    "first_source_id": "yt-openai",
+    "first_seen_at": "2026-12-22T19:47:14Z",
+    "item_ids": [
+      "21d402e8c92c0832fae40819c7586691f91966cb283b7d6918e1848ef294174a"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
+    "event_id": "ada2acab77f49b96ec485bce6df2c9a5e58c57ea5fa8f6837daff3897b8cbbe6",
+    "title_zh": "Qodo 联合创始人讨论 AI 编程普及后的代码质量挑战。",
+    "title_en": "Qodo co-founder discusses code quality challenges as AI programming becomes easier.",
+    "first_source_id": "yt-openai",
+    "first_seen_at": "2026-12-22T19:00:30Z",
+    "item_ids": [
+      "59663d1984f612def199bca7e6136588e68531cd49ee821da2f9e250898ef7d3"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
+    "event_id": "59a85013b2162f9daa3e9132f4ecdc87e1d0391cc572f0d21f228a81f0945ef2",
+    "title_zh": "金融版 ChatGPT 集成 GPT-6.3 Astra 并增强金融分析。",
+    "title_en": "ChatGPT for Financial Services integrates GPT-6.3 Astra for improved financial analysis.",
+    "first_source_id": "blog-openai",
+    "first_seen_at": "2026-12-22T19:00:00Z",
+    "item_ids": [
+      "485b3725f878d0a2ea3e616c21dc54c943f5e826eea4820477d087db0ee87d58"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
+    "event_id": "ef2323c46af51b5e4500691a4c629091c2c3af5d8dc70d6615835d268e0d28dc",
+    "title_zh": "媒体报道提及 OpenAI 的百万美元证明相关论文。",
+    "title_en": "Media report mentions a paper regarding OpenAI's million dollar proof.",
+    "first_source_id": "yt-two-minute-papers",
+    "first_seen_at": "2026-12-22T17:09:08Z",
+    "item_ids": [
+      "2647b23da3f8fe043061329627469a131acb6ac6cb42d95f3c12c7bc1990c353"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
+    "event_id": "8d7542cde4177923d614d916d824f116a1bb69a2b00a6ab921b7fc65d70d004a",
+    "title_zh": "Google Shopping 探索无嵌入式主题发现技术。",
+    "title_en": "Google Shopping explores embedding-free topic discovery techniques.",
+    "first_source_id": "blog-google-research",
+    "first_seen_at": "2026-12-22T15:57:40Z",
+    "item_ids": [
+      "55a0adcd6d2da9768ea11034751ebb9d051ca89474cae8763c660c888d7e49f7"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
+    "event_id": "6c71a4351260ab5ff9e072bed9b2cb9917859527c4f71b7dded518dbf91e749d",
+    "title_zh": "Google DeepMind 评估 AI 代理的安全监管方案。",
+    "title_en": "Google DeepMind assesses security oversight for AI agents.",
+    "first_source_id": "blog-deepmind",
+    "first_seen_at": "2026-12-22T14:02:46Z",
+    "item_ids": [
+      "3df0162a4f68cdb9525d10c6f44e0cb78eb187f9bb46e9d008f0861d39c41842"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
+    "event_id": "5c48c1f7f4175b5a62b86988bc0989433e851f8e06045e802831790ba4a39d64",
+    "title_zh": "OpenAI 阐述其评估训练安全性的案例方法。",
+    "title_en": "OpenAI explains its approach to assessing safety cases for model training.",
+    "first_source_id": "blog-openai",
+    "first_seen_at": "2026-12-22T12:00:00Z",
+    "item_ids": [
+      "bcb138e2775990be6991134609da10ff5fd28a9a6e2fe1ffd80cf02ee21f8f94"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
+    "event_id": "2e88bc4e0d81b82bf4a2c8b2eabcbbc85cb4345056bbd4ff64ca5673d58018dc",
+    "title_zh": "OpenAI 将在多伦多开设办事处并进行本地招聘。",
+    "title_en": "OpenAI is opening an office in Toronto and hiring locally.",
+    "first_source_id": "blog-openai",
+    "first_seen_at": "2026-12-22T00:00:00Z",
+    "item_ids": [
+      "f0d10c2831494cc6f6aca0519122e5f3c7f2b5e8c8aa8a4f5951100695989330"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
     "event_id": "95fe45e9371fd362e917b3a68ace78193c6ffc08536c55d6da5800bfc880485e",
     "title_zh": "Qodo 采用 GPT-6 模型后代码审查漏洞采纳率提升 20%。",
     "title_en": "Qodo reported a 20% increase in bug fix adoption rates after upgrading to GPT-6.",
@@ -73,8 +193,8 @@
   },
   {
     "event_id": "2b27eec0a86c0fc8ef3c42d06ee79eef95b38ddafc0fdced442b644e9f1d454f",
-    "title_zh": "OpenAI Voyager 项目发布",
-    "title_en": "Launch of the OpenAI Voyager project",
+    "title_zh": "OpenAI 发布 Voyager AI 合作项目",
+    "title_en": "Launch of OpenAI Voyager AI collaboration project",
     "first_source_id": "blog-openai",
     "first_seen_at": "2026-12-21T14:00:00Z",
     "item_ids": [
@@ -109,6 +229,19 @@
     "topic_candidate": false
   },
   {
+    "event_id": "a4142c322da89ac6c2bf0ef040846a4f4e2c51df8d5eae024a061827792b8468",
+    "title_zh": "Hebbia 采用 GPT-6.3 Astra 提升处理效率",
+    "title_en": "Hebbia increases efficiency using GPT-6.3 Astra",
+    "first_source_id": "blog-openai",
+    "first_seen_at": "2026-12-21T00:00:00Z",
+    "item_ids": [
+      "8d12fe1fc95325c9ac779a82c7bd648a4ca2ab4ace7dea8f1c24b7b5dba52770",
+      "87ea2f3a2f64dc951cb950b00cf79df2fd95b8c9ed498738a9e00df82c4d4114"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
     "event_id": "4998edc61bd900043337876e8d79282869e1e2fb184771bfe84072388b8c1b03",
     "title_zh": "OpenAI 发布网络安全模型 GPT-6.2 Cyber。",
     "title_en": "OpenAI introduced GPT-6.2 Cyber, a new model for vulnerability research, accessible via Daybreak Red.",
@@ -116,18 +249,6 @@
     "first_seen_at": "2026-12-21T00:00:00Z",
     "item_ids": [
       "7bcfd617ed679f324479c874c8106c8fb58a3e78411c4a1ce2c7e5aeac096ccf"
-    ],
-    "status": "待核实",
-    "topic_candidate": false
-  },
-  {
-    "event_id": "ee343e6ec90106addde929be462b17622e31bf213d3189594ec27475f209774c",
-    "title_zh": "Hebbia 使用 GPT-6.3 Astra 提升数据处理流程效率。",
-    "title_en": "Hebbia integrated GPT-6.3 Astra to reduce the steps required for complex data analysis tasks.",
-    "first_source_id": "blog-openai",
-    "first_seen_at": "2026-12-21T00:00:00Z",
-    "item_ids": [
-      "8d12fe1fc95325c9ac779a82c7bd648a4ca2ab4ace7dea8f1c24b7b5dba52770"
     ],
     "status": "待核实",
     "topic_candidate": false
