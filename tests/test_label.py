@@ -52,17 +52,51 @@ def simulate(monkeypatch, tmp_path):
             response = next(answers)
             if isinstance(response, int):
                 raise HTTPError(req.full_url, response, 'test-value', {}, None)
-            obj = fixtures[response]
-            if response == 'label':
+            obj = fixtures['label' if response == 'long' else response]
+            if response in ('label', 'long'):
                 part = obj['candidates'][0]['content']['parts'][0]
                 template = json.loads(part['text'])[0]
-                part['text'] = json.dumps([dict(template, n=r['n']) for r in rows])
+                output = [dict(template, n=r['n']) for r in rows]
+                if response == 'long':
+                    output[-1]['summary_zh'] = '字' * 61
+                part['text'] = json.dumps(output)
             return io.BytesIO(json.dumps(obj).encode())
 
         monkeypatch.setattr(client.opener, 'open', post)
         label.run(tmp_path, client, now)
         return requests, read_array(tmp_path / 'items.json')
     return execute
+
+
+@pytest.mark.parametrize('retry', ['label','long'])
+def test_only_overlong_row_retried(tmp_path, simulate, retry):
+    setup_data(tmp_path, 3)
+    calls, rows = simulate('long', retry, 'empty')
+    assert [x['title'] for x in calls[1]] == ['0']
+    assert all(x['status']=='labeled' for x in rows[1:])
+    assert rows[0]['status'] == ('pending' if retry=='long' else 'labeled')
+    assert bool(rows[0]['pending_excerpt']) == (retry=='long')
+
+
+def test_twenty_singletons_reconsidered(tmp_path, simulate):
+    setup_data(tmp_path, 20)
+    simulate('label','empty')
+    assert len(read_array(tmp_path/'events.json')) == 20
+    calls, _ = simulate('empty', now=NOW+timedelta(days=1))
+    assert len(calls)==1 and len(calls[0])==20
+    calls, _ = simulate(now=NOW+timedelta(days=8))
+    assert calls==[] and len(read_array(tmp_path/'events.json'))==20
+
+
+def test_projects_share_news_budget(tmp_path, simulate):
+    setup_data(tmp_path,80)
+    path=tmp_path/'github_hot.json'
+    save(path,[dict(full_name=f'example/repo-{i}',description='Demo package') for i in range(7)])
+    calls, rows = simulate('missing','label','label','label','label','empty')
+    assert list(map(len,calls))==[20,20,20,20,20,75]
+    assert sum('kind' in r for r in calls[0])==5
+    assert sum(x['status']=='pending' for x in rows)==5
+    assert sum(bool(x.get('summary_en')) for x in read_array(path))==5
 
 
 def test_selection_budget_and_merge(tmp_path, simulate):

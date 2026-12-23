@@ -34,6 +34,13 @@ jobs:
         continue-on-error: true
         run: python scripts/collect.py
 
+      - name: GitHub popular repositories
+        id: hot
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/github_hot.py
+
       - name: Label and merge events
         id: label
         continue-on-error: true
@@ -44,7 +51,8 @@ jobs:
       - name: Validate data and preserve logs
         id: guard
         env:
-          COLLECT: ${{ steps.collect.outcome }}
+          HOT_RESULT: ${{ steps.hot.outputs.result || 'failed' }}
+          COLLECT: ${{ steps.collect.outputs.result || 'failed' }}
           LABEL: ${{ steps.label.outcome }}
         run: python scripts/daily.py check
 
@@ -57,7 +65,8 @@ jobs:
         id: stage
         if: steps.guard.outputs.integrity == 'success' && steps.commit.outcome == 'success'
         env:
-          COLLECT: ${{ steps.collect.outcome }}
+          HOT_RESULT: ${{ steps.guard.outputs.github }}
+          COLLECT: ${{ steps.collect.outputs.result || 'failed' }}
           LABEL: ${{ steps.label.outcome }}
         run: python scripts/daily.py stage
 
@@ -82,7 +91,8 @@ jobs:
       - name: Save final status and logs
         if: ${{ !cancelled() && steps.guard.outcome == 'success' }}
         env:
-          COLLECT: ${{ steps.collect.outcome }}
+          HOT_RESULT: ${{ steps.guard.outputs.github }}
+          COLLECT: ${{ steps.collect.outputs.result || 'failed' }}
           LABEL: ${{ steps.label.outcome }}
           COMMIT: ${{ steps.commit.outcome }}
           INTEGRITY: ${{ steps.guard.outputs.integrity }}
@@ -90,4 +100,8 @@ jobs:
         run: |
           python scripts/daily.py finish
           bash scripts/commit-data.sh
-          test "$INTEGRITY" = success && test "$COMMIT" = success && test "$VERIFY" = success
+          test "$INTEGRITY" = success
+          test "$COMMIT" = success
+          test "$VERIFY" = success
+          test "$COLLECT" != failed
+          test "$LABEL" = success

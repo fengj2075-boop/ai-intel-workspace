@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-git add -- data/items.json data/events.json data/run_log.json
+git add -- data/items.json data/events.json data/run_log.json data/github_hot.json data/stars_history.csv
 if test -f data/status.json; then git add -- data/status.json; fi
 python scripts/check_secrets.py
 if git diff --cached --quiet; then

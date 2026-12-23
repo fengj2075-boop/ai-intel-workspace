@@ -8,6 +8,7 @@ from html.parser import HTMLParser
 from http.client import HTTPException
 import io
 import json
+import os
 from pathlib import Path
 import re
 import time
@@ -211,7 +212,7 @@ def load_source(source, download):
         except (OSError, HTTPException, ET.ParseError, EOFError):
             if attempt == 2:
                 raise
-        time.sleep(2 ** (attempt + 1))
+        time.sleep((5, 20)[attempt])
 
 
 def reason(exc):
@@ -251,7 +252,13 @@ def recent(batch, now):
     return picked.values()
 
 
-def collect(directory=DATA, download=fetch, *, now=None):
+def collection_status(total, failures):
+    if not total or failures == total:
+        return 'failed'
+    return 'partial' if failures else 'success'
+
+
+def collect(directory=DATA, download=fetch, *, now=None, report=False):
     now = (now or dt.datetime.now(dt.UTC)).astimezone(dt.UTC).replace(microsecond=0)
     day = now.date().isoformat()
     items = read_array(directory / 'items.json')
@@ -266,7 +273,12 @@ def collect(directory=DATA, download=fetch, *, now=None):
                    if r['enabled'].strip().lower() == 'true' and r['kind'] in ('youtube', 'blog')]
     initial = len(items)
     failures = 0
+    seen_youtube = False
     for src in sources:
+        if src['kind'] == 'youtube':
+            if seen_youtube:
+                time.sleep(2.5)
+            seen_youtube = True
         sid = src['id']
         record = dict(date=day, source_id=sid, status='success', new_count=0, error='')
         skipped = 0
@@ -286,8 +298,16 @@ def collect(directory=DATA, download=fetch, *, now=None):
     save(directory / 'items.json', items)
     save(directory / 'run_log.json', logs)
     print(f'sources={len(sources)} failed={failures} new={len(items)-initial} total={len(items)}')
+    if report:
+        state = collection_status(len(sources), failures)
+        if state == 'partial':
+            print(f'::warning::{failures}/{len(sources)} feeds failed, keeping collected items')
+        if os.getenv('GITHUB_OUTPUT'):
+            with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf8') as out:
+                print('result=' + state, file=out)
+        return int(state == 'failed')
     return failures
 
 
 if __name__ == '__main__':
-    raise SystemExit(int(bool(collect())))
+    raise SystemExit(collect(report=True))

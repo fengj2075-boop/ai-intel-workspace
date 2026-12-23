@@ -1,0 +1,7 @@
+{
+  "repo": {"full_name":"example/demo","description":"An example package","private":false,"stargazers_count":125,"forks_count":3,"created_at":"2026-11-01T00:00:00Z","updated_at":"2026-12-20T12:00:00Z"},
+  "release":{"tag_name":"v1.2.3"},
+  "search":{"incomplete_results":false,"items":[{"full_name":"example/demo","description":"An example package","private":false,"stargazers_count":125,"forks_count":3,"created_at":"2026-11-01T00:00:00Z","updated_at":"2026-12-20T12:00:00Z"}]},
+  "limited":{"X-RateLimit-Remaining":"0","Retry-After":"60","X-RateLimit-Reset":"1797897000"},
+  "quota":{"X-RateLimit-Remaining":"7"}
+}

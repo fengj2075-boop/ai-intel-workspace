@@ -9,6 +9,16 @@ main{background:white;border:1px solid #dde4ef;border-radius:16px;padding:24px}
 h1{font-size:24px;margin:0}h2{font-size:17px;color:#a03627}
 article{padding:12px 0;border-top:1px solid #dde4ef}a{color:#164fa3;overflow-wrap:anywhere}
 p{color:#52617a}small{display:block}
+#github{margin-top:28px;padding-top:14px;border-top:2px solid #dde4ef}
+#github h2{margin:0;font-size:20px;color:#182d46}
+#github header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;border:0;padding:5px 14px;border-radius:6px;color:#52617a;background:#edf2fa}
+button[aria-pressed=true]{background:#164fa3;color:white}
+#github article{display:grid;grid-template-columns:2em 1fr;gap:8px;padding:16px 0}
+#github a{text-decoration:none;font-weight:650}
+#github small{color:#52617a;margin-top:4px}
+#github p{margin:4px 0;font-size:14px}
+#github b{font-variant-numeric:tabular-nums;color:#52617a}
 </style>
 <main>
 <h1>AI 情报工作台 · 运行状态</h1>
@@ -18,6 +28,11 @@ p{color:#52617a}small{display:block}
 <label hidden>请选择本地 data/items.json <input type="file" accept=".json"></label>
 <h2>待人工处理</h2>
 <section></section>
+<div id="github" hidden>
+<header><h2>GitHub 热门</h2>
+<div><button aria-pressed="true">热门</button> <button aria-pressed="false">新兴</button></div></header>
+<p id="hint"></p><div id="repos"></div>
+</div>
 </main>
 <script>
 const counts = document.querySelector('#counts')
@@ -53,8 +68,8 @@ if (location.protocol === 'file:') local()
 else {
   const root = location.pathname.endsWith('/web/status.html') ? '../data/' : './data/'
   const updated = document.querySelector('#updated')
-  const names = {collect:'采集',label:'标注与归并',commit:'提交',deploy:'部署'}
-  const results = {success:'成功', failed:'失败', skipped:'跳过'}
+  const names = {collect:'采集',github:'GitHub',label:'标注与归并',commit:'提交',deploy:'部署'}
+  const results = {success:'成功', partial:'部分失败', failed:'失败', skipped:'跳过'}
   fetch(root+'status.json', {cache:'no-store'}).then(r => r.json()).then(status => {
     updated.textContent = status.last_success_at
       ? '最近成功更新 · 北京时间 ' + new Date(status.last_success_at).toLocaleString('zh-CN',
@@ -63,11 +78,53 @@ else {
       const item = document.createElement('span')
       item.textContent = title + ' · ' + (results[status[key]] || '未知')
       item.style.cssText = 'display:inline-block;margin:0 18px 8px 0;color:' +
-        (status[key] === 'success' ? '#086753' : '#a03627')
+        (status[key] === 'success' ? '#086753' : status[key] === 'partial' ? '#955102' : '#a03627')
       document.querySelector('#steps').append(item)
     }
   }).catch(() => { updated.textContent = '暂时无法读取更新时间' })
   fetch(root+'items.json', {cache:'no-store'}).then(r => r.json()).then(render).catch(local)
+  fetch(root+'github_hot.json',{cache:'no-store'}).then(r=>r.json()).then(showRepos)
+    .catch(()=>{document.querySelector('#github').hidden=false
+      document.querySelector('#hint').textContent='暂时无法读取项目数据。'})
+}
+function showRepos(rows) {
+  document.querySelector('#github').hidden=false
+  const buttons=document.querySelectorAll('#github button')
+  const box=document.querySelector('#repos')
+  function view(mode) {
+    buttons.forEach((b,i)=>b.setAttribute('aria-pressed', String(i===mode)))
+    box.replaceChildren()
+    const recent=Date.now()-90*86400000
+    const filtered=rows.filter(r=>!mode || Date.parse(r.created_at)>recent)
+    document.querySelector('#hint').textContent=(mode?'创建不满 90 天 · ':'')+
+      (filtered.length?'优先按 7 天 Star 增长排序，历史不足时按总数和更新时间排序。':'当前没有符合条件的项目。')
+    filtered.forEach((r,i)=>{
+      const card=document.createElement('article')
+      const rank=document.createElement('b')
+      rank.textContent=String(i+1).padStart(2,'0')
+      const content=document.createElement('div')
+      const link=document.createElement('a')
+      link.href='https://github.com/'+r.full_name
+      link.textContent=r.full_name
+      link.rel='noreferrer'
+      content.append(link)
+      function line(tag,text) {
+        const node=document.createElement(tag)
+        node.textContent=text
+        content.append(node)
+      }
+      const growth=r.growth_7d==null?'暂无增长数据':'7 天 '+(r.growth_7d>0?'+':'')+r.growth_7d
+      line('small','★ '+r.stars.toLocaleString('zh-CN')+' · '+growth+' · Fork '+r.forks.toLocaleString('zh-CN'))
+      if(r.summary_zh) line('p',r.summary_zh)
+      if(r.summary_en) line('p',r.summary_en)
+      const updated=new Date(r.updated_at).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false})
+      line('small',[...r.tags,r.latest_release,'更新于 '+updated+' 北京时间'].filter(Boolean).join(' · '))
+      card.append(rank,content)
+      box.append(card)
+    })
+  }
+  buttons.forEach((b,i)=>b.onclick=()=>view(i))
+  view(0)
 }
 </script>
 </html>

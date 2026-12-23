@@ -114,8 +114,8 @@ class Gemini:
                 raise FieldError(f'第 {pos} 项多余字段')
         return result
 
-    def generate(self, job, prompt, rows, fields, validate):
-        slot = job
+    def generate(self, job, prompt, rows, fields, validate, *, retry=False):
+        slot = 'retry' if retry else job
         while self.available(slot):
             self.sample = ''
             try:

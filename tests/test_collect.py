@@ -114,7 +114,7 @@ def test_timeout_isolation(tmp_path, monkeypatch):
         return rss()
 
     assert c.collect(tmp_path, get, now=NOW) == 1
-    assert delays == [2, 4]
+    assert delays == [5, 20]
     bad, good = c.read_array(tmp_path / 'run_log.json')
     assert bad['error'] == 'TimeoutError' and bad['new_count'] == 0
     assert good['new_count'] == 1
@@ -248,8 +248,26 @@ def test_xml_retries_and_isolation(tmp_path, monkeypatch, recover):
         return youtube() if recover and len(calls) == 3 else b'<feed>'
 
     assert c.collect(tmp_path, get, now=NOW) == int(not recover)
-    assert len(calls) == 3 and delays == [2, 4]
+    assert len(calls) == 3 and delays == [5, 20]
     first, second = c.read_array(tmp_path / 'run_log.json')
     assert first['error'] == ('' if recover else 'ParseError')
     assert first['status'] == ('success' if recover else 'failed')
     assert second['status'] == 'success' and second['new_count'] == 1
+
+
+def test_youtube_spacing_backoff_and_partial(tmp_path, monkeypatch, capsys):
+    sources(tmp_path, SOURCES['yt-openai'], SOURCES['yt-deepmind'])
+    delays, calls = [], []
+    monkeypatch.setattr(c.time, 'sleep', delays.append)
+    monkeypatch.setenv('GITHUB_OUTPUT', str(tmp_path / 'out'))
+    def get(url):
+        calls.append(url)
+        if url == SOURCES['yt-openai']['feed_url']:
+            return youtube()
+        raise HTTPError(url, 503, 'busy', {}, None)
+    assert c.collect(tmp_path, get, now=NOW, report=True) == 0
+    assert len(calls) == 4 and delays == [2.5, 5, 20]
+    assert '::warning::' in capsys.readouterr().out
+    assert (tmp_path / 'out').read_text().strip() == 'result=partial'
+    sources(tmp_path, SOURCES['yt-deepmind'])
+    assert c.collect(tmp_path, get, now=NOW, report=True) == 1

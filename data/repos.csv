@@ -1,0 +1,5 @@
+repo,tag
+openai/openai-python,OpenAI SDK
+huggingface/transformers,模型库
+ggml-org/llama.cpp,本地推理
+langchain-ai/langchain,应用框架

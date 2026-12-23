@@ -47,8 +47,9 @@ def check(data, baseline, collect, label):
     logs = values['run_log.json']
     recent = logs[len(baseline['run_log.json']):]
     for job, result in [('collect', collect), ('label', label)]:
-        if result != 'success' and not any(
+        if result not in ('success','partial') and not any(
                 r.get('status') == 'failed' and
+                not r.get('source_id', '').startswith('github:') and
                 ((r.get('source_id') in ('label', 'merge')) == (job == 'label')) for r in recent):
             log_failure(logs, job, 'step failed')
     if invalid:
@@ -65,20 +66,34 @@ def log_failure(logs, job, error):
                      status='failed', new_count=0, error=error))
 
 
+def check_hot(data, previous):
+    path = data / 'github_hot.json'
+    try:
+        rows = read(path)
+        if (not isinstance(rows, list) or (previous and not rows)
+                or any(not isinstance(x, dict) or not x.get('full_name') for x in rows)):
+            raise ValueError
+        return True
+    except (ValueError, OSError):
+        save(path, previous)
+        print('::warning::Invalid GitHub data, keeping previous panel')
+        return False
+
+
 def status(collect, label, commit, deploy, stamp):
     def outcome(value):
         return 'failed' if value == 'failure' else value
 
     return dict(run_id=os.environ['GITHUB_RUN_ID'], attempt=os.environ['GITHUB_RUN_ATTEMPT'],
                 last_success_at=stamp, collect=outcome(collect), label=outcome(label),
-                commit=commit, deploy=deploy)
+                github=os.getenv('HOT_RESULT', 'skipped'), commit=commit, deploy=deploy)
 
 
 def stage():
     public = SITE / 'data'
     public.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(DATA.parent / 'web/status.html', SITE / 'index.html')
-    for name in (*FILES[1:], 'sources.csv'):
+    for name in (*FILES[1:], 'sources.csv', 'github_hot.json'):
         shutil.copyfile(DATA / name, public / name)
     items = read(DATA / 'items.json')
     for item in items:
@@ -136,8 +151,16 @@ if __name__ == '__main__':
             before = {name: json.loads(subprocess.check_output(
                 ['git', 'show', 'HEAD:data/' + name])) for name in FILES}
             ok = check(DATA, before, os.environ['COLLECT'], os.environ['LABEL'])
+            github = os.environ.get('HOT_RESULT', 'failed')
+            if not check_hot(DATA, json.loads(subprocess.check_output(['git', 'show', 'HEAD:data/github_hot.json']))):
+                github = 'failed'
+            if github == 'failed':
+                logs = read(DATA / 'run_log.json')
+                log_failure(logs, 'github', 'GitHub module failed')
+                save(DATA / 'run_log.json', logs)
             with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf8') as output:
                 print('integrity=' + ('success' if ok else 'failed'), file=output)
+                print('github=' + github, file=output)
         case 'stage':
             stage()
         case 'verify':

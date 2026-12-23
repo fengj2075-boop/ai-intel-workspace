@@ -49,6 +49,16 @@ def test_failed_deploy_keeps_timestamp(data, tmp_path):
     assert row['label'] == row['commit'] == 'success'
 
 
+def test_independent_github_failure_and_partial_feeds(data, tmp_path, monkeypatch):
+    monkeypatch.setenv('HOT_RESULT','failed')
+    row = daily.status('partial','success','success','success','now')
+    assert row['collect']=='partial' and row['github']=='failed'
+    previous=[{'full_name':'example/project'}]
+    (tmp_path/'github_hot.json').write_text('{')
+    assert not daily.check_hot(tmp_path, previous)
+    assert daily.read(tmp_path/'github_hot.json')==previous
+
+
 def test_verified_status_saved(data, tmp_path, monkeypatch):
     monkeypatch.setenv('VERIFY', 'success')
     expected = daily.status('failure','success','success','success','2026-01-01T00:00:00Z')
