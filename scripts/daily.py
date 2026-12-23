@@ -1,0 +1,148 @@
+"""Guard daily data, stage a public site and check the deployed run identity."""
+from datetime import UTC, datetime
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import time
+from urllib.request import urlopen
+
+if __package__:
+    from .collect import DATA, save, utc
+else:
+    from collect import DATA, save, utc
+
+FILES = ('items.json', 'events.json', 'run_log.json')
+CACHE = DATA.parent / '.cache'
+SITE = CACHE / 'site'
+
+
+def read(path):
+    return json.loads(path.read_text(encoding='utf8'), parse_constant=reject)
+
+
+def reject(value):
+    raise ValueError('non-finite value')
+
+
+def check(data, baseline, collect, label):
+    """Roll back the content as a unit while preserving readable run records."""
+    invalid = []
+    values = {}
+    for name in FILES:
+        try:
+            rows = read(data / name)
+            if not isinstance(rows, list) or not all(isinstance(r, dict) for r in rows):
+                raise ValueError
+            if name == 'items.json' and not rows and baseline[name]:
+                raise ValueError
+            if name == 'run_log.json' and rows[:len(baseline[name])] != baseline[name]:
+                raise ValueError
+            values[name] = rows
+        except (OSError, ValueError):
+            invalid.append(name)
+            values[name] = baseline[name]
+    logs = values['run_log.json']
+    recent = logs[len(baseline['run_log.json']):]
+    for job, result in [('collect', collect), ('label', label)]:
+        if result != 'success' and not any(
+                r.get('status') == 'failed' and
+                ((r.get('source_id') in ('label', 'merge')) == (job == 'label')) for r in recent):
+            log_failure(logs, job, 'step failed')
+    if invalid:
+        for name in FILES[:2]:
+            save(data / name, baseline[name])
+        log_failure(logs, 'integrity', 'invalid: ' + ', '.join(invalid))
+    save(data / 'run_log.json', logs)
+    print('integrity=' + ('failed ' + ', '.join(invalid) if invalid else 'success'))
+    return not invalid
+
+
+def log_failure(logs, job, error):
+    logs.append(dict(date=datetime.now(UTC).date().isoformat(), source_id=job,
+                     status='failed', new_count=0, error=error))
+
+
+def status(collect, label, commit, deploy, stamp):
+    def outcome(value):
+        return 'failed' if value == 'failure' else value
+
+    return dict(run_id=os.environ['GITHUB_RUN_ID'], attempt=os.environ['GITHUB_RUN_ATTEMPT'],
+                last_success_at=stamp, collect=outcome(collect), label=outcome(label),
+                commit=commit, deploy=deploy)
+
+
+def stage():
+    public = SITE / 'data'
+    public.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(DATA.parent / 'web/status.html', SITE / 'index.html')
+    for name in (*FILES[1:], 'sources.csv'):
+        shutil.copyfile(DATA / name, public / name)
+    items = read(DATA / 'items.json')
+    for item in items:
+        item['pending_excerpt'] = ''
+    save(public / 'items.json', items)
+    save(public / 'status.json', status(os.environ['COLLECT'], os.environ['LABEL'],
+                                       'success', 'success', utc(datetime.now(UTC))))
+
+
+def verify(base, expected, fetch=urlopen, pause=time.sleep):
+    if not base.startswith('https://') or not expected.get('last_success_at'):
+        raise ValueError('missing Pages URL or timestamp')
+    for n in range(12):
+        url = (base.rstrip('/') + '/data/status.json?run=' + expected['run_id']
+               + '-' + expected['attempt'] + '-' + str(n))
+        try:
+            with fetch(url, timeout=10) as response:
+                current = json.load(response)
+            if current == expected:
+                print('Pages verified run_id=' + current['run_id']
+                      + ' last_success_at=' + current['last_success_at'])
+                return True
+        except (OSError, ValueError):
+            pass
+        if n < 11:
+            pause(10)
+    print('Pages verification failed: missing or stale status.json')
+    return False
+
+
+def finish():
+    path = DATA / 'status.json'
+    previous = read(path).get('last_success_at') if path.exists() else None
+    committed = os.environ['COMMIT'] == 'success'
+    verified = os.environ['VERIFY'] == 'success'
+    deploy = 'success' if verified else 'failed' if os.environ['INTEGRITY'] == 'success' and committed else 'skipped'
+    result = status(os.environ['COLLECT'], os.environ['LABEL'],
+                    'success' if committed else 'failed', deploy, previous)
+    if verified:
+        result = read(SITE / 'data/status.json')
+    else:
+        logs = read(DATA / 'run_log.json')
+        if not committed:
+            log_failure(logs, 'commit', 'data commit failed')
+        if deploy == 'failed':
+            log_failure(logs, 'deploy', 'Pages deployment or verification failed')
+        save(DATA / 'run_log.json', logs)
+    save(path, result)
+    print(json.dumps(result))
+
+
+if __name__ == '__main__':
+    match sys.argv[1]:
+        case 'check':
+            before = {name: json.loads(subprocess.check_output(
+                ['git', 'show', 'HEAD:data/' + name])) for name in FILES}
+            ok = check(DATA, before, os.environ['COLLECT'], os.environ['LABEL'])
+            with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf8') as output:
+                print('integrity=' + ('success' if ok else 'failed'), file=output)
+        case 'stage':
+            stage()
+        case 'verify':
+            sys.exit(int(not verify(os.environ['PAGE_URL'], read(SITE / 'data/status.json'))))
+        case 'finish':
+            finish()
+        case _:
+            sys.exit('unknown command')

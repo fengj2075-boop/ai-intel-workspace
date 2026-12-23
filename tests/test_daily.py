@@ -1,0 +1,70 @@
+import io
+import json
+import pytest
+
+from scripts import daily
+
+
+@pytest.fixture
+def data(tmp_path, monkeypatch):
+    monkeypatch.setattr(daily, 'DATA', tmp_path)
+    monkeypatch.setattr(daily, 'SITE', tmp_path / 'site')
+    for k, v in dict(GITHUB_RUN_ID='101', GITHUB_RUN_ATTEMPT='1', COLLECT='failure',
+                     LABEL='success', COMMIT='success', VERIFY='failure', INTEGRITY='success').items():
+        monkeypatch.setenv(k, v)
+    baseline = {'items.json': [{'id': 'a'}], 'events.json': [], 'run_log.json': []}
+    for name, rows in baseline.items():
+        daily.save(tmp_path / name, rows)
+    return baseline
+
+
+@pytest.mark.parametrize('name,raw', [('items.json', '[]'), ('items.json', '{'),
+                                      ('events.json', 'null'), ('run_log.json', '[NaN]')])
+def test_rollback_retains_valid_log(data, tmp_path, name, raw):
+    daily.save(tmp_path / 'run_log.json', [{'source_id': 'blog', 'status': 'success'}])
+    daily.save(tmp_path / 'events.json', [{'event_id': 'new'}])
+    (tmp_path / name).write_text(raw)
+    assert not daily.check(tmp_path, data, 'success', 'success')
+    assert daily.read(tmp_path / 'items.json') == data['items.json']
+    assert daily.read(tmp_path / 'events.json') == []
+    logs = daily.read(tmp_path / 'run_log.json')
+    assert logs[-1]['source_id'] == 'integrity'
+    if name != 'run_log.json':
+        assert logs[0]['source_id'] == 'blog'
+
+
+def test_soft_failures_keep_new_items(data, tmp_path):
+    daily.save(tmp_path / 'items.json', [{'id':'a'}, {'id':'b'}])
+    assert daily.check(tmp_path, data, 'failure', 'failure')
+    assert len(daily.read(tmp_path / 'items.json')) == 2
+    assert [x['source_id'] for x in daily.read(tmp_path / 'run_log.json')] == ['collect','label']
+
+
+def test_failed_deploy_keeps_timestamp(data, tmp_path):
+    daily.save(tmp_path / 'status.json', {'last_success_at':'previous'})
+    daily.finish()
+    row = daily.read(tmp_path / 'status.json')
+    assert row['last_success_at'] == 'previous'
+    assert row['deploy'] == row['collect'] == 'failed'
+    assert row['label'] == row['commit'] == 'success'
+
+
+def test_verified_status_saved(data, tmp_path, monkeypatch):
+    monkeypatch.setenv('VERIFY', 'success')
+    expected = daily.status('failure','success','success','success','2026-01-01T00:00:00Z')
+    (daily.SITE / 'data').mkdir(parents=True)
+    daily.save(daily.SITE / 'data/status.json', expected)
+    daily.finish()
+    assert daily.read(tmp_path / 'status.json') == expected
+
+
+@pytest.mark.parametrize('key', ['last_success_at','run_id','attempt'])
+def test_reject_stale_pages(data, key):
+    current = daily.status('success','success','success','success','now')
+    stale = dict(current, **{key:'old'})
+    def fetch(url, timeout):
+        assert '/data/status.json?run=101-1-' in url
+        return io.BytesIO(json.dumps(stale).encode())
+    assert not daily.verify('https://example.org/', current, fetch, lambda _: None)
+    stale.update(current)
+    assert daily.verify('https://example.org/', current, fetch, lambda _: None)

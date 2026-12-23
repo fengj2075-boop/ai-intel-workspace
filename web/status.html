@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>标注运行状态 · AI 情报工作台</title>
+<title>运行状态 · AI 情报工作台</title>
 <style>
 body{margin:6vh auto;padding:0 20px;max-width:740px;font:16px/1.65 system-ui;color:#182d46;background:#f4f7fb}
 main{background:white;border:1px solid #dde4ef;border-radius:16px;padding:24px}
@@ -11,7 +11,9 @@ article{padding:12px 0;border-top:1px solid #dde4ef}a{color:#164fa3;overflow-wra
 p{color:#52617a}small{display:block}
 </style>
 <main>
-<h1>标注运行状态</h1>
+<h1>AI 情报工作台 · 运行状态</h1>
+<p id="updated">最近成功更新 · 等待读取</p>
+<div id="steps"></div>
 <p id="counts" role="status">正在读取条目…</p>
 <label hidden>请选择本地 data/items.json <input type="file" accept=".json"></label>
 <h2>待人工处理</h2>
@@ -48,6 +50,24 @@ picker.querySelector('input').onchange = async event => {
   try { render(JSON.parse(await event.target.files[0].text())) } catch { local() }
 }
 if (location.protocol === 'file:') local()
-else fetch('../data/items.json', {cache:'no-store'}).then(r => r.json()).then(render).catch(local)
+else {
+  const root = location.pathname.endsWith('/web/status.html') ? '../data/' : './data/'
+  const updated = document.querySelector('#updated')
+  const names = {collect:'采集',label:'标注与归并',commit:'提交',deploy:'部署'}
+  const results = {success:'成功', failed:'失败', skipped:'跳过'}
+  fetch(root+'status.json', {cache:'no-store'}).then(r => r.json()).then(status => {
+    updated.textContent = status.last_success_at
+      ? '最近成功更新 · 北京时间 ' + new Date(status.last_success_at).toLocaleString('zh-CN',
+        {timeZone:'Asia/Shanghai',hour12:false}) : '尚无成功更新时间'
+    for (const [key, title] of Object.entries(names)) {
+      const item = document.createElement('span')
+      item.textContent = title + ' · ' + (results[status[key]] || '未知')
+      item.style.cssText = 'display:inline-block;margin:0 18px 8px 0;color:' +
+        (status[key] === 'success' ? '#086753' : '#a03627')
+      document.querySelector('#steps').append(item)
+    }
+  }).catch(() => { updated.textContent = '暂时无法读取更新时间' })
+  fetch(root+'items.json', {cache:'no-store'}).then(r => r.json()).then(render).catch(local)
+}
 </script>
 </html>

@@ -99,6 +99,7 @@ def run(directory=DATA, client=None, now=None):
     pending.sort(key=lambda x: datetime.fromisoformat(x['published_at']), reverse=True)
     scores = Counter()
     failed = 0
+    merged = False
     for start in range(0, min(len(pending), 80), 20):
         if not client.available('label'):
             break
@@ -135,6 +136,7 @@ def run(directory=DATA, client=None, now=None):
             print(f'merge failed: {exc}')
         else:
             record('merge', added)
+            merged = True
             print(f'merge events={total} new={added}')
     else:
         print('merge skipped')
@@ -144,6 +146,7 @@ def run(directory=DATA, client=None, now=None):
     for x in items:
         if x['status'] == 'failed':
             print('待人工处理', x['id'], x['last_error'])
+    return not (failed or expired) and merged
 
 
 if __name__ == '__main__':

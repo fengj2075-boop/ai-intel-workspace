@@ -1,6 +1,15 @@
 # AI 情报工作台
 
-当前为阶段 2。采集后可手动运行 Gemini 标注与事件归并。尚未开启定时任务。
+当前为阶段 3。每天北京时间 08:00 计划运行采集、标注、事件归并并发布 [运行状态页](https://fengj2075-boop.github.io/ai-intel-workspace/)。
+
+## 阶段 3 定时更新与排错
+
+1. 打开 [Daily AI intelligence](https://github.com/fengj2075-boop/ai-intel-workspace/actions/workflows/daily.yml)，点 Run workflow，选择 main 并确认。定时表达式为 `0 0 * * *`（UTC），实际启动可能延迟。手动和定时共用并发组，同一时间只运行一轮。
+2. 点击某次运行，再打开 daily 作业。Collect feeds 按来源打印结果，Label and merge events 显示请求数、标注结果和归并数量。标注入口内部执行 merge_events，共用一轮 Gemini 预算。仅此步骤读取 Actions Secret `GEMINI_API_KEY`。不要将密钥写入命令、日志或工作流文件。
+3. 单源或 AI 失败后仍提交有效数据并部署。查看 [运行记录](data/run_log.json) 的来源名、label 和 merge 记录，以及 [四步状态](data/status.json)。标注状态包含归并。部分失败时工作流仍可能为绿色。最近成功更新时间指最近一次发布并通过线上核对的版本，页面显示北京时间。
+4. Validate data 检测无效 JSON 或条目异常清空时回退条目和事件，保留可读日志，跳过部署并标红。Scan and commit data 失败时先检查密钥扫描及 contents 写权限。敏感内容不得推送。推送权限不足时以 Actions 日志为准。
+5. Pages 来源设为 GitHub Actions。同一工作流将 web/status.html 作为首页，只上传公开数据和状态，不发布待标注片段。若 Deploy Pages 或 Verify live 失败，检查 Pages 来源、github-pages 环境和 [线上状态](https://fengj2075-boop.github.io/ai-intel-workspace/data/status.json)。线上时间戳、运行编号及尝试次数须与本轮一致，持续不符则标红。仓库保留上次成功时间。
+6. github-actions[bot] 先提交数据，线上核对后再写回最终状态。各次提交前均扫描密钥，差异为空则跳过。提交信息为 `data: daily update YYYY-MM-DD`（UTC）。新日志和新状态也算变化。排错后可重新手动运行，不要依赖机器人提交触发其他工作流。
 
 先读 [仓库规则](AGENTS.md)、[设计方案](docs/design.md) 和 [终版原型](docs/prototype.png)。
 

@@ -1,0 +1,93 @@
+name: Daily AI intelligence
+on:
+  schedule:
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: daily-ai-intelligence
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  daily:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Collect feeds
+        id: collect
+        continue-on-error: true
+        run: python scripts/collect.py
+
+      - name: Label and merge events
+        id: label
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python -c "from scripts.label import run; raise SystemExit(int(not run()))"
+
+      - name: Validate data and preserve logs
+        id: guard
+        env:
+          COLLECT: ${{ steps.collect.outcome }}
+          LABEL: ${{ steps.label.outcome }}
+        run: python scripts/daily.py check
+
+      - name: Scan and commit data
+        id: commit
+        continue-on-error: true
+        run: bash scripts/commit-data.sh
+
+      - name: Prepare public files
+        id: stage
+        if: steps.guard.outputs.integrity == 'success' && steps.commit.outcome == 'success'
+        env:
+          COLLECT: ${{ steps.collect.outcome }}
+          LABEL: ${{ steps.label.outcome }}
+        run: python scripts/daily.py stage
+
+      - uses: actions/upload-pages-artifact@v4
+        id: upload
+        if: steps.stage.outcome == 'success'
+        with:
+          path: .cache/site
+
+      - name: Deploy Pages
+        id: pages
+        if: steps.upload.outcome == 'success'
+        uses: actions/deploy-pages@v4
+
+      - name: Verify live data/status.json
+        id: verify
+        if: steps.pages.outcome == 'success'
+        env:
+          PAGE_URL: ${{ steps.pages.outputs.page_url }}
+        run: python scripts/daily.py verify
+
+      - name: Save final status and logs
+        if: ${{ !cancelled() && steps.guard.outcome == 'success' }}
+        env:
+          COLLECT: ${{ steps.collect.outcome }}
+          LABEL: ${{ steps.label.outcome }}
+          COMMIT: ${{ steps.commit.outcome }}
+          INTEGRITY: ${{ steps.guard.outputs.integrity }}
+          VERIFY: ${{ steps.verify.outcome }}
+        run: |
+          python scripts/daily.py finish
+          bash scripts/commit-data.sh
+          test "$INTEGRITY" = success && test "$COMMIT" = success && test "$VERIFY" = success
