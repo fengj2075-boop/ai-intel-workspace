@@ -1,0 +1,9 @@
+{
+  "run_id": "51271519262",
+  "attempt": "1",
+  "last_success_at": "2026-12-23T07:01:55Z",
+  "collect": "failed",
+  "label": "success",
+  "commit": "success",
+  "deploy": "success"
+}
