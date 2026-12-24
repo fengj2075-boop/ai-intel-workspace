@@ -46,7 +46,7 @@ def simulate(monkeypatch, tmp_path):
             text = body['contents'][0]['parts'][0]['text']
             rows = json.loads(text.splitlines()[-1])
             if 'source_type' in rows[0]:
-                assert schema['minItems'] == schema['maxItems'] == len(rows) <= 20
+                assert schema['items']['properties']['n']['maximum'] == len(rows) <= 20
                 assert '不得推测产品类型或用途' in text
             requests.append(rows)
             response = next(answers)
@@ -112,7 +112,7 @@ def test_selection_budget_and_merge(tmp_path, simulate):
     assert '模型字段' in read_array(tmp_path / 'run_log.json')[0]['error']
     assert all(i['status'] == 'pending' for i in items[:3])
     assert all(i['status'] == 'labeled' and not i['pending_excerpt']
-               and i['credibility'] == '本人发布' and i['prompt_version'] == 'label_v2'
+               and i['credibility'] == '本人发布' and i['prompt_version'] == 'label_v3'
                and i['labeled_at'].endswith('Z') for i in items[3:])
     events = read_array(tmp_path / 'events.json')
     assert len(events) == 79 and events[-1]['item_ids'] == ['3', '4']
@@ -208,7 +208,7 @@ def test_length_diagnostic_identifies_item_without_body():
     obj = json.loads(FIX.read_text(encoding='utf8'))['label']
     row = json.loads(obj['candidates'][0]['content']['parts'][0]['text'])[0]
     row['summary_zh'] = '文' * 61
-    with pytest.raises(label.FieldError, match='n=1 summary_zh 61 字超过 60'):
+    with pytest.raises(label.FieldError, match='n=1 summary_zh 61 字超过 50'):
         label.validate([row], [{'source_type': '官方发布'}])
 
 
@@ -220,7 +220,10 @@ def test_redacted_invalid_preview():
     assert 'test-value' not in preview('["unterminated test-value', label.FIELDS)
 
 
-@pytest.mark.parametrize('field,value', [('summary_zh', '中'*61), ('summary_en', 'a '*31),
+@pytest.mark.parametrize('field,value', [('summary_zh', '中'*51), ('summary_en', 'a '*26),
+                                         ('headline_zh', '中'*17), ('headline_en', 'a '*9),
+                                         ('summary_zh', '多位开发者进行了分享'),
+                                         ('summary_zh', 'AI（解释不能超过六个字）'),
                                          ('relevance', True), ('relevance', 6), ('n', 2),
                                          ('info_type', '未知'), ('credibility', '')])
 def test_bounds(field, value):
@@ -229,3 +232,23 @@ def test_bounds(field, value):
     row[field] = value
     with pytest.raises(ValueError):
         label.validate([row], [{'source_type': '官方发布'}])
+
+
+def test_v3_limits_and_individual_validation():
+    row = dict(n=1, headline_zh='甲'*16, headline_en='a '*8, summary_zh='甲'*50,
+               summary_en='a '*25, info_type='其他', credibility='官方发布', relevance=3)
+    news = dict(source_type='官方发布')
+    repo = dict(news, kind='github')
+    values = label.validate([row, dict(row, n=2, headline_zh='甲'*17),
+                             dict(row, n=3, summary_zh='甲'*41), dict(row, n=4, summary_zh='甲'*40)],
+                            [news, news, repo, repo], isolate=True)
+    assert list(map(bool, values)) == [True, False, False, True]
+
+
+def test_event_uses_first_headlines(tmp_path, simulate):
+    setup_data(tmp_path, 2)
+    _, items = simulate('label', 'empty')
+    for event in read_array(tmp_path / 'events.json'):
+        first = items[int(event['item_ids'][0])]
+        for language in ('zh', 'en'):
+            assert event['title_' + language] == first['headline_' + language]

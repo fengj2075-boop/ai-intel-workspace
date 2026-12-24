@@ -40,7 +40,7 @@ python -m http.server 8080 --bind 127.0.0.1 --directory .cache/preview
 - `scripts/` 放采集、连通性探测和提交前检查。运行时只用 Python 3.12 标准库。
 - `data/sources.csv` 启用 8 个 YouTube 频道和 5 个官方博客。保留阶段 0 的 GitHub 仓库示例并禁用。
 - `tests/fixtures/` 只存公开响应中的必要字段、统计和错误类别，不存正文、请求头、密钥或完整报错。
-- `web/status.html` 兼容旧链接，跳到首页右栏的来源运行状态。`prompts/label_v2.md` 保存当前标注规则。保留 v1 用于历史对照。
+- `web/status.html` 兼容旧链接，跳到首页右栏的来源运行状态。`prompts/label_v3.md` 保存当前标注规则。保留 v1、v2 用于历史对照。
 - `.github/workflows/phase0.yml` 使用标准 Linux 运行器。只在工作流文件推入 main 或手动触发时执行。仓库内容只读，不使用 Gemini 密钥。
 
 ## 离线检查
@@ -94,7 +94,7 @@ try { python scripts/label.py } finally { Remove-Item Env:GEMINI_API_KEY }
 
 - 使用 gemini-3.1-flash-lite，每轮合计最多 6 次请求。按发布时间倒序，最多 4 次常规标注，每次最多 20 条，共最多 80 条。另有 1 次常规归并。标注和归并共用 1 次额外重试，用于 JSON 或字段校验失败、HTTP 503。额度用完后留待下一轮。HTTP 429 停止本轮所有请求。
 - 请求指定 responseMimeType 为 application/json，responseSchema 限定字段、编号、分数和标注条数。校验失败即使重试成功也会在 run_log.json 留下最多 500 字的脱敏诊断，仅显示结构、允许的字段名和短数字，隐藏自由文本。
-- label_v2 禁止跨条目推测产品类型或用途。每 20 条最多 2 条给 5 分，未满一批最多 1 条。若模型超额，按发布时间保留最新的最高分，其余回落到 4 分并输出调整数。
+- label_v3 面向普通读者，标题上限为中文 16 字、英文 8 词，摘要上限为中文 50 字（GitHub 40 字）、英文 25 词。事件使用首发条目的短标题。禁止跨条目推测产品类型或用途。每 20 条最多 2 条给 5 分，未满一批最多 1 条。若模型超额，按发布时间保留最新的最高分，其余回落到 4 分并输出调整数。
 - 成功立即清除简介。每批最终失败才累计一次，仍为 pending 时保留片段供下次运行使用，无需 .cache。累计五次或发布超过 14 天即转 failed 并按版权规则删除片段。打开 [运行状态](https://fengj2075-boop.github.io/ai-intel-workspace/#status) 展开运行详情查看失败列表。仅人工决定后续处理。
 - 归并近 7 天的已标注条目，按最早发布时间确定首发。先从条目英文标题或原标题提取产品、模型、公司、数字与专名候选，英文摘要只辅助模型理解，不算实体证据。模型输出 confidence 和 shared_entities，仅保留 high、组内首尾相隔不超过 72 小时且至少两个不同实体能在每条标题中核实的同一事件。单独共享主题不足以合并，未通过的条目各自成事件。保留已确认、选题和跨出窗口的事件。模型失败保留原事件文件。
 - 离线回归命令为 `python -m pytest tests/test_merge_events.py -q`。74 条回放候选保存在 `tests/fixtures/merge-candidates-74.json`，编号对应提交 89f5142 中 items.json 按发布时间升序稳定排列后的序号（从 1 开始），不同于每日 7 天窗口内的编号。运行时只在作业输出中记录候选编号、置信度、已核实实体数和判定，不改变 events.json 字段。看板按 source_id 去重计数。
@@ -125,3 +125,9 @@ try { python scripts/probe.py gemini } finally { Remove-Item Env:GEMINI_API_KEY 
 ## 运行器验收
 
 打开 [Phase 0 smoke](https://github.com/fengj2075-boop/ai-intel-workspace/actions/workflows/phase0.yml)，查看对应提交的 Verify runner 和 Offline tests 步骤。工作流验证 Python 3.12、离线样例和密钥检查，不向外部数据源或 Gemini 发出探测请求。
+
+## 仅发布已验证数据
+
+在 Actions → Daily AI intelligence → Run workflow 中选择 main，勾选「仅发布已验证数据」（deploy_only）。这会跳过订阅源、GitHub 采集和 Gemini，核验已提交的标题、摘要、事件成员和状态后沿用原有扫描、部署和线上核对。采集、标注和 GitHub 状态沿用上轮结果，更新时间为本次发布成功时间。定时任务及未勾选时仍执行完整流程。
+
+本地可运行 `python -c "from scripts.daily import DATA, snapshot; snapshot(DATA)"` 检查发布数据。

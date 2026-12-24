@@ -6,7 +6,7 @@
         "content": {
           "parts": [
             {
-              "text": "[{\"n\":1,\"summary_zh\":\"示例模型发布。\",\"summary_en\":\"A sample model launches.\",\"info_type\":\"新模型与产品发布\",\"relevance\":5,\"credibility\":\"官方发布\"}]"
+              "text": "[{\"n\":1,\"summary_zh\":\"示例模型发布。\",\"summary_en\":\"A sample model launches.\",\"info_type\":\"新模型与产品发布\",\"relevance\":5,\"credibility\":\"官方发布\",\"headline_zh\":\"示例发布模型\",\"headline_en\":\"Example launches model\"}]"
             }
           ]
         }

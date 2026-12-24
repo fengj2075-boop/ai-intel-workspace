@@ -162,3 +162,8 @@ h3,.subtitle{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:
 .reason{margin-left:38px}
 }
 @media(max-width:360px){.brand{font-size:15px}.add{padding:0 8px}#views button{padding:0 5px}#more{font-size:11px}.stat{padding:0 7px;gap:6px}.stat .square{width:32px}}
+
+.cardBody .subtitle{font-size:.87em;white-space:normal;overflow-wrap:anywhere}
+.sentence,.repo .summary{overflow-wrap:anywhere;line-height:1.55;color:#d3e0f6}
+.sentence{margin-top:.45em;font-size:.98em}
+.repo .summary{font-size:.87em}

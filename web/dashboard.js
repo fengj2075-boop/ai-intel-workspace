@@ -56,7 +56,7 @@ function link(url,title,css='') {
 }
 const tag=(value,color)=>`<span class="tag clip" style="--tag:${color}" title="${esc(value)}">${esc(value)}</span>`
 function titles(zh,en) {
-  const first=lang==='en'?en||zh:zh||en
+  const first=t(zh,en)
   const second=lang==='both'&&zh&&en?en:''
   return [first||t('未命名','Untitled'),second]
 }
@@ -113,9 +113,10 @@ function renderEvents() {
     const items=(Array.isArray(event.item_ids)?event.item_ids:[]).map(id=>index.get(id)).filter(Boolean)
     const first=items.find(x=>x.source_id===event.first_source_id)||items[0]||{}
     const name=sourceName(event.first_source_id)
-    const haystack=[name,event.title_zh,event.title_en,...items.flatMap(r=>[r.title,r.summary_zh,r.summary_en,sourceName(r.source_id),r.info_type,r.credibility])]
+    const haystack=[name,event.title_zh,event.title_en,...items.flatMap(r=>[r.title,r.headline_zh,r.headline_en,r.summary_zh,r.summary_en,sourceName(r.source_id),r.info_type,r.credibility])]
     if(term&&!haystack.join(' ').toLowerCase().includes(term)) continue
-    const [primary,secondary]=titles(event.title_zh,event.title_en)
+    const [primary,secondary]=titles(first.headline_zh||event.title_zh,first.headline_en||event.title_en)
+    const sentence=t(first.summary_zh,first.summary_en)
     const count=new Set(items.map(r=>r.source_id)).size||'—'
     const clock=beijing(event.first_seen_at).slice(11,16)
     const tags=[first.info_type,first.credibility].filter(Boolean).map(v=>tag(t(v,labels[v]||v),
@@ -123,6 +124,7 @@ function renderEvents() {
     cards.push(`<article class="card">${avatar(name[0],cards.length%4)}
       <div class="cardBody"><h3 class="clip" title="${esc(primary)}">${esc(primary)}</h3>
       ${secondary?`<p class="subtitle clip" lang="en" title="${esc(secondary)}">${esc(secondary)}</p>`:''}
+      ${sentence?`<p class="sentence">${esc(sentence)}</p>`:''}
       <div class="tags">${tags}</div>
       <div class="cardEnd"><div class="meta">${count} ${t('个来源',count===1?'source':'sources')} · ${t('首发','First')} ${esc(name)} · ${t('北京时间','Beijing')} ${clock}</div>
       ${link(first.url,t('查看原文 ↗','Original ↗'))}</div></div></article>`)
@@ -136,24 +138,24 @@ function renderRepos() {
     b.textContent=i?t('新兴','New'):t('热门','Hot')
     b.setAttribute('aria-pressed',String(b.dataset.view===view))
   })
-  $('#more').hidden=rows.length<=4
+  $('#more').hidden=rows.length<=5
   $('#more').textContent=expanded?t('收起 ↑','Less ↑'):t('查看全部 →','All →')
   $('#more').setAttribute('aria-expanded',String(expanded))
-  $('#repos').innerHTML=rows.slice(0,expanded?rows.length:4).map((r,i)=>{
+  $('#repos').innerHTML=rows.slice(0,expanded?rows.length:5).map((r,i)=>{
     const name=r.full_name.split('/').pop()
     const topic=String(Array.isArray(r.tags)&&r.tags[0]||'GitHub').replace(/^topic:/,'')
     const growth=r.growth_7d==null?t('暂无增长数据','No growth data'):t('7 天 ','7d ')+(r.growth_7d>0?'+':'')+r.growth_7d
     const date=beijing(r.updated_at)
     const tags=['#cb4bff','#7266ef','#00bfea','#9257f2']
-    const [a,b]=titles(r.summary_zh,r.summary_en)
-    const summary=r.summary_zh||r.summary_en?[a,b].filter(Boolean).join(' · '):''
+    const summary=t(r.summary_zh,r.summary_en)
+    const hint=lang==='both'&&r.summary_en?r.summary_en:summary
     return `<article class="repo"><span class="place">${i+1}</span><div class="repoBody"><div class="repoLine">
       ${avatar(name[0]||'G',[0,1,3,4][i%4])}
       <div class="repoTitle">${link('https://github.com/'+r.full_name,r.full_name,'clip')}<p class="small">${esc(growth)}</p></div>
       ${tag(topic,tags[i%4])}
       <div class="star" title="${esc(r.stars)} Stars"><i>★</i> ${Number(r.stars)>=1000?(r.stars/1000).toFixed(1)+'k':esc(r.stars)}
         <div class="small" title="${date} UTC+8">${t('更新','Updated')} ${date.slice(5,10)||'—'}</div></div></div>
-      ${summary?`<p class="summary clip" title="${esc(summary)}">${esc(summary)}</p>`:''}</div></article>`
+      ${summary?`<p class="summary" title="${esc(hint)}">${esc(summary)}</p>`:''}</div></article>`
   }).join('')||empty(t('暂无符合条件的项目','No matching projects'))
 }
 function state(code) {

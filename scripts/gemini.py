@@ -71,7 +71,9 @@ class Gemini:
             raise Failure('缺少 GEMINI_API_KEY')
         output = schema(fields)
         if job == 'label':
-            output.update(minItems=len(rows), maxItems=len(rows))
+            # Keep the v3 schema small. validate() checks exact count and unique indices.
+            if not 1 <= len(rows) <= 20:
+                raise Failure('标注批次须为 1 到 20 条')
             output['items']['properties'] = dict(fields, n={'type': 'INTEGER', 'minimum': 1,
                                                            'maximum': len(rows)})
         body = {

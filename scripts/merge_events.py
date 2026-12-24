@@ -32,7 +32,7 @@ def event(members, zh, en):
     first = members[0]
     ids = [x['id'] for x in members]
     return dict(event_id=sha256('|'.join(sorted(ids)).encode()).hexdigest(),
-                title_zh=zh, title_en=en, first_source_id=first['source_id'],
+                title_zh=first.get('headline_zh') or zh, title_en=first.get('headline_en') or en, first_source_id=first['source_id'],
                 first_seen_at=first['published_at'], item_ids=ids,
                 status='待核实', topic_candidate=False)
 

@@ -12,8 +12,8 @@
     "latest_release": "rea-agents-7.2.0",
     "growth_7d": null,
     "rank": 1,
-    "summary_zh": "Rea 用于分析应用程序行为及原生二进制代码。",
-    "summary_en": "Rea is a project designed to analyze application behaviors and native binary code."
+    "summary_zh": "想弄懂软件怎么运行的人，可以用Rea查看它做了什么、底层代码怎么写。",
+    "summary_en": "Rea helps people understand how an app works by examining its behavior and machine code."
   },
   {
     "full_name": "affaan-m/ECC",
@@ -29,8 +29,8 @@
     "latest_release": "v2.2.3",
     "growth_7d": null,
     "rank": 2,
-    "summary_zh": "ECC 为代码智能体提供性能优化与架构支持。",
-    "summary_en": "ECC provides performance optimization and architectural support for various code-based AI agents."
+    "summary_zh": "用AI写代码的人可以用ECC调整助手的记忆和安全设置。",
+    "summary_en": "ECC helps people who code with AI tune their assistants’ memory, skills and security."
   },
   {
     "full_name": "NousResearch/hermes-agent",
@@ -46,8 +46,8 @@
     "latest_release": "v1.1.0",
     "growth_7d": null,
     "rank": 3,
-    "summary_zh": "Hermes-agent 旨在构建可随用户需求成长的智能体。",
-    "summary_en": "Hermes-agent is a project focused on developing an agent that grows alongside the user."
+    "summary_zh": "这是个能跟着你一起成长的AI助手，项目没说它能帮你办哪些事。",
+    "summary_en": "Hermes is an AI assistant that grows with you. Its description gives no specific tasks."
   },
   {
     "full_name": "firecrawl/firecrawl",
@@ -62,8 +62,8 @@
     "latest_release": "v2.11.0",
     "growth_7d": null,
     "rank": 4,
-    "summary_zh": "Firecrawl 提供将网络数据转化为智能体知识的架构。",
-    "summary_en": "Firecrawl provides an infrastructure to connect AI agents with web data and libraries."
+    "summary_zh": "做AI助手的人可以让助手上网查资料，也能查项目自带的资料库。",
+    "summary_en": "People building AI assistants can connect them to the web and Firecrawl’s Alexandria library."
   },
   {
     "full_name": "DietrichGebert/ponytail",
@@ -78,8 +78,8 @@
     "latest_release": "v5.4.0",
     "growth_7d": null,
     "rank": 5,
-    "summary_zh": "Ponytail 旨在优化 AI 智能体的代码生成策略。",
-    "summary_en": "Ponytail aims to optimize the code generation logic and behavior of AI agents."
+    "summary_zh": "用AI编程的人可以让助手先想想，哪些代码其实不用写。",
+    "summary_en": "Ponytail encourages coding assistants to consider which code developers can skip."
   },
   {
     "full_name": "n8n-io/n8n",

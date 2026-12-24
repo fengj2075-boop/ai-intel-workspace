@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: '0 0 * * *'
   workflow_dispatch:
+    inputs:
+      deploy_only:
+        description: 仅发布已验证数据
+        type: boolean
+        default: false
 
 concurrency:
   group: daily-ai-intelligence
@@ -31,11 +36,13 @@ jobs:
 
       - name: Collect feeds
         id: collect
+        if: inputs.deploy_only != true
         continue-on-error: true
         run: python scripts/collect.py
 
       - name: GitHub popular repositories
         id: hot
+        if: inputs.deploy_only != true
         continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -43,17 +50,23 @@ jobs:
 
       - name: Label and merge events
         id: label
+        if: inputs.deploy_only != true
         continue-on-error: true
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python -c "from scripts.label import run; raise SystemExit(int(not run()))"
 
+      - name: Validate committed snapshot without API calls
+        id: snapshot
+        if: inputs.deploy_only == true
+        run: python scripts/daily.py snapshot
+
       - name: Validate data and preserve logs
         id: guard
         env:
-          HOT_RESULT: ${{ steps.hot.outputs.result || 'failed' }}
-          COLLECT: ${{ steps.collect.outputs.result || 'failed' }}
-          LABEL: ${{ steps.label.outcome }}
+          HOT_RESULT: ${{ steps.snapshot.outputs.github || steps.hot.outputs.result || 'failed' }}
+          COLLECT: ${{ steps.snapshot.outputs.collect || steps.collect.outputs.result || 'failed' }}
+          LABEL: ${{ steps.snapshot.outputs.label || steps.label.outcome }}
         run: python scripts/daily.py check
 
       - name: Scan and commit data
@@ -66,8 +79,8 @@ jobs:
         if: steps.guard.outputs.integrity == 'success' && steps.commit.outcome == 'success'
         env:
           HOT_RESULT: ${{ steps.guard.outputs.github }}
-          COLLECT: ${{ steps.collect.outputs.result || 'failed' }}
-          LABEL: ${{ steps.label.outcome }}
+          COLLECT: ${{ steps.snapshot.outputs.collect || steps.collect.outputs.result || 'failed' }}
+          LABEL: ${{ steps.snapshot.outputs.label || steps.label.outcome }}
         run: python scripts/daily.py stage
 
       - uses: actions/upload-pages-artifact@v4
@@ -92,8 +105,8 @@ jobs:
         if: ${{ !cancelled() && steps.guard.outcome == 'success' }}
         env:
           HOT_RESULT: ${{ steps.guard.outputs.github }}
-          COLLECT: ${{ steps.collect.outputs.result || 'failed' }}
-          LABEL: ${{ steps.label.outcome }}
+          COLLECT: ${{ steps.snapshot.outputs.collect || steps.collect.outputs.result || 'failed' }}
+          LABEL: ${{ steps.snapshot.outputs.label || steps.label.outcome }}
           COMMIT: ${{ steps.commit.outcome }}
           INTEGRITY: ${{ steps.guard.outputs.integrity }}
           VERIFY: ${{ steps.verify.outcome }}

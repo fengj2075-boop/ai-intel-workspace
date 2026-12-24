@@ -9,7 +9,7 @@
 3. 严禁接入或抓取 X、Instagram、Facebook、TikTok、Reddit、LinkedIn;严禁使用登录凭证、cookie、无头浏览器、代理池,或任何绕过限流的做法。
 4. 密钥只放 GitHub Secrets(本机用 .env,且 .env 写进 .gitignore)。不得出现在代码、日志、提交记录和数据文件里。
 5. 版权与肖像:只保存原文链接和 AI 用自己的话写的摘要,不保存整段原文(唯一例外:待标注条目的 pending_excerpt,不超过 300 字,标注成功后清空);界面不使用真人头像和公司 logo,来源图标用字母方块。
-6. 摘要:中文不超过 60 字,英文不超过 30 词;每条必须带原文链接。
+6. 摘要:标题中文最多 16 字、英文最多 8 词，摘要中文最多 50 字（GitHub 40 字）、英文最多 25 词;每条必须带原文链接。
 7. 不扩大范围:设计文档里“不做”的事一律不做。需要新增依赖、改数据结构或改方案时,先在汇报里提问,不要自行决定。
 8. 不编造:URL、接口字段、额度、限制,先实际请求或查官方文档;验证不了的写进汇报的“未验证”项。
 9. 公开仓库隐私:仓库和网页都是公开的。data/、日志、公开 CSV 里不得出现私人备注、私人链接、密钥或请求头;日志里凡是密钥、令牌一律脱敏;提交前运行 scripts/check_secrets.py(自写的正则检查),命中就中止提交。
@@ -25,8 +25,8 @@
 
 ## 数据结构
 - 来源档案(data/sources.csv):id, name, kind(youtube|blog|github_repo), url, feed_url, source_type, enabled, note
-- 条目(data/items.json):id, source_id, url, title, published_at, fetched_at, summary_zh, summary_en, info_type, relevance, credibility, collect_method(auto|manual), status(pending|labeled|failed), prompt_version, summary_basis(title|description), pending_excerpt, retry_count, last_error, labeled_at
-- 事件(data/events.json):event_id, title_zh, title_en, first_source_id, first_seen_at, item_ids, status(待核实|已确认), topic_candidate
+- 条目(data/items.json):id, source_id, url, title, published_at, fetched_at, headline_zh, headline_en, summary_zh, summary_en, info_type, relevance, credibility, collect_method(auto|manual), status(pending|labeled|failed), prompt_version, summary_basis(title|description), pending_excerpt, retry_count, last_error, labeled_at
+- 事件(data/events.json，双语标题取首发条目的 headline_zh 和 headline_en):event_id, title_zh, title_en, first_source_id, first_seen_at, item_ids, status(待核实|已确认), topic_candidate
 - 运行记录(data/run_log.json):date, source_id, status(success|failed), new_count, error
 - 固定标签:信息类型 = 新模型与产品发布 | 论文与技术观点 | 融资与人事变动 | 政策与行业争议 | 其他;来源类型 = 官方发布 | 本人发布 | 媒体转述 | 传闻待核实
 

@@ -89,6 +89,41 @@ def status(collect, label, commit, deploy, stamp):
                 github=os.getenv('HOT_RESULT', 'skipped'), commit=commit, deploy=deploy)
 
 
+def snapshot(data):
+    """Check previously committed v3 data before a publish-only run."""
+    if __package__:
+        from .label import validate
+    else:
+        from label import validate
+    items = read(data / 'items.json')
+    events = read(data / 'events.json')
+    hot = read(data / 'github_hot.json')
+    state = read(data / 'status.json')
+    if not items or not events or not hot or not isinstance(read(data / 'run_log.json'), list):
+        raise ValueError('missing snapshot data')
+    labeled = {i['id']: i for i in items if i['status'] == 'labeled'}
+    for item in labeled.values():
+        if item['pending_excerpt'] or item['prompt_version'] != 'label_v3':
+            raise ValueError('invalid labeled item')
+        validate([dict(item, n=1)], [dict(source_type=item['credibility'])])
+    ids = []
+    for event in events:
+        ids.extend(event['item_ids'])
+        first = labeled[event['item_ids'][0]]
+        if any(event['title_' + lang] != first['headline_' + lang] for lang in ('zh', 'en')):
+            raise ValueError('event headline mismatch')
+    if sorted(ids) != sorted(labeled):
+        raise ValueError('duplicate or missing event members')
+    for row in hot[:5]:
+        if not row['summary_zh'] or len(row['summary_zh']) > 40 or not 1 <= len(row['summary_en'].split()) <= 25:
+            raise ValueError('invalid GitHub summary')
+    result = {key: state[key] for key in ('collect', 'label', 'github')}
+    if any(v not in ('success', 'partial', 'failed', 'skipped') for v in result.values()):
+        raise ValueError('invalid previous status')
+    print(f'snapshot items={len(items)} events={len(events)} github={len(hot)} Gemini requests=0')
+    return result
+
+
 def stage(*, preview=False):
     site = CACHE / 'preview' if preview else SITE
     public = site / 'data'
@@ -152,6 +187,11 @@ def finish():
 
 if __name__ == '__main__':
     match sys.argv[1]:
+        case 'snapshot':
+            values = snapshot(DATA)
+            with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf8') as output:
+                for key, value in values.items():
+                    print(f'{key}={value}', file=output)
         case 'check':
             before = {name: json.loads(subprocess.check_output(
                 ['git', 'show', 'HEAD:data/' + name])) for name in FILES}

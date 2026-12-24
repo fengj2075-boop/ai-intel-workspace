@@ -1,6 +1,7 @@
 """Run both AI tasks under one request budget."""
 from collections import Counter
 import csv
+import re
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
@@ -13,10 +14,12 @@ else:
     from gemini import Gemini, Failure, FieldError, valid_text
     from merge_events import merge
 
-PROMPT = Path(__file__).resolve().parents[1] / 'prompts' / 'label_v2.md'
+PROMPT = Path(__file__).resolve().parents[1] / 'prompts' / 'label_v3.md'
 TYPES = ['新模型与产品发布', '论文与技术观点', '融资与人事变动', '政策与行业争议', '其他']
 SOURCES = ['官方发布', '本人发布', '媒体转述', '传闻待核实']
-FIELDS = {'n': {'type': 'INTEGER'}, 'summary_zh': {'type': 'STRING', 'description': '极短中文摘要，目标 20 字，英文字符和标点也计入长度。'},
+FIELDS = {'n': {'type': 'INTEGER'}, 'headline_zh': {'type': 'STRING', 'description': '谁做了什么，尽量不超过12字符，最多16字符'},
+          'headline_en': {'type': 'STRING', 'description': '最多8词'},
+          'summary_zh': {'type': 'STRING', 'description': '一句大白话，目标25字'},
           'summary_en': {'type': 'STRING'}, 'info_type': {'type': 'STRING', 'enum': TYPES},
           'relevance': {'type': 'INTEGER', 'minimum': 1, 'maximum': 5},
           'credibility': {'type': 'STRING', 'enum': SOURCES}}
@@ -29,24 +32,41 @@ def validate(response, rows, *, isolate=False):
         zh, en = obj['summary_zh'], obj['summary_en']
         if type(n) is not int or not 1 <= n <= len(rows) or n in results:
             raise FieldError(f'第 {pos} 项 n 越界或重复')
-        if type(score) is not int or not 1 <= score <= 5:
-            raise FieldError(f'n={n} relevance')
-        for name in ('summary_zh', 'summary_en'):
-            if not valid_text(obj[name]):
-                raise FieldError(f'n={n} {name} 为空、类型错误或含链接')
         source = rows[n-1]
-        copied = source.get('kind') == 'github' and any(
-            source.get('description','').strip(' .。').casefold() == text.strip(' .。').casefold()
-            for text in (zh, en))
-        if isolate and (len(zh) > 60 or len(en.split()) > 30 or copied):
+        github = source.get('kind') == 'github'
+        limits = {'headline_zh': 16, 'headline_en': 8, 'summary_zh': 40 if github else 50,
+                  'summary_en': 25}
+        error = ''
+        for name, limit in limits.items():
+            value = obj.get(name)
+            if not valid_text(value):
+                error = f'{name} 为空、类型错误或含链接'
+                break
+            chinese = name.endswith('_zh')
+            size = len(value) if chinese else len(value.split())
+            if size > limit:
+                unit = '字' if chinese else '词'
+                error = f'{name} {size} {unit}超过 {limit}'
+                break
+            if chinese and re.search(r'[（(][^（）()]{7,}[）)]', value):
+                error = f'{name} 括号解释超过 6 字'
+                break
+            if chinese and re.search(r'多位|进行了|旨在|用于.*的架构|相关|赋能', value):
+                error = f'{name} 含套话'
+                break
+        if not error and github and any(
+                source.get('description','').strip(' .。').casefold() == text.strip(' .。').casefold()
+                for text in (zh, en)):
+            error = '重复项目描述'
+        if type(score) is not int or not 1 <= score <= 5:
+            error = 'relevance'
+        if obj['info_type'] not in TYPES or obj['credibility'] not in SOURCES:
+            error = 'info_type 或 credibility'
+        if error:
+            if not isolate:
+                raise FieldError(f'n={n} {error}')
             results[n] = None
             continue
-        if len(zh) > 60:
-            raise FieldError(f'n={n} summary_zh {len(zh)} 字超过 60')
-        if len(en.split()) > 30:
-            raise FieldError(f'n={n} summary_en {len(en.split())} 词超过 30')
-        if obj['info_type'] not in TYPES or obj['credibility'] not in SOURCES:
-            raise FieldError(f'n={n} info_type 或 credibility')
         results[n] = {k: v for k, v in obj.items() if k != 'n'}
         results[n]['credibility'] = rows[n-1]['source_type']
     if len(results) != len(rows):
@@ -79,13 +99,13 @@ def label(batch, sources, client):
     results = client.generate('label', prompt, rows, FIELDS,
                               lambda r: validate(r, rows, isolate=True))
     bad = [i for i, result in enumerate(results) if result is None]
-    error = '摘要超长或重复项目描述'
+    error = '标题或摘要等字段校验失败'
     if bad:
         client.on_invalid('label', f'{error} n={[i+1 for i in bad]} | {client.sample}'[:500])
     if bad and client.available('retry'):
         retry_rows = [dict(rows[i], n=n) for n, i in enumerate(bad, 1)]
         try:
-            fixed = client.generate('label', prompt + '\n仅重写下列摘要，缩短且不得照抄。',
+            fixed = client.generate('label', prompt + '\n仅重写下列条目的标题和摘要，缩短且不得照抄。',
                                     retry_rows, FIELDS,
                                     lambda r: validate(r, retry_rows, isolate=True), retry=True)
             for i, value in zip(bad, fixed, strict=True):
