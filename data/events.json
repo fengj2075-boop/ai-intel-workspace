@@ -1,5 +1,53 @@
 [
   {
+    "event_id": "e0e5cdbdb6dc5c64853f191aa3a3a7ac9192bba5da270eae645d83eac97c9cf6",
+    "title_zh": "ChatGPT 发布了名为 dot 的虚拟陪伴角色。",
+    "title_en": "ChatGPT introduced a virtual companion feature known as dot.",
+    "first_source_id": "yt-openai",
+    "first_seen_at": "2026-12-23T20:25:21Z",
+    "item_ids": [
+      "c1e77aeada001f7201457c20bbee56bc652a161963c9f4d2f3ec20145b67d80b"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
+    "event_id": "5177918900a903f6441534ba34071ce0a9439189633d6b1e51bba4d8789eaeca",
+    "title_zh": "多位开发者分享了 Palona 等三家公司的年度开发成果。",
+    "title_en": "Several developers shared annual project achievements from three companies including Palona AI.",
+    "first_source_id": "yt-openai",
+    "first_seen_at": "2026-12-23T19:01:17Z",
+    "item_ids": [
+      "87e03470f0cef99390d6825d5360141bf304929d4a8ff653c612e3a0c6b75f82"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
+    "event_id": "f67e68447d0ff181a4f4ab32084cdecfc9a84fc2351a1a3b3e814c393a98f5ae",
+    "title_zh": "该研究探讨将核磁共振波谱转化为精确分子结构。",
+    "title_en": "The research explores transforming raw NMR spectra into precise molecular structures.",
+    "first_source_id": "blog-google-research",
+    "first_seen_at": "2026-12-23T15:21:10Z",
+    "item_ids": [
+      "7d56e53af66c6f03faf0010e6953a8360cb5dbf63f22a2d5a1fae8e415ad63d1"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
+    "event_id": "0a0a987949bba5fff703421d3354381854b560579f2dc76893f772b04c08d181",
+    "title_zh": "展示了艺术家利用人工智能生成并编辑动画的技术。",
+    "title_en": "This demonstrates how artists can leverage AI to generate and edit animations.",
+    "first_source_id": "blog-openai",
+    "first_seen_at": "2026-12-23T00:00:00Z",
+    "item_ids": [
+      "7c825765ca7384c2b9af201f68bd5efbdd9876541cc1cb4a1dab276e2f15b384"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
     "event_id": "5c79699ff8613e05033711df248f6fa16d7ff7b0aa587fbf7a0ca81fbe501036",
     "title_zh": "Skydive 可在 ChatGPT 中创建并即时编辑视觉效果。",
     "title_en": "Skydive allows for creating and live editing of visual effects within ChatGPT.",
@@ -37,8 +85,8 @@
   },
   {
     "event_id": "9121e587a74e442a1fb46bb181f9ab5d9151d83f122b9bd9ece78adcdf148813",
-    "title_zh": "金融服务版ChatGPT更新",
-    "title_en": "Updates to ChatGPT for Financial Services",
+    "title_zh": "ChatGPT 金融服务版更新",
+    "title_en": "Updates in ChatGPT for Financial Services",
     "first_source_id": "blog-openai",
     "first_seen_at": "2026-12-22T19:00:00Z",
     "item_ids": [
@@ -182,7 +230,7 @@
   },
   {
     "event_id": "2b27eec0a86c0fc8ef3c42d06ee79eef95b38ddafc0fdced442b644e9f1d454f",
-    "title_zh": "推出OpenAI Voyager项目",
+    "title_zh": "OpenAI Voyager 项目发布",
     "title_en": "Introducing OpenAI Voyager",
     "first_source_id": "blog-openai",
     "first_seen_at": "2026-12-21T14:00:00Z",
@@ -219,8 +267,8 @@
   },
   {
     "event_id": "a4142c322da89ac6c2bf0ef040846a4f4e2c51df8d5eae024a061827792b8468",
-    "title_zh": "Hebbia集成GPT-6.3提升分析效率",
-    "title_en": "Hebbia Improves Analysis Efficiency with GPT-6.3",
+    "title_zh": "Hebbia 整合 GPT-6.3 提升效率",
+    "title_en": "Hebbia gets better results with GPT-6.3",
     "first_source_id": "blog-openai",
     "first_seen_at": "2026-12-21T00:00:00Z",
     "item_ids": [
