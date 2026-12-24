@@ -1,8 +1,8 @@
 {
-  "run_id": "51276162244",
+  "run_id": "51475209684",
   "attempt": "1",
-  "last_success_at": "2026-12-23T07:31:31Z",
-  "collect": "partial",
+  "last_success_at": "2026-12-24T00:42:27Z",
+  "collect": "success",
   "label": "success",
   "github": "success",
   "commit": "success",
