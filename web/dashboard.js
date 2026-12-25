@@ -184,7 +184,7 @@ function renderStatus(logs) {
   $('#sources').innerHTML=group('yt-','Y',4,t('YouTube 频道','YouTube channels'))+
     group('blog-','B',5,t('官方博客','Official blogs'))+
     origin('G',6,'GitHub',status.github,['partial','failed'].includes(status.github)?githubError?.error:'')+
-    origin('M',7,t('标注与归并','Label & merge'),status.label,status.label==='failed'?issue?.error:'')
+    origin('M',7,t('标注与归并','Label & merge'),status.label,status.label==='partial'?t('部分条目标注未完成，已保留成功结果','Some labels failed. Successful results were kept.'):status.label==='failed'?issue?.error:'')
   $('#checks summary').textContent=t(`运行详情 · 已标注 ${labeled} · 待标注 ${pending} · 失败 ${failed.length}`,
     `Details · Labeled ${labeled} · Pending ${pending} · Failed ${failed.length}`)
   const row=(text,code)=>`<div class="row">${esc(text)}${state(code)}</div>`

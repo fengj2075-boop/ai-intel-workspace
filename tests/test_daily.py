@@ -73,6 +73,7 @@ def test_dashboard_payload_and_status(data, tmp_path, monkeypatch):
     folder.mkdir()
     monkeypatch.setattr(daily, 'DATA', folder)
     monkeypatch.setenv('COLLECT','partial')
+    monkeypatch.setenv('LABEL','partial')
     web = tmp_path / 'web'
     web.mkdir()
     for name in ('index.html','dashboard.css','dashboard.js','status.html'):
@@ -88,6 +89,7 @@ def test_dashboard_payload_and_status(data, tmp_path, monkeypatch):
     assert {x.stem for x in public.iterdir()} == {'items','events','status','run_log','github_hot'}
     assert daily.read(public/'items.json')[0]['pending_excerpt'] == ''
     assert daily.read(public/'status.json')['collect']=='partial'
+    assert daily.read(public/'status.json')['label']=='partial'
 
 
 @pytest.mark.parametrize('key', ['last_success_at','run_id','attempt'])

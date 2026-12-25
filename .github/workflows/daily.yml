@@ -54,7 +54,7 @@ jobs:
         continue-on-error: true
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python -c "from scripts.label import run; raise SystemExit(int(not run()))"
+        run: python scripts/label.py
 
       - name: Validate committed snapshot without API calls
         id: snapshot
@@ -66,7 +66,7 @@ jobs:
         env:
           HOT_RESULT: ${{ steps.snapshot.outputs.github || steps.hot.outputs.result || 'failed' }}
           COLLECT: ${{ steps.snapshot.outputs.collect || steps.collect.outputs.result || 'failed' }}
-          LABEL: ${{ steps.snapshot.outputs.label || steps.label.outcome }}
+          LABEL: ${{ steps.snapshot.outputs.label || steps.label.outputs.result || 'failed' }}
         run: python scripts/daily.py check
 
       - name: Scan and commit data
@@ -80,7 +80,7 @@ jobs:
         env:
           HOT_RESULT: ${{ steps.guard.outputs.github }}
           COLLECT: ${{ steps.snapshot.outputs.collect || steps.collect.outputs.result || 'failed' }}
-          LABEL: ${{ steps.snapshot.outputs.label || steps.label.outcome }}
+          LABEL: ${{ steps.snapshot.outputs.label || steps.label.outputs.result || 'failed' }}
         run: python scripts/daily.py stage
 
       - uses: actions/upload-pages-artifact@v4
@@ -106,7 +106,7 @@ jobs:
         env:
           HOT_RESULT: ${{ steps.guard.outputs.github }}
           COLLECT: ${{ steps.snapshot.outputs.collect || steps.collect.outputs.result || 'failed' }}
-          LABEL: ${{ steps.snapshot.outputs.label || steps.label.outcome }}
+          LABEL: ${{ steps.snapshot.outputs.label || steps.label.outputs.result || 'failed' }}
           COMMIT: ${{ steps.commit.outcome }}
           INTEGRITY: ${{ steps.guard.outputs.integrity }}
           VERIFY: ${{ steps.verify.outcome }}
@@ -117,4 +117,4 @@ jobs:
           test "$COMMIT" = success
           test "$VERIFY" = success
           test "$COLLECT" != failed
-          test "$LABEL" = success
+          test "$LABEL" = success || test "$LABEL" = partial

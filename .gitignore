@@ -5,3 +5,8 @@
 __pycache__/
 *.py[cod]
 .venv/
+
+# Local review sheets may contain private notes.
+/docs/audit_*.csv
+/docs/translation_*.csv
+/docs/merge_audit_*.csv

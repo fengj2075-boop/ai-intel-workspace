@@ -63,7 +63,7 @@ def simulate(monkeypatch, tmp_path):
             return io.BytesIO(json.dumps(obj).encode())
 
         monkeypatch.setattr(client.opener, 'open', post)
-        label.run(tmp_path, client, now)
+        execute.state = label.run(tmp_path, client, now)
         return requests, read_array(tmp_path / 'items.json')
     return execute
 
@@ -252,3 +252,17 @@ def test_event_uses_first_headlines(tmp_path, simulate):
         first = items[int(event['item_ids'][0])]
         for language in ('zh', 'en'):
             assert event['title_' + language] == first['headline_' + language]
+
+
+@pytest.mark.parametrize('count,answers,expected', [
+    (3, ['long', 'long', 'empty'], 'partial'),
+    (3, ['long', 'label', 'empty'], 'success'),
+    (1, ['long', 'long'], 'failed'),
+    (3, ['label', 'broken', 'broken'], 'failed'),
+    (3, [429], 'failed'),
+    (0, [], 'success'),
+])
+def test_label_state(tmp_path, simulate, count, answers, expected):
+    setup_data(tmp_path, count)
+    simulate(*answers)
+    assert simulate.state == expected

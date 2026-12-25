@@ -1,6 +1,7 @@
 """Run both AI tasks under one request budget."""
 from collections import Counter
 import csv
+import os
 import re
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -165,7 +166,7 @@ def run(directory=DATA, client=None, now=None):
                 if not (r.get('summary_zh') and r.get('summary_en'))]
     pending = projects + pending
     scores = Counter()
-    failed = 0
+    succeeded = failed = 0
     merged = False
     for start in range(0, min(len(pending), 80), 20):
         if not client.available('label'):
@@ -196,6 +197,7 @@ def run(directory=DATA, client=None, now=None):
             save(hot_path, hot)
         lost = results.count(None)
         failed += lost
+        succeeded += len(batch) - lost
         if lost:
             print(f'label failed={lost} error={error}')
         if len(batch) > lost:
@@ -223,8 +225,17 @@ def run(directory=DATA, client=None, now=None):
     for x in items:
         if x['status'] == 'failed':
             print('待人工处理', x['id'], x['last_error'])
-    return not (failed or expired) and merged
+    if not merged or (not succeeded and (failed or expired)):
+        return 'failed'
+    if failed or expired:
+        print(f'::warning::Label partial: {succeeded} succeeded, {failed} failed, {expired} expired')
+        return 'partial'
+    return 'success'
 
 
 if __name__ == '__main__':
-    run()
+    state = run()
+    if os.getenv('GITHUB_OUTPUT'):
+        with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf8') as out:
+            print('result=' + state, file=out)
+    raise SystemExit(int(state == 'failed'))
