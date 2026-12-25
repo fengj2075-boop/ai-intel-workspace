@@ -114,7 +114,7 @@ def test_selection_budget_and_merge(tmp_path, simulate):
     assert '模型字段' in read_array(tmp_path / 'run_log.json')[0]['error']
     assert all(i['status'] == 'pending' for i in items[:3])
     assert all(i['status'] == 'labeled' and not i['pending_excerpt']
-               and i['credibility'] == '本人发布' and i['prompt_version'] == 'label_v3'
+               and i['credibility'] == '本人发布' and i['prompt_version'] == 'label_v4'
                and i['labeled_at'].endswith('Z') for i in items[3:])
     events = read_array(tmp_path / 'events.json')
     assert len(events) == 79 and events[-1]['item_ids'] == ['3', '4']
@@ -314,3 +314,51 @@ def test_400_is_redacted_and_actions_counts_requests(monkeypatch, tmp_path):
         client.once('label', '', [{}]*20, label.FIELDS, 'label')
     assert 'fixture-value' not in str(exc.value)
     assert (tmp_path/'steps').read_text().strip() == 'requests=1'
+
+
+@pytest.mark.parametrize('title,summary,accepted', [
+    ('某公司升级模型提升能力', '新版本上线。', False),
+    ('产品功能更新', '只给了标题,没说细节', True),
+    ('Acme推出AI报税助手', '上传收据,AI就能帮你填税表,目前只在美国开放。', True),
+    ('Bolt用新算法缩短送货时间', 'Bolt在试点城市用新的路线算法,平均送货时间缩短约12%。', True),
+    ('实验室检查模型', '检查模型训练的对齐与监控。', False),
+    ('实验室检查模型', '检查对齐（按要求办事）情况。', True),
+    ('实验室检查模型', '检查对齐（是否真的在按要求办事）情况。', False),
+    ('作者介绍画图工具', '扩散模型可以生成图片。', False),
+])
+def test_v4_plain_language(title, summary, accepted):
+    obj = dict(headline_zh=title, summary_zh=summary)
+    assert (label.v4_issue(obj, {}) == '') == accepted
+
+
+def test_manual_budget_reserves_merge(tmp_path, simulate, monkeypatch):
+    monkeypatch.setenv('GEMINI_LIMIT', '3')
+    setup_data(tmp_path, 45)
+    calls, items = simulate('long', 'label', 'empty')
+    assert list(map(len, calls)) == [20, 1, 20]
+    assert sum(x['status']=='pending' for x in items) == 25
+
+
+def test_v3_validation_does_not_apply_v4_style():
+    row = dict(n=1, headline_zh='产品功能更新', headline_en='Product update', summary_zh='试用扩散模型。',
+               summary_en='Try the model.', info_type='其他', credibility='官方发布', relevance=3)
+    source = [dict(source_type='官方发布')]
+    assert label.validate([row], source, version='label_v3')[0]['headline_zh'] == row['headline_zh']
+    assert label.validate([row], source, isolate=True) == [None]
+
+
+def test_two_call_limit_covers_label_and_merge_without_retry(tmp_path, simulate, monkeypatch):
+    monkeypatch.setenv('GEMINI_LIMIT', '2')
+    setup_data(tmp_path, 3)
+    calls, rows = simulate('long', 'empty')
+    assert list(map(len, calls)) == [3, 2]
+    assert simulate.state == 'partial'
+
+
+@pytest.mark.parametrize('original,headline,summary', [
+    ('Opening an office', '公司开办公司', '即将招聘。'),
+    ('Meet your dot', '用户遇见dot', '这款插件可以陪伴用户。'),
+    ('40% fewer steps', '团队简化工作', '步骤减少，效率提升40%。'),
+])
+def test_v4_reject_unsupported_claims(original, headline, summary):
+    assert label.v4_issue(dict(headline_zh=headline, summary_zh=summary), dict(title=original))

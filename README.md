@@ -93,7 +93,7 @@ python -m http.server 8080 --bind 127.0.0.1 --directory .cache/preview
 - `scripts/` 放采集、连通性探测和提交前检查。运行时只用 Python 3.12 标准库。
 - `data/sources.csv` 启用 8 个 YouTube 频道和 5 个官方博客。保留阶段 0 的 GitHub 仓库示例并禁用。
 - `tests/fixtures/` 只存公开响应中的必要字段、统计和错误类别，不存正文、请求头、密钥或完整报错。
-- `web/status.html` 兼容旧链接，跳到首页右栏的来源运行状态。`prompts/label_v3.md` 保存当前标注规则。保留 v1、v2 用于历史对照。
+- `web/status.html` 兼容旧链接，跳到首页右栏的来源运行状态。`prompts/label_v4.md` 保存当前标注规则。保留 v1、v2、v3 用于历史对照。
 - `.github/workflows/phase0.yml` 使用标准 Linux 运行器。只在工作流文件推入 main 或手动触发时执行。仓库内容只读，不使用 Gemini 密钥。
 
 ## 离线检查
@@ -147,7 +147,7 @@ try { python scripts/label.py } finally { Remove-Item Env:GEMINI_API_KEY }
 
 - 使用 gemini-3.1-flash-lite，每轮合计最多 6 次请求。按发布时间倒序，最多 4 次常规标注，每次最多 20 条，共最多 80 条。另有 1 次常规归并。标注和归并共用 1 次额外重试，用于 JSON 或字段校验失败、HTTP 503。额度用完后留待下一轮。HTTP 429 停止本轮所有请求。
 - 请求指定 responseMimeType 为 application/json，responseSchema 限定字段、编号和分数，本地核对标注条数。校验失败即使重试成功也会在 run_log.json 留下最多 500 字的脱敏诊断，仅显示结构、允许的字段名和短数字，隐藏自由文本。
-- label_v3 面向普通读者，标题上限为中文 16 字、英文 8 词，摘要上限为中文 50 字（GitHub 40 字）、英文 25 词。事件使用首发条目的短标题。禁止跨条目推测产品类型或用途。每 20 条最多 2 条给 5 分，未满一批最多 1 条。超额部分拒收并重试，不修改评分。可信度与来源档案不符也拒收。标题、摘要、分类和评分等只准保留校验通过的原始字段，禁止手工补写。成功记录 labeled_by 模型名和 prompt_version。
+- label_v4 面向普通读者，标题上限为中文 16 字、英文 8 词，摘要上限为中文 50 字（GitHub 40 字）、英文 25 词。事件使用首发条目的短标题。禁止跨条目推测产品类型或用途。每 20 条最多 2 条给 5 分，未满一批最多 1 条。超额部分拒收并重试，不修改评分。可信度与来源档案不符也拒收。标题、摘要、分类和评分等只准保留校验通过的原始字段，禁止手工补写。成功记录 labeled_by 模型名和 prompt_version。
 - 成功立即清除简介。每批最终失败才累计一次，仍为 pending 时保留片段供下次运行使用，无需 .cache。模型失败保持 pending，次数和原因如实保存。首次处理时已超过 14 天且从未尝试过的输入按过期规则处理。打开 [运行状态](https://fengj2075-boop.github.io/ai-intel-workspace/#status) 展开运行详情查看失败列表。仅人工决定后续处理。
 - 归并近 7 天的已标注条目，按最早发布时间确定首发。先从条目英文标题或原标题提取产品、模型、公司、数字与专名候选，英文摘要只辅助模型理解，不算实体证据。模型输出 confidence 和 shared_entities，仅保留 high、组内首尾相隔不超过 72 小时且至少两个不同实体能在每条标题中核实的同一事件。单独共享主题不足以合并，未通过的条目各自成事件。保留已确认、选题和跨出窗口的事件。模型失败保留原事件文件。
 - 离线回归命令为 `python -m pytest tests/test_merge_events.py -q`。74 条回放候选保存在 `tests/fixtures/merge-candidates-74.json`，编号对应提交 89f5142 中 items.json 按发布时间升序稳定排列后的序号（从 1 开始），不同于每日 7 天窗口内的编号。运行时只在作业输出中记录候选编号、置信度、已核实实体数和判定，不改变 events.json 字段。看板按 source_id 去重计数。
@@ -184,3 +184,10 @@ try { python scripts/probe.py gemini } finally { Remove-Item Env:GEMINI_API_KEY 
 在 Actions → Daily AI intelligence → Run workflow 中选择 main，勾选「仅发布已验证数据」（deploy_only）。这会跳过订阅源、GitHub 采集和 Gemini，核验已提交的标题、摘要、事件成员和状态后沿用原有扫描、部署和线上核对。采集、标注和 GitHub 状态沿用上轮结果，更新时间为本次发布成功时间。定时任务及未勾选时仍执行完整流程。
 
 本地可运行 `python -c "from scripts.daily import DATA, snapshot; snapshot(DATA)"` 检查发布数据。
+
+
+## v4 标注与运行预算
+
+标注使用 [label_v4](prompts/label_v4.md)。要求标题有具体主体和动作，摘要优先用日常说法。校验会拒绝指定的空泛标题和没有短解释的行话。自动规则无法保证语义正确，仍需对照原文抽查。整库重标未通过时保留此前合格的 v3 模型结果，不把它们改标为 v4。没有合格旧版的新闻继续排队，原始输入无法恢复的条目保持失败。
+
+完整手动运行可以在 Actions 设置 gemini_limit 为 2 至 6，含失败请求和重试，至少为归并预留 1 次。设为 2 时最多执行一批标注和一次归并。定时运行默认仍是 6。发布模式跳过全部模型调用。核验历史时按 run_id 和 attempt 查找 data/run_history.json，对照同一次作业 Label and merge events 打印的 requests 总数。历史在部署核验后写回仓库，不属于 Pages 的五个公开数据文件。

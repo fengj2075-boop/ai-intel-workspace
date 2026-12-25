@@ -1,24 +1,12 @@
 [
   {
     "event_id": "706e02a1ff7dc3b17f5f4b1b34cdbef1966958eb71f91074ae7ef604f5933d16",
-    "title_zh": "DeepSeek发布新AI模型",
-    "title_en": "DeepSeek releases new AI model",
+    "title_zh": "媒体报道DeepSeek新AI",
+    "title_en": "Media Reports on New DeepSeek AI",
     "first_source_id": "yt-two-minute-papers",
     "first_seen_at": "2026-12-24T19:59:42Z",
     "item_ids": [
       "24d3edf6d26c7c7b14402dd6e18891e9773c3f4e567ad4085a230c1892a613fe"
-    ],
-    "status": "待核实",
-    "topic_candidate": false
-  },
-  {
-    "event_id": "50d182b2bed6f0bffc151b5df1a1ad951a705a7a12da3e126e1525ccd17a45ef",
-    "title_zh": "OpenAI人工智能挑战数学难题",
-    "title_en": "OpenAI AI Solves Math Problem",
-    "first_source_id": "yt-two-minute-papers",
-    "first_seen_at": "2026-12-24T16:44:59Z",
-    "item_ids": [
-      "7935e928d5fe7e771375d5125745d3b9f861d641c697efbc5c0794bc84b2bc86"
     ],
     "status": "待核实",
     "topic_candidate": false
@@ -37,12 +25,24 @@
   },
   {
     "event_id": "0a0a987949bba5fff703421d3354381854b560579f2dc76893f772b04c08d181",
-    "title_zh": "AI制作动画功能",
-    "title_en": "AI creates editable animations",
+    "title_zh": "AI制作可编辑动画预览",
+    "title_en": "AI Creates Editable Animations",
     "first_source_id": "blog-openai",
     "first_seen_at": "2026-12-23T00:00:00Z",
     "item_ids": [
       "7c825765ca7384c2b9af201f68bd5efbdd9876541cc1cb4a1dab276e2f15b384"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
+    "event_id": "9cc1f554687183c52299a9f5c496fbb2c70936100d177f9f31e34aeca6fe6da0",
+    "title_zh": "OpenAI研究AI协作行为",
+    "title_en": "OpenAI Researches AI Team Behaviors",
+    "first_source_id": "blog-openai",
+    "first_seen_at": "2026-12-23T00:00:00Z",
+    "item_ids": [
+      "4fab33da78714cc20d4d123fce384cd72a33a76d263d67cd14414a13e7cb4e74"
     ],
     "status": "待核实",
     "topic_candidate": false
@@ -73,13 +73,14 @@
     "topic_candidate": false
   },
   {
-    "event_id": "ef2323c46af51b5e4500691a4c629091c2c3af5d8dc70d6615835d268e0d28dc",
+    "event_id": "369c517f3ec3171b755cf3c29ea1eb3b7996d7c2f50749e6d3bf7640b3bd33da",
     "title_zh": "媒体报道OpenAI证明",
     "title_en": "Media Reports on OpenAI Proof",
     "first_source_id": "yt-two-minute-papers",
     "first_seen_at": "2026-12-22T17:09:08Z",
     "item_ids": [
-      "2647b23da3f8fe043061329627469a131acb6ac6cb42d95f3c12c7bc1990c353"
+      "2647b23da3f8fe043061329627469a131acb6ac6cb42d95f3c12c7bc1990c353",
+      "7935e928d5fe7e771375d5125745d3b9f861d641c697efbc5c0794bc84b2bc86"
     ],
     "status": "待核实",
     "topic_candidate": false
@@ -110,8 +111,8 @@
   },
   {
     "event_id": "5c48c1f7f4175b5a62b86988bc0989433e851f8e06045e802831790ba4a39d64",
-    "title_zh": "OpenAI解释安全评估",
-    "title_en": "OpenAI Explains Safety Cases",
+    "title_zh": "OpenAI说明安全评估方式",
+    "title_en": "OpenAI details safety assessment process",
     "first_source_id": "blog-openai",
     "first_seen_at": "2026-12-22T12:00:00Z",
     "item_ids": [
@@ -170,8 +171,8 @@
   },
   {
     "event_id": "56d3042ef0c35b58012c8a7e210a169e0808640903999c5fd55f92f08a352154",
-    "title_zh": "新模型助力游戏开发",
-    "title_en": "New model assists game building",
+    "title_zh": "GPT-Ada模型构建游戏世界",
+    "title_en": "GPT-Ada builds 3D game worlds",
     "first_source_id": "yt-openai",
     "first_seen_at": "2026-12-21T14:12:43Z",
     "item_ids": [
@@ -182,8 +183,8 @@
   },
   {
     "event_id": "6eddb8d88736b819326e057d13a67bf14b791f6eb1c48fcc8e8ff998ab5a62c0",
-    "title_zh": "物理学家利用AI研究",
-    "title_en": "Physicists use AI for research",
+    "title_zh": "物理学家用GPT-Ada研究",
+    "title_en": "Physicists use GPT-Ada for research",
     "first_source_id": "yt-openai",
     "first_seen_at": "2026-12-21T14:12:19Z",
     "item_ids": [
@@ -207,8 +208,8 @@
   },
   {
     "event_id": "0b363d72c034591ce20a69ef1a7df8b2eb31f94a54b3e91dfd1b6784e836e34c",
-    "title_zh": "GPT-Ada 助力物理研究",
-    "title_en": "GPT-Ada Aids Physics Research",
+    "title_zh": "GPT-Ada协助物理学家研究",
+    "title_en": "GPT-Ada Assists Physicists in Research",
     "first_source_id": "blog-openai",
     "first_seen_at": "2026-12-21T06:00:00Z",
     "item_ids": [
@@ -219,8 +220,8 @@
   },
   {
     "event_id": "9b6bceffc12da258b22a9135923a28f54dd3c7bf0f1203a2abe406e99e452832",
-    "title_zh": "GPT-Ada 开发游戏",
-    "title_en": "GPT-Ada Develops Games",
+    "title_zh": "OpenAI用AI制作游戏",
+    "title_en": "OpenAI Builds Games with AI",
     "first_source_id": "blog-openai",
     "first_seen_at": "2026-12-21T05:44:00Z",
     "item_ids": [
@@ -230,21 +231,22 @@
     "topic_candidate": false
   },
   {
-    "event_id": "ee343e6ec90106addde929be462b17622e31bf213d3189594ec27475f209774c",
+    "event_id": "a4142c322da89ac6c2bf0ef040846a4f4e2c51df8d5eae024a061827792b8468",
     "title_zh": "GPT-6.3 提升效率",
     "title_en": "GPT-6.3 Improves Efficiency",
     "first_source_id": "blog-openai",
     "first_seen_at": "2026-12-21T00:00:00Z",
     "item_ids": [
-      "8d12fe1fc95325c9ac779a82c7bd648a4ca2ab4ace7dea8f1c24b7b5dba52770"
+      "8d12fe1fc95325c9ac779a82c7bd648a4ca2ab4ace7dea8f1c24b7b5dba52770",
+      "87ea2f3a2f64dc951cb950b00cf79df2fd95b8c9ed498738a9e00df82c4d4114"
     ],
     "status": "待核实",
     "topic_candidate": false
   },
   {
     "event_id": "4998edc61bd900043337876e8d79282869e1e2fb184771bfe84072388b8c1b03",
-    "title_zh": "发布网络安全模型",
-    "title_en": "Cybersecurity Model Released",
+    "title_zh": "OpenAI推出网络安全模型",
+    "title_en": "OpenAI launches cybersecurity model",
     "first_source_id": "blog-openai",
     "first_seen_at": "2026-12-21T00:00:00Z",
     "item_ids": [
@@ -255,8 +257,8 @@
   },
   {
     "event_id": "3b1ac7deed9bc859a266663d6770de73fd417f41c5dee1cddd439eb129f00c61",
-    "title_zh": "系统实现实时互动",
-    "title_en": "System enables real-time interaction",
+    "title_zh": "Skydive实现实时互动",
+    "title_en": "Skydive enables real-time interaction",
     "first_source_id": "yt-openai",
     "first_seen_at": "2026-12-20T19:55:19Z",
     "item_ids": [
@@ -303,8 +305,8 @@
   },
   {
     "event_id": "e5fa270c8b41f9067c9937c423cedb8581a9f618703d9167aaf6227a4c52cc2b",
-    "title_zh": "欧洲搜索共享存风险",
-    "title_en": "European search sharing risks",
+    "title_zh": "欧洲搜索数据共享规定引发隐私担忧",
+    "title_en": "EU Search Data Mandate Risks Privacy",
     "first_source_id": "blog-google-research",
     "first_seen_at": "2026-12-18T22:05:00Z",
     "item_ids": [
@@ -327,8 +329,8 @@
   },
   {
     "event_id": "0b42f9eda89fb0a33520fb77e41b086bf45a0f2422575435483716679e6efcd7",
-    "title_zh": "Gemini发现数学证明",
-    "title_en": "Gemini discovers math proofs",
+    "title_zh": "Gemini被用于数学证明发现",
+    "title_en": "Gemini Used for Mathematical Proof Discovery",
     "first_source_id": "blog-google-research",
     "first_seen_at": "2026-12-18T19:40:00Z",
     "item_ids": [
@@ -363,8 +365,8 @@
   },
   {
     "event_id": "2bb63c16a86774345d4d5dfab2f81bde102b991eb686a6630bcbfd730f0d3ac0",
-    "title_zh": "监测 AI 研究监督",
-    "title_en": "Measuring AI Research Oversight",
+    "title_zh": "OpenAI研究人工监督AI实验",
+    "title_en": "OpenAI Studies Human AI Oversight",
     "first_source_id": "blog-openai",
     "first_seen_at": "2026-12-18T11:30:00Z",
     "item_ids": [
@@ -399,8 +401,8 @@
   },
   {
     "event_id": "1a6279bb3f008bf636d056206a6b86f5f50e96e1ef0a6f356411ce880db1815c",
-    "title_zh": "推出营销插件",
-    "title_en": "Marketing Plugin Launched",
+    "title_zh": "ChatGPT推市场营销插件",
+    "title_en": "ChatGPT Launches Marketing Plugin",
     "first_source_id": "blog-openai",
     "first_seen_at": "2026-12-18T00:00:00Z",
     "item_ids": [
@@ -495,8 +497,8 @@
   },
   {
     "event_id": "5ff541911f044f487ce0fb10c5848b3bcaf93940b0c2c603e550ccdabf0a60bd",
-    "title_zh": "生物团队进展更新",
-    "title_en": "Biology Team Claude Updates",
+    "title_zh": "生物团队与Claude合作",
+    "title_en": "Biology team works with Claude",
     "first_source_id": "yt-anthropic",
     "first_seen_at": "2026-12-17T17:24:23Z",
     "item_ids": [
@@ -579,8 +581,8 @@
   },
   {
     "event_id": "fc2042b77ac3232e4f3afee506591496eaba09825d2e0dd847c1885b64a4a7e3",
-    "title_zh": "小规模蜂群学会协作",
-    "title_en": "SmolSwarm learns collaborative skills",
+    "title_zh": "SmolSwarm探索群体协作",
+    "title_en": "SmolSwarm explores group collaboration",
     "first_source_id": "blog-huggingface",
     "first_seen_at": "2026-12-17T00:00:00Z",
     "item_ids": [
@@ -795,8 +797,8 @@
   },
   {
     "event_id": "b57c91ca701e220b67e89aa6ba724e10e0555eb62518f8a8aea21716cfba143e",
-    "title_zh": "科研辅助效率提升",
-    "title_en": "Gemini 4 Accelerating Research",
+    "title_zh": "Gemini 4助力科学研究",
+    "title_en": "Gemini 4 accelerates scientific research",
     "first_source_id": "blog-deepmind",
     "first_seen_at": "2026-12-15T17:53:30Z",
     "item_ids": [

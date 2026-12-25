@@ -1118,5 +1118,19 @@
     "status": "failed",
     "new_count": 0,
     "error": "事实复核 8 条待重试，1 条原始输入无法恢复（yt-yannic-kilcher HTTP 503），详见条目 last_error。"
+  },
+  {
+    "date": "2026-12-25",
+    "source_id": "label",
+    "status": "success",
+    "new_count": 23,
+    "error": ""
+  },
+  {
+    "date": "2026-12-25",
+    "source_id": "label",
+    "status": "failed",
+    "new_count": 0,
+    "error": "label_v4 未通过 63 条，有合格旧版则保留"
   }
 ]

@@ -17,18 +17,50 @@ else:
     from gemini import Gemini, Failure, FieldError, valid_text
     from merge_events import merge
 
-PROMPT = Path(__file__).resolve().parents[1] / 'prompts' / 'label_v3.md'
+PROMPT = Path(__file__).resolve().parents[1] / 'prompts' / 'label_v4.md'
 TYPES = ['新模型与产品发布', '论文与技术观点', '融资与人事变动', '政策与行业争议', '其他']
 SOURCES = ['官方发布', '本人发布', '媒体转述', '传闻待核实']
-FIELDS = {'n': {'type': 'INTEGER'}, 'headline_zh': {'type': 'STRING', 'description': '短主语加动作，6至9个汉字，禁止长英文型号'},
+FIELDS = {'n': {'type': 'INTEGER'}, 'headline_zh': {'type': 'STRING', 'description': '具体名字加动作，目标10字，最多16字符'},
           'headline_en': {'type': 'STRING', 'description': '最多8词'},
-          'summary_zh': {'type': 'STRING', 'description': '只用一句口语短句，目标18字，最多一行'},
+          'summary_zh': {'type': 'STRING', 'description': '一句口语短句，目标22字，不要行话'},
           'summary_en': {'type': 'STRING'}, 'info_type': {'type': 'STRING', 'enum': TYPES},
           'relevance': {'type': 'INTEGER', 'minimum': 1, 'maximum': 5},
           'credibility': {'type': 'STRING', 'enum': SOURCES}}
 
 
-def validate(response, rows, *, isolate=False, errors=None):
+EMPTY_TITLE = re.compile(r'功能更新|展示项目|新计划|盘点(?:年度)?成果|提升.*能力|^(?:某公司|某团队|某平台|某模型|官方|行业梳理|探讨)|(?:项目成果|教学|马拉松成果)$')
+JARGON = re.compile(r'对齐|监控|扩散模型|推理|微调|智能体编排')
+
+
+def v4_issue(obj, source):
+    text = obj['summary_zh']
+    if EMPTY_TITLE.search(obj['headline_zh']):
+        if (source.get('description') or text not in ('只给了标题,没说细节', '只给了标题，没说细节')):
+            return '空泛标题'
+    original = source.get('title', '') + ' ' + source.get('description', '')
+    if not source.get('stored') and re.search('插件|小工具', text + obj['headline_zh']) and not re.search(
+            r'plug.?in|add.?on|tool|插件|工具', original, re.I):
+        return '原文未说明工具类别'
+    headline = obj['headline_zh']
+    if not source.get('stored') and original.strip():
+        if (re.search('新增|上线|推出|发布|增加.{0,8}功能', headline)
+                and not re.search(r'launch|introduc|releas|announc|new|availab|roll.out|发布|推出|上线|新增',
+                                  original, re.I)):
+            return '缺少发布依据'
+        if re.search(r'AI|人工智能', headline, re.I) and not re.search(
+                r'AI|artificial intelligence|人工智能|GPT|Gemini|Claude', original, re.I):
+            return '标题缺少 AI 依据'
+    if '步骤' in text and re.search('效率提升|提效', text) and 'fewer steps' in original.lower():
+        return '不能把步骤减少改成效率提升'
+    if '开办公司' in obj['headline_zh'] and 'office' in original.lower():
+        return '办公室不等于开办公司'
+    for term in JARGON.finditer(text):
+        if not re.match(r'(?:（[^（）()]{1,6}）|\([^（）()]{1,6}\))', text[term.end():]):
+            return '未解释的行话'
+    return ''
+
+
+def validate(response, rows, *, isolate=False, errors=None, version='label_v4'):
     results = {}
     for pos, obj in enumerate(response, 1):
         n, score = obj['n'], obj['relevance']
@@ -57,6 +89,8 @@ def validate(response, rows, *, isolate=False, errors=None):
             if chinese and re.search(r'多位|进行了|旨在|用于.*的架构|相关|赋能', value):
                 error = f'{name} 含套话'
                 break
+        if not error and version == 'label_v4':
+            error = v4_issue(obj, source)
         if not error and github and any(
                 source.get('description','').strip(' .。').casefold() == text.strip(' .。').casefold()
                 for text in (zh, en)):

@@ -39,6 +39,9 @@ def report(directory=DATA):
     print('条目', len(items), '已标注', sum(x['status'] == 'labeled' for x in items),
           '待处理', sum(x['status'] == 'pending' for x in items),
           '失败', sum(x['status'] == 'failed' for x in items))
+    from collections import Counter
+    versions = Counter(x.get('prompt_version') or '未记录' for x in items if x['status'] == 'labeled')
+    print('标注版本', dict(sorted(versions.items())))
     print('事件', len(events), '多来源事件', multi)
     counts = [r.get('gemini_requests') for r in history]
     total = sum(counts) if counts and all(type(c) is int and c >= 0 for c in counts) else '无法统计'

@@ -105,7 +105,7 @@ def test_reject_stale_pages(data, key):
 
 
 def test_snapshot_checks_coverage_and_headlines(tmp_path):
-    item = dict(id='abc', status='labeled', prompt_version='label_v3', labeled_by='fixture', pending_excerpt='',
+    item = dict(id='abc', title='Example', status='labeled', prompt_version='label_v3', labeled_by='fixture', pending_excerpt='',
                 headline_zh='甲发布乙', headline_en='A launches B', summary_zh='甲推出了乙。',
                 summary_en='A launched B.', relevance=3, credibility='官方发布', info_type='其他')
     event = dict(item_ids=['abc'], title_zh='甲发布乙', title_en='A launches B')
@@ -113,6 +113,8 @@ def test_snapshot_checks_coverage_and_headlines(tmp_path):
     for name, rows in [('items', [item]), ('events', [event]), ('run_log', []),
                        ('github_hot', [item]), ('status', state)]:
         daily.save(tmp_path / (name + '.json'), rows)
+    assert daily.snapshot(tmp_path) == state
+    daily.save(tmp_path / 'items.json', [dict(item, prompt_version='label_v4')])
     assert daily.snapshot(tmp_path) == state
     for rows in [[event, event], [dict(event, title_zh='旧摘要')], []]:
         daily.save(tmp_path / 'events.json', rows)

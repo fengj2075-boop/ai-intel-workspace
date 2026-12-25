@@ -103,9 +103,10 @@ def snapshot(data):
         raise ValueError('missing snapshot data')
     labeled = {i['id']: i for i in items if i['status'] == 'labeled'}
     for item in labeled.values():
-        if item['pending_excerpt'] or item['prompt_version'] != 'label_v3' or not item.get('labeled_by'):
+        if item['pending_excerpt'] or item['prompt_version'] not in ('label_v3', 'label_v4') or not item.get('labeled_by'):
             raise ValueError('invalid labeled item')
-        validate([dict(item, n=1)], [dict(source_type=item['credibility'])])
+        validate([dict(item, n=1)], [dict(source_type=item['credibility'], title=item['title'],
+                                              stored=True)], version=item['prompt_version'])
     ids = []
     for event in events:
         ids.extend(event['item_ids'])

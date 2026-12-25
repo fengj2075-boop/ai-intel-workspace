@@ -4,6 +4,11 @@ on:
     - cron: '0 0 * * *'
   workflow_dispatch:
     inputs:
+      gemini_limit:
+        description: 本轮 Gemini 请求上限（2 至 6，包含归并和重试）
+        type: choice
+        options: ['6', '5', '4', '3', '2']
+        default: '6'
       deploy_only:
         description: 仅发布已验证数据
         type: boolean
@@ -55,6 +60,7 @@ jobs:
         if: inputs.deploy_only != true
         continue-on-error: true
         env:
+          GEMINI_LIMIT: ${{ inputs.gemini_limit || '6' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python scripts/label.py
 

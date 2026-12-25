@@ -60,9 +60,15 @@ class Gemini:
         self.calls = {'label': 0, 'merge': 0, 'retry': 0}
         self.on_invalid = lambda job, error: None
         self.stopped = False
+        self.limit = int(os.getenv('GEMINI_LIMIT', '6'))
+        if not 2 <= self.limit <= 6:
+            raise ValueError('GEMINI_LIMIT must be between 2 and 6')
 
     def available(self, job):
-        return not self.stopped and self.calls[job] < {'label': 4, 'merge': 1, 'retry': 1}[job]
+        # Never spend the merge slot on labels or a label retry.
+        reserve = int(job != 'merge' and self.calls['merge'] == 0)
+        return (not self.stopped and sum(self.calls.values()) + reserve < self.limit
+                and self.calls[job] < {'label': 4, 'merge': 1, 'retry': 1}[job])
 
     def once(self, job, prompt, rows, fields, slot):
         key = os.environ.get('GEMINI_API_KEY', '').strip()
@@ -71,7 +77,7 @@ class Gemini:
             raise Failure('缺少 GEMINI_API_KEY')
         output = schema(fields)
         if job == 'label':
-            # Keep the v3 schema small. validate() checks exact count and unique indices.
+            # Keep the label schema small. validate() checks exact count and unique indices.
             if not 1 <= len(rows) <= 20:
                 raise Failure('标注批次须为 1 到 20 条')
             output['items']['properties'] = dict(fields, n={'type': 'INTEGER', 'minimum': 1,
