@@ -150,5 +150,24 @@
     },
     "gemini_requests": 0,
     "success": true
+  },
+  {
+    "run_id": "51783268932",
+    "attempt": 1,
+    "trigger": "workflow_dispatch",
+    "started_at": "2026-12-25T12:13:45Z",
+    "finished_at": "2026-12-25T12:13:58Z",
+    "steps": {
+      "collect": "skipped",
+      "label": "skipped",
+      "integrity": "success",
+      "commit": "success",
+      "deploy": "success",
+      "verify": "success",
+      "finalize": "success",
+      "github": "skipped"
+    },
+    "gemini_requests": 0,
+    "success": true
   }
 ]
