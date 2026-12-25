@@ -122,6 +122,18 @@
     "topic_candidate": false
   },
   {
+    "event_id": "2e88bc4e0d81b82bf4a2c8b2eabcbbc85cb4345056bbd4ff64ca5673d58018dc",
+    "title_zh": "OpenAI在多伦多开设办公室",
+    "title_en": "OpenAI Opens Toronto Office",
+    "first_source_id": "blog-openai",
+    "first_seen_at": "2026-12-22T00:00:00Z",
+    "item_ids": [
+      "f0d10c2831494cc6f6aca0519122e5f3c7f2b5e8c8aa8a4f5951100695989330"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
     "event_id": "95fe45e9371fd362e917b3a68ace78193c6ffc08536c55d6da5800bfc880485e",
     "title_zh": "新模型提升代码审查",
     "title_en": "New model improves code review",
