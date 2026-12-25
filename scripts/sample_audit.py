@@ -5,6 +5,7 @@ from datetime import date, datetime, timedelta, timezone
 from itertools import combinations
 import json
 import random
+import re
 
 if __package__:
     from .collect import DATA, read_array
@@ -22,9 +23,11 @@ JUDGE = '人工判断[正确/基本正确/错误]'
 INVENT = '是否编造[是/否]'
 TRANSLATE = '中英文是否一致[是/否]'
 MISSED = '是否漏合并[是/否]'
-PAIR_FIELDS = [f'{field}_{side}' for side in 'AB' for field in FIELDS[:5]]
+GROUP = '拒绝组'
+CONTROL = '同日同公司对照'
+PAIR_FIELDS = ['类别', '成员数', '条目ID', '原标题', '中文标题', '英文标题', '原文链接', '发布时间 UTC']
 COLUMNS = [FIELDS + [JUDGE, INVENT, '备注'], FIELDS + [TRANSLATE, '备注'],
-           PAIR_FIELDS + ['候选记录', '核实的共享实体', MISSED, '备注']]
+           PAIR_FIELDS + ['候选记录', '共享实体或公司名', MISSED, '备注']]
 
 
 def files(folder, day):
@@ -32,27 +35,46 @@ def files(folder, day):
 
 
 def rejected(items, events, fixture):
-    """Replay recorded proposals by stable IDs, never by current list position."""
     index = {x['id']: x for x in items}
     singles = {e['item_ids'][0] for e in events if len(e['item_ids']) == 1}
-    pairs = {}
+    groups = {}
     for n, group in enumerate(fixture['groups'], 1):
         ids = [fixture['item_ids'][str(i)] for i in group['ids']]
-        if not all(i in index for i in ids) or group['confidence'] != 'high':
+        if not all(i in index and i in singles for i in ids) or group['confidence'] != 'high':
             continue
         members = [index[i] for i in ids]
         times = [datetime.fromisoformat(x['published_at']) for x in members]
-        claimed = group['shared_entities']
-        if max(times) - min(times) > timedelta(hours=72) or len(evidence(members, claimed)) >= 2:
+        shared = evidence(members, group['shared_entities'])
+        if max(times) - min(times) <= timedelta(hours=72) and len(shared) < 2:
+            groups[frozenset(ids)] = (members, f"{fixture['snapshot']} 组{n}", ', '.join(shared))
+    return list(groups.values())
+
+
+COMPANIES = re.compile(r'(?<![A-Za-z0-9])(?:OpenAI|Google|NVIDIA|DeepMind|Anthropic|'
+                       r'DeepSeek|Hebbia|Qodo|Hugging Face|Microsoft|Meta|Apple|Amazon|'
+                       r'Etched|Palona)(?![A-Za-z0-9])|谷歌|英伟达', re.I)
+
+
+def controls(items, events):
+    membership = {i:e['event_id'] for e in events for i in e['item_ids']}
+    days = {}
+    for row in items:
+        if row['id'] not in membership:
             continue
-        for a, b in combinations(members, 2):
-            key = tuple(sorted((a['id'], b['id'])))
-            if not singles.issuperset(key):
-                continue
-            shared = evidence([a, b], claimed)
-            if len(shared) < 2:
-                pairs[key] = (a, b, f"{fixture['snapshot']} 组{n}", ', '.join(shared))
-    return list(pairs.values())
+        text = ' '.join(row[k] for k in ('title', 'headline_zh', 'headline_en'))
+        names = {{'谷歌':'google', '英伟达':'nvidia'}.get(v, v.casefold()) for v in COMPANIES.findall(text)}
+        day = datetime.fromisoformat(row['published_at']).astimezone(timezone.utc).date()
+        if names:
+            days.setdefault(day, []).append((row, names))
+    return [([x, y], str(day), ', '.join(sorted(a & b))) for day, rows in days.items()
+            for (x, a), (y, b) in combinations(rows, 2)
+            if a & b and membership[x['id']] != membership[y['id']]]
+
+
+def merge_cells(kind, group):
+    members, source, shared = group
+    fields = ['id', 'title', 'headline_zh', 'headline_en', 'url', 'published_at']
+    return [kind, len(members)] + [' ｜ '.join(r[key] for r in members) for key in fields] + [source, shared]
 
 
 def cells(x):
@@ -66,22 +88,35 @@ def safe(value):
     return value
 
 
-def generate(day, directory=DATA, folder=DOCS, rng=None):
+def generate(day, directory=DATA, folder=DOCS, rng=None, prior_events=()):
     rng = rng or random.SystemRandom()
     paths = files(folder, day)
     if any(p.exists() for p in paths):
         raise FileExistsError('同日抽查表已存在，请保留已填写的文件。')
-    items = [x for x in read_array(directory / 'items.json') if x['status'] == 'labeled']
+    all_items = read_array(directory / 'items.json')
+    items = [x for x in all_items if x['status'] == 'labeled']
     rng.shuffle(items)
     fixture = json.loads((ROOT / 'tests/fixtures/merge-candidates-74.json').read_text('utf8'))
-    pairs = rejected(items, read_array(directory / 'events.json'), fixture)
+    events = read_array(directory / 'events.json')
+    rejected_groups = rejected(items, events, fixture)
+    # A previously independent article may now be pending after a label reset.
+    # Only use its original title, and require evidence of a real past singleton.
+    current = {i for e in events for i in e['item_ids']}
+    prior = [e for e in prior_events if len(e['item_ids']) == 1 and e['item_ids'][0] not in current]
+    candidates = items + [dict(x, headline_zh='', headline_en='') for x in all_items
+                          if x['status'] == 'pending' and x['id'] not in current]
+    pairs = controls(candidates, events + prior)
+    for n, (members, source, shared) in enumerate(pairs):
+        if any(x['status'] == 'pending' for x in members):
+            pairs[n] = members, source + '（含历史独立条目，仅取其原标题）', shared
     rng.shuffle(pairs)
-    print(f'rejected pairs available={len(pairs)}')
+    rng.shuffle(rejected_groups)
+    print(f'rejected groups={len(rejected_groups)} control pool={len(pairs)}')
     groups = [[cells(x) for x in items[:30]], [cells(x) for x in items[30:50]],
-              [cells(a)[:5] + cells(b)[:5] + [source, shared]
-               for a, b, source, shared in pairs[:10]]]
+              [merge_cells(GROUP, g) for g in rejected_groups] +
+              [merge_cells(CONTROL, g) for g in pairs[:10]]]
     folder.mkdir(parents=True, exist_ok=True)
-    for path, columns, rows, target in zip(paths, COLUMNS, groups, [30, 20, 10], strict=True):
+    for path, columns, rows, target in zip(paths, COLUMNS, groups, [30, 20, len(rejected_groups)+10], strict=True):
         with path.open('x', encoding='utf-8-sig', newline='') as stream:
             writer = csv.writer(stream, lineterminator='\n')
             writer.writerow(columns)
@@ -101,10 +136,13 @@ def score(day, folder=DOCS):
             if any(None in row or None in row.values() for row in rows):
                 raise ValueError(f'{path.name} 列数不匹配')
             sheets.append(rows)
+    if any(r['类别'] not in (GROUP, CONTROL) for r in sheets[2]):
+        raise ValueError('核对表类别错误')
+    sheets[2:] = [[r for r in sheets[2] if r['类别'] == kind] for kind in (GROUP, CONTROL)]
     for index, field, choice, name in [
             (0, JUDGE, '正确', '正确率'), (0, JUDGE, '基本正确', '基本正确率'),
             (0, INVENT, '是', '编造率'), (1, TRANSLATE, '是', '翻译一致率'),
-            (2, MISSED, '是', '漏合并率')]:
+            (2, MISSED, '是', '漏合并率'), (3, MISSED, '是', '对照漏合并率')]:
         answers = [r[field].strip() for r in sheets[index] if r[field].strip()]
         allowed = {'正确', '基本正确', '错误'} if field == JUDGE else {'是', '否'}
         if set(answers) - allowed:
@@ -117,11 +155,14 @@ def score(day, folder=DOCS):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--score', type=date.fromisoformat, metavar='YYYY-MM-DD')
+    parser.add_argument('--prior-events', help='旧事件 JSON 路径，仅核对历史独立条目')
     args = parser.parse_args()
     try:
         if args.score:
             score(args.score)
         else:
-            generate(datetime.now(BEIJING).date())
+            from pathlib import Path
+            prior = read_array(Path(args.prior_events)) if args.prior_events else []
+            generate(datetime.now(BEIJING).date(), prior_events=prior)
     except (ValueError, OSError) as exc:
         parser.error(str(exc))

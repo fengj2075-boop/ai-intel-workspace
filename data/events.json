@@ -24,21 +24,9 @@
     "topic_candidate": false
   },
   {
-    "event_id": "e0e5cdbdb6dc5c64853f191aa3a3a7ac9192bba5da270eae645d83eac97c9cf6",
-    "title_zh": "ChatGPT里的dot陪你收尾",
-    "title_en": "ChatGPT’s dot keeps you company",
-    "first_source_id": "yt-openai",
-    "first_seen_at": "2026-12-23T20:25:21Z",
-    "item_ids": [
-      "c1e77aeada001f7201457c20bbee56bc652a161963c9f4d2f3ec20145b67d80b"
-    ],
-    "status": "待核实",
-    "topic_candidate": false
-  },
-  {
     "event_id": "5177918900a903f6441534ba34071ce0a9439189633d6b1e51bba4d8789eaeca",
-    "title_zh": "Palona做AI接电话",
-    "title_en": "Palona builds AI to answer pizzeria calls",
+    "title_zh": "盘点年度开发成果",
+    "title_en": "Year-end development review",
     "first_source_id": "yt-openai",
     "first_seen_at": "2026-12-23T19:01:17Z",
     "item_ids": [
@@ -48,21 +36,9 @@
     "topic_candidate": false
   },
   {
-    "event_id": "f67e68447d0ff181a4f4ab32084cdecfc9a84fc2351a1a3b3e814c393a98f5ae",
-    "title_zh": "研究者从检测图里还原分子",
-    "title_en": "Researchers reconstruct molecules from scans",
-    "first_source_id": "blog-google-research",
-    "first_seen_at": "2026-12-23T15:21:10Z",
-    "item_ids": [
-      "7d56e53af66c6f03faf0010e6953a8360cb5dbf63f22a2d5a1fae8e415ad63d1"
-    ],
-    "status": "待核实",
-    "topic_candidate": false
-  },
-  {
     "event_id": "0a0a987949bba5fff703421d3354381854b560579f2dc76893f772b04c08d181",
-    "title_zh": "艺术家用AI做动画",
-    "title_en": "Artists use AI to create editable animations",
+    "title_zh": "AI制作动画功能",
+    "title_en": "AI creates editable animations",
     "first_source_id": "blog-openai",
     "first_seen_at": "2026-12-23T00:00:00Z",
     "item_ids": [
@@ -72,33 +48,9 @@
     "topic_candidate": false
   },
   {
-    "event_id": "5c79699ff8613e05033711df248f6fa16d7ff7b0aa587fbf7a0ca81fbe501036",
-    "title_zh": "Skydive让你边播边改画面",
-    "title_en": "Skydive lets you edit live music visuals",
-    "first_source_id": "yt-openai",
-    "first_seen_at": "2026-12-22T21:00:18Z",
-    "item_ids": [
-      "dd0d2bd75a98efa44946e9573e9ea897f6cf5e74d6307243f8794b39ade703a8"
-    ],
-    "status": "待核实",
-    "topic_candidate": false
-  },
-  {
-    "event_id": "51c17e1b725d016d9f18742eebdd126e522b69fb5ec6fdebf641b33a931d06b9",
-    "title_zh": "论文提出给文字位置重新编号",
-    "title_en": "Paper proposes renumbering positions for AI",
-    "first_source_id": "yt-yannic-kilcher",
-    "first_seen_at": "2026-12-22T20:26:15Z",
-    "item_ids": [
-      "047fface4e53ea6b41851a6d2d6a1d06a1fa07da945ac36a642ba5ea3f6db224"
-    ],
-    "status": "待核实",
-    "topic_candidate": false
-  },
-  {
     "event_id": "ada2acab77f49b96ec485bce6df2c9a5e58c57ea5fa8f6837daff3897b8cbbe6",
-    "title_zh": "Qodo创始人谈AI写代码",
-    "title_en": "Qodo founders discuss AI writing software",
+    "title_zh": "Qodo探讨AI编码挑战",
+    "title_en": "Qodo Discusses AI Coding Impact",
     "first_source_id": "yt-openai",
     "first_seen_at": "2026-12-22T19:00:30Z",
     "item_ids": [
@@ -109,8 +61,8 @@
   },
   {
     "event_id": "9121e587a74e442a1fb46bb181f9ab5d9151d83f122b9bd9ece78adcdf148813",
-    "title_zh": "金融版ChatGPT升级",
-    "title_en": "ChatGPT for finance gets an update",
+    "title_zh": "金融版ChatGPT功能更新",
+    "title_en": "Financial ChatGPT New Features",
     "first_source_id": "blog-openai",
     "first_seen_at": "2026-12-22T19:00:00Z",
     "item_ids": [
@@ -122,8 +74,8 @@
   },
   {
     "event_id": "ef2323c46af51b5e4500691a4c629091c2c3af5d8dc70d6615835d268e0d28dc",
-    "title_zh": "视频谈百万美元的证明",
-    "title_en": "Video explores OpenAI’s million-dollar proof",
+    "title_zh": "媒体报道OpenAI证明",
+    "title_en": "Media Reports on OpenAI Proof",
     "first_source_id": "yt-two-minute-papers",
     "first_seen_at": "2026-12-22T17:09:08Z",
     "item_ids": [
@@ -134,8 +86,8 @@
   },
   {
     "event_id": "8d7542cde4177923d614d916d824f116a1bb69a2b00a6ab921b7fc65d70d004a",
-    "title_zh": "谷歌购物尝试新办法找主题",
-    "title_en": "Google Shopping tries another way to find topics",
+    "title_zh": "谷歌尝试去向量搜索",
+    "title_en": "Google Explores Embedding-free Search",
     "first_source_id": "blog-google-research",
     "first_seen_at": "2026-12-22T15:57:40Z",
     "item_ids": [
@@ -146,8 +98,8 @@
   },
   {
     "event_id": "6c71a4351260ab5ff9e072bed9b2cb9917859527c4f71b7dded518dbf91e749d",
-    "title_zh": "谷歌让AI实时检查安全问题",
-    "title_en": "DeepMind tests live AI safety checks",
+    "title_zh": "智能体引入安全监控",
+    "title_en": "AI agents gain oversight",
     "first_source_id": "blog-deepmind",
     "first_seen_at": "2026-12-22T14:02:46Z",
     "item_ids": [
@@ -158,8 +110,8 @@
   },
   {
     "event_id": "5c48c1f7f4175b5a62b86988bc0989433e851f8e06045e802831790ba4a39d64",
-    "title_zh": "OpenAI解释何时暂停训练",
-    "title_en": "OpenAI explains when to pause training",
+    "title_zh": "OpenAI解释安全评估",
+    "title_en": "OpenAI Explains Safety Cases",
     "first_source_id": "blog-openai",
     "first_seen_at": "2026-12-22T12:00:00Z",
     "item_ids": [
@@ -169,21 +121,9 @@
     "topic_candidate": false
   },
   {
-    "event_id": "2e88bc4e0d81b82bf4a2c8b2eabcbbc85cb4345056bbd4ff64ca5673d58018dc",
-    "title_zh": "OpenAI在多伦多招人",
-    "title_en": "OpenAI is hiring in Toronto",
-    "first_source_id": "blog-openai",
-    "first_seen_at": "2026-12-22T00:00:00Z",
-    "item_ids": [
-      "f0d10c2831494cc6f6aca0519122e5f3c7f2b5e8c8aa8a4f5951100695989330"
-    ],
-    "status": "待核实",
-    "topic_candidate": false
-  },
-  {
     "event_id": "95fe45e9371fd362e917b3a68ace78193c6ffc08536c55d6da5800bfc880485e",
-    "title_zh": "Qodo用AI查代码",
-    "title_en": "Qodo changes how AI checks code",
+    "title_zh": "新模型提升代码审查",
+    "title_en": "New model improves code review",
     "first_source_id": "yt-openai",
     "first_seen_at": "2026-12-21T19:00:34Z",
     "item_ids": [
@@ -194,8 +134,8 @@
   },
   {
     "event_id": "2d2a761e16a5b9053efb291f9a51deaebf605e18e077fedc8784289b27a4fb04",
-    "title_zh": "手机跑AI最高快4.5倍",
-    "title_en": "LFM3 runs up to 4.5 times faster",
+    "title_zh": "端侧推理速度提升",
+    "title_en": "Faster LFM3 Mobile Inference",
     "first_source_id": "blog-huggingface",
     "first_seen_at": "2026-12-21T18:12:39Z",
     "item_ids": [
@@ -206,8 +146,8 @@
   },
   {
     "event_id": "1a4e3032b6e80588d98d3d1838d7cbd622d68107059186ff7dbb3cffdd744acc",
-    "title_zh": "OpenAI发节日短片",
-    "title_en": "OpenAI shares a holiday short",
+    "title_zh": "OpenAI发布节日短片",
+    "title_en": "OpenAI releases holiday short",
     "first_source_id": "yt-openai",
     "first_seen_at": "2026-12-21T17:25:22Z",
     "item_ids": [
@@ -218,8 +158,8 @@
   },
   {
     "event_id": "4bc3ea1b5873a40d26ad48212d63ac6f5ffc994b203674dab823657767d27e55",
-    "title_zh": "AI听指令控制设备",
-    "title_en": "AI takes commands to control Microduck",
+    "title_zh": "机器人控制能力实现",
+    "title_en": "Agentic Control Microduck Robotics",
     "first_source_id": "blog-huggingface",
     "first_seen_at": "2026-12-21T17:08:49Z",
     "item_ids": [
@@ -230,8 +170,8 @@
   },
   {
     "event_id": "56d3042ef0c35b58012c8a7e210a169e0808640903999c5fd55f92f08a352154",
-    "title_zh": "团队两周做出两款游戏",
-    "title_en": "Team builds two games in two weeks",
+    "title_zh": "新模型助力游戏开发",
+    "title_en": "New model assists game building",
     "first_source_id": "yt-openai",
     "first_seen_at": "2026-12-21T14:12:43Z",
     "item_ids": [
@@ -242,8 +182,8 @@
   },
   {
     "event_id": "6eddb8d88736b819326e057d13a67bf14b791f6eb1c48fcc8e8ff998ab5a62c0",
-    "title_zh": "物理学家请AI解老难题",
-    "title_en": "Physicists tackle old problems with GPT-Ada",
+    "title_zh": "物理学家利用AI研究",
+    "title_en": "Physicists use AI for research",
     "first_source_id": "yt-openai",
     "first_seen_at": "2026-12-21T14:12:19Z",
     "item_ids": [
@@ -254,8 +194,8 @@
   },
   {
     "event_id": "2b27eec0a86c0fc8ef3c42d06ee79eef95b38ddafc0fdced442b644e9f1d454f",
-    "title_zh": "OpenAI推出新计划",
-    "title_en": "OpenAI introduces Voyager",
+    "title_zh": "企业创新项目发布",
+    "title_en": "Introducing OpenAI Voyager Project",
     "first_source_id": "blog-openai",
     "first_seen_at": "2026-12-21T14:00:00Z",
     "item_ids": [
@@ -267,8 +207,8 @@
   },
   {
     "event_id": "0b363d72c034591ce20a69ef1a7df8b2eb31f94a54b3e91dfd1b6784e836e34c",
-    "title_zh": "物理学家用AI模拟宇宙",
-    "title_en": "Physicists model the universe with GPT-Ada",
+    "title_zh": "GPT-Ada 助力物理研究",
+    "title_en": "GPT-Ada Aids Physics Research",
     "first_source_id": "blog-openai",
     "first_seen_at": "2026-12-21T06:00:00Z",
     "item_ids": [
@@ -279,8 +219,8 @@
   },
   {
     "event_id": "9b6bceffc12da258b22a9135923a28f54dd3c7bf0f1203a2abe406e99e452832",
-    "title_zh": "OpenAI两周做出两款游戏",
-    "title_en": "OpenAI builds two games in two weeks",
+    "title_zh": "GPT-Ada 开发游戏",
+    "title_en": "GPT-Ada Develops Games",
     "first_source_id": "blog-openai",
     "first_seen_at": "2026-12-21T05:44:00Z",
     "item_ids": [
@@ -290,22 +230,21 @@
     "topic_candidate": false
   },
   {
-    "event_id": "a4142c322da89ac6c2bf0ef040846a4f4e2c51df8d5eae024a061827792b8468",
-    "title_zh": "Hebbia少用40%的步骤",
-    "title_en": "Hebbia cuts steps by 40%",
+    "event_id": "ee343e6ec90106addde929be462b17622e31bf213d3189594ec27475f209774c",
+    "title_zh": "GPT-6.3 提升效率",
+    "title_en": "GPT-6.3 Improves Efficiency",
     "first_source_id": "blog-openai",
     "first_seen_at": "2026-12-21T00:00:00Z",
     "item_ids": [
-      "8d12fe1fc95325c9ac779a82c7bd648a4ca2ab4ace7dea8f1c24b7b5dba52770",
-      "87ea2f3a2f64dc951cb950b00cf79df2fd95b8c9ed498738a9e00df82c4d4114"
+      "8d12fe1fc95325c9ac779a82c7bd648a4ca2ab4ace7dea8f1c24b7b5dba52770"
     ],
     "status": "待核实",
     "topic_candidate": false
   },
   {
     "event_id": "4998edc61bd900043337876e8d79282869e1e2fb184771bfe84072388b8c1b03",
-    "title_zh": "OpenAI推出安全新模型",
-    "title_en": "OpenAI introduces GPT-6.2 Cyber",
+    "title_zh": "发布网络安全模型",
+    "title_en": "Cybersecurity Model Released",
     "first_source_id": "blog-openai",
     "first_seen_at": "2026-12-21T00:00:00Z",
     "item_ids": [
@@ -316,8 +255,8 @@
   },
   {
     "event_id": "3b1ac7deed9bc859a266663d6770de73fd417f41c5dee1cddd439eb129f00c61",
-    "title_zh": "ChatGPT能边听边做",
-    "title_en": "ChatGPT starts working while you speak",
+    "title_zh": "系统实现实时互动",
+    "title_en": "System enables real-time interaction",
     "first_source_id": "yt-openai",
     "first_seen_at": "2026-12-20T19:55:19Z",
     "item_ids": [
@@ -328,8 +267,8 @@
   },
   {
     "event_id": "23703fc9267f0add922c3301d182dffc1418094232666a7c31d952e36da848a5",
-    "title_zh": "开发者教你用新版AI",
-    "title_en": "Romain Huet explains GPT-6.3 Astra",
+    "title_zh": "开发者工具增加模式",
+    "title_en": "Developer tool adds new mode",
     "first_source_id": "yt-openai",
     "first_seen_at": "2026-12-19T17:04:35Z",
     "item_ids": [
@@ -340,8 +279,8 @@
   },
   {
     "event_id": "25863acdbe14e4f86436a500589abfdf60e9444657187469c9e035ad73ac0cda",
-    "title_zh": "开发者一天做出82个项目",
-    "title_en": "Developers build 82 projects in one day",
+    "title_zh": "黑客马拉松展示项目",
+    "title_en": "Hackathon showcases creative projects",
     "first_source_id": "yt-openai",
     "first_seen_at": "2026-12-19T15:00:35Z",
     "item_ids": [
@@ -352,8 +291,8 @@
   },
   {
     "event_id": "562991a834359e4a37d1ec5a792137db89ed5bdf91246f74e39e6a9d76b91575",
-    "title_zh": "新版AI更能听进反馈",
-    "title_en": "GPT-6.3 Astra follows feedback in long chats",
+    "title_zh": "模型支持视听理解",
+    "title_en": "Model supports audio video analysis",
     "first_source_id": "yt-openai",
     "first_seen_at": "2026-12-18T23:37:19Z",
     "item_ids": [
@@ -364,8 +303,8 @@
   },
   {
     "event_id": "e5fa270c8b41f9067c9937c423cedb8581a9f618703d9167aaf6227a4c52cc2b",
-    "title_zh": "谷歌质疑强制共享搜索数据",
-    "title_en": "Google questions search data sharing rules",
+    "title_zh": "欧洲搜索共享存风险",
+    "title_en": "European search sharing risks",
     "first_source_id": "blog-google-research",
     "first_seen_at": "2026-12-18T22:05:00Z",
     "item_ids": [
@@ -376,8 +315,8 @@
   },
   {
     "event_id": "bab4648b3cf192ed73ad20297fb9b90d4931e6aac7ffdc23e67f3e83faffed95",
-    "title_zh": "视频邀你用语音录歌",
-    "title_en": "Video invites you to record with ChatGPT",
+    "title_zh": "语音功能生成音乐",
+    "title_en": "Voice feature generates music",
     "first_source_id": "yt-openai",
     "first_seen_at": "2026-12-18T19:52:10Z",
     "item_ids": [
@@ -388,8 +327,8 @@
   },
   {
     "event_id": "0b42f9eda89fb0a33520fb77e41b086bf45a0f2422575435483716679e6efcd7",
-    "title_zh": "研究者用AI找数学证明",
-    "title_en": "Researchers seek mathematical proofs with Gemini",
+    "title_zh": "Gemini发现数学证明",
+    "title_en": "Gemini discovers math proofs",
     "first_source_id": "blog-google-research",
     "first_seen_at": "2026-12-18T19:40:00Z",
     "item_ids": [
@@ -400,8 +339,8 @@
   },
   {
     "event_id": "e4df2e59db2dea25411bd6f6663363239bdff168b4b5754c336562a1e6657bf4",
-    "title_zh": "Dynamo让AI程序分开跑",
-    "title_en": "Dynamo lets AI engines run separately",
+    "title_zh": "容器优化推理引擎",
+    "title_en": "Modular Dynamo optimizes containers",
     "first_source_id": "blog-nvidia",
     "first_seen_at": "2026-12-18T17:00:00Z",
     "item_ids": [
@@ -412,8 +351,8 @@
   },
   {
     "event_id": "0e02b1dc393ef9140dba7d19cdefdcb0a362ddcde63633e0d2636e9afabddb94",
-    "title_zh": "文章介绍快速试做AI的办法",
-    "title_en": "Article explores building AI prototypes faster",
+    "title_zh": "专业模型提升原型速度",
+    "title_en": "Model Specializer accelerates prototyping",
     "first_source_id": "blog-google-research",
     "first_seen_at": "2026-12-18T16:53:57Z",
     "item_ids": [
@@ -424,8 +363,8 @@
   },
   {
     "event_id": "2bb63c16a86774345d4d5dfab2f81bde102b991eb686a6630bcbfd730f0d3ac0",
-    "title_zh": "OpenAI追踪AI怎么做实验",
-    "title_en": "OpenAI studies who oversees AI experiments",
+    "title_zh": "监测 AI 研究监督",
+    "title_en": "Measuring AI Research Oversight",
     "first_source_id": "blog-openai",
     "first_seen_at": "2026-12-18T11:30:00Z",
     "item_ids": [
@@ -436,8 +375,8 @@
   },
   {
     "event_id": "01805f0d15b7e79240b490b342cab6b89458c418f82dc875bb8e0e2c0e3f8e66",
-    "title_zh": "团队揭秘聊天界面怎么做",
-    "title_en": "OpenAI explains ChatGPT’s interface",
+    "title_zh": "聊天界面重构解析",
+    "title_en": "Building Intelligent UI ChatGPT",
     "first_source_id": "blog-openai",
     "first_seen_at": "2026-12-18T08:00:00Z",
     "item_ids": [
@@ -448,8 +387,8 @@
   },
   {
     "event_id": "e1f4b438a3f872fec5aaf11e5236119c9004f11aaac87a02ef858f791bdc2936",
-    "title_zh": "ChatGPT能边看边聊",
-    "title_en": "ChatGPT can watch while you talk",
+    "title_zh": "实时视频通话上线",
+    "title_en": "GPT Live Video Release",
     "first_source_id": "blog-openai",
     "first_seen_at": "2026-12-18T08:00:00Z",
     "item_ids": [
@@ -460,8 +399,8 @@
   },
   {
     "event_id": "1a6279bb3f008bf636d056206a6b86f5f50e96e1ef0a6f356411ce880db1815c",
-    "title_zh": "新插件帮你写广告",
-    "title_en": "ChatGPT turns customer research into ads",
+    "title_zh": "推出营销插件",
+    "title_en": "Marketing Plugin Launched",
     "first_source_id": "blog-openai",
     "first_seen_at": "2026-12-18T00:00:00Z",
     "item_ids": [
@@ -472,8 +411,8 @@
   },
   {
     "event_id": "696e99a4d277f07c20d4ee1f6af40db06e60f24fbbd447d50eaa714fe159cd7b",
-    "title_zh": "AI帮芯片跑得更快",
-    "title_en": "AI speeds up work on Etched chips",
+    "title_zh": "推理速度大幅优化",
+    "title_en": "Faster Inference With Etched",
     "first_source_id": "blog-openai",
     "first_seen_at": "2026-12-18T00:00:00Z",
     "item_ids": [
@@ -484,8 +423,8 @@
   },
   {
     "event_id": "251083535abda83ccd3b973761dad8d7ae0ca2aa51bcb54e7717f246582742bf",
-    "title_zh": "一个插件帮千问写代码",
-    "title_en": "One add-on helps Qwen4 write code",
+    "title_zh": "代码编码适配器发布",
+    "title_en": "Efficient Qwen4 Coding Adapters",
     "first_source_id": "blog-huggingface",
     "first_seen_at": "2026-12-18T00:00:00Z",
     "item_ids": [
@@ -496,8 +435,8 @@
   },
   {
     "event_id": "7cd3818cc68fdf33f0801c99a9ebcf6aca0ddd620ed3905bd4e70a9051646955",
-    "title_zh": "新功能让AI直接指图",
-    "title_en": "Molmo 3 gets new pointing options",
+    "title_zh": "模型支持图像分割",
+    "title_en": "Molmo Segmentation Support Added",
     "first_source_id": "blog-huggingface",
     "first_seen_at": "2026-12-17T19:24:18Z",
     "item_ids": [
@@ -508,8 +447,8 @@
   },
   {
     "event_id": "7a7be080912c2c3f947629351b33b80cffa68ed181173b0dca25d3452e3c5ec0",
-    "title_zh": "视频聊两款AI和隐私",
-    "title_en": "Video discusses two models and privacy",
+    "title_zh": "模型与性能加速探讨",
+    "title_en": "Discussing Models and Acceleration",
     "first_source_id": "yt-ai-explained",
     "first_seen_at": "2026-12-17T18:39:07Z",
     "item_ids": [
@@ -520,8 +459,8 @@
   },
   {
     "event_id": "bb0419ba711739540871b7dc0d8f3eb183e29a01bbd6495cb1582b72c7e8b119",
-    "title_zh": "主持人回顾2026年AI进展",
-    "title_en": "Hannah Fry reviews AI in 2026",
+    "title_zh": "回顾AI年度研究",
+    "title_en": "Reviewing AI research year",
     "first_source_id": "yt-deepmind",
     "first_seen_at": "2026-12-17T18:00:28Z",
     "item_ids": [
@@ -532,8 +471,8 @@
   },
   {
     "event_id": "0ea1cbd8469c6a4d7b5e856e49a1cc8ed05378eaf71ad3faca6efbc67c68dd03",
-    "title_zh": "教程教你让AI按行业标准判断",
-    "title_en": "Tutorial adapts AI to industry decisions",
+    "title_zh": "微调英伟达决策模型",
+    "title_en": "Fine-tuning Nemotron decision model",
     "first_source_id": "blog-nvidia",
     "first_seen_at": "2026-12-17T18:00:00Z",
     "item_ids": [
@@ -543,21 +482,9 @@
     "topic_candidate": false
   },
   {
-    "event_id": "075e8f69dc6603c73a157f9450a329dfaa1f5e829f5a56067bdf5417d9826266",
-    "title_zh": "文章介绍怎样增强AI",
-    "title_en": "Article explores improving AI with Granite Switch",
-    "first_source_id": "blog-huggingface",
-    "first_seen_at": "2026-12-17T17:52:43Z",
-    "item_ids": [
-      "ee706ac258555a120e8475b68f23cdcadeb1b7a9212ccbb7fa0c6f2ab183c2f1"
-    ],
-    "status": "待核实",
-    "topic_candidate": false
-  },
-  {
     "event_id": "35224d9bad9a4f8b786d2a227b114dd77aca76ed695d7935a03af73ec8e667b5",
-    "title_zh": "教程教你选计算精度",
-    "title_en": "Guide explains choosing numerical precision",
+    "title_zh": "CCCL优化浮点数精度",
+    "title_en": "CCCL Improves Floating Point Precision",
     "first_source_id": "blog-nvidia",
     "first_seen_at": "2026-12-17T17:39:15Z",
     "item_ids": [
@@ -568,8 +495,8 @@
   },
   {
     "event_id": "5ff541911f044f487ce0fb10c5848b3bcaf93940b0c2c603e550ccdabf0a60bd",
-    "title_zh": "生物团队透露研究进展",
-    "title_en": "Biology team shares research progress",
+    "title_zh": "生物团队进展更新",
+    "title_en": "Biology Team Claude Updates",
     "first_source_id": "yt-anthropic",
     "first_seen_at": "2026-12-17T17:24:23Z",
     "item_ids": [
@@ -579,21 +506,9 @@
     "topic_candidate": false
   },
   {
-    "event_id": "7ae0f5e0df44f9ee14502dd546306e5e76fd4c95733bbfcf9344605753666d69",
-    "title_zh": "研究团队公开数百个猜想",
-    "title_en": "Researchers share hundreds of scientific ideas",
-    "first_source_id": "yt-anthropic",
-    "first_seen_at": "2026-12-17T17:12:59Z",
-    "item_ids": [
-      "35fee1490a8d049bcf0afaff6674f14a92cc5e8b650ed0b5e212f6479e3956d3"
-    ],
-    "status": "待核实",
-    "topic_candidate": false
-  },
-  {
     "event_id": "879013066309aff29a2fcc02d7d6ea08793b57512afe576fac43cec17ecf936f",
-    "title_zh": "英伟达教AI看懂公司目标",
-    "title_en": "NVIDIA puts business figures in context",
+    "title_zh": "NVIDIA推业务语义模型",
+    "title_en": "NVIDIA Launches Auto-Ontology Tool",
     "first_source_id": "blog-nvidia",
     "first_seen_at": "2026-12-17T17:00:00Z",
     "item_ids": [
@@ -604,8 +519,8 @@
   },
   {
     "event_id": "3febe93a98b479037639931c2314efd2ba8cb6c2e02a1e729e33cb0f7de8a57e",
-    "title_zh": "开发者跟踪AI长时间做模拟",
-    "title_en": "Developers track long-running AI simulations",
+    "title_zh": "模拟智能体控制方案",
+    "title_en": "Simulation agent control tool",
     "first_source_id": "blog-nvidia",
     "first_seen_at": "2026-12-17T16:00:00Z",
     "item_ids": [
@@ -616,8 +531,8 @@
   },
   {
     "event_id": "09f2222f3491c04b834b0ac2de8c1e4f3c9d756e47b6e74961c2b4357ce52c91",
-    "title_zh": "教程教你缩短AI出图时间",
-    "title_en": "Guide explains how to reduce image delays",
+    "title_zh": "RTX显卡加速扩散模型",
+    "title_en": "RTX GPUs Accelerate Diffusion Models",
     "first_source_id": "blog-nvidia",
     "first_seen_at": "2026-12-17T16:00:00Z",
     "item_ids": [
@@ -628,8 +543,8 @@
   },
   {
     "event_id": "e29de031ec2fed416fbcebedb7324a5f215d19c1c0d018317a9cd0fbcdb7b02d",
-    "title_zh": "教程教你给歌曲换风格",
-    "title_en": "Lyria 4 tutorial shows genre changes",
+    "title_zh": "音乐工具编辑轨道",
+    "title_en": "Music tool edits tracks",
     "first_source_id": "yt-deepmind",
     "first_seen_at": "2026-12-17T12:10:42Z",
     "item_ids": [
@@ -640,8 +555,8 @@
   },
   {
     "event_id": "eaebf1af62b64fe5bc83c4fa7578af3a214bbce9da548bfc6de1b12f9df8a5c2",
-    "title_zh": "团队演示浏览器直接画图",
-    "title_en": "Team shows image generation in a browser",
+    "title_zh": "JS版扩散模型发布",
+    "title_en": "JS Diffusion Models Released",
     "first_source_id": "yt-huggingface",
     "first_seen_at": "2026-12-17T11:58:42Z",
     "item_ids": [
@@ -652,8 +567,8 @@
   },
   {
     "event_id": "3d16247e06aaaf3e695dc1fc1b6be036423424cb18ac5c277ff41e485e5ad3fb",
-    "title_zh": "研究追问谁能给AI打分",
-    "title_en": "Study asks who can evaluate AI",
+    "title_zh": "研究梳理AI评估生态",
+    "title_en": "Mapping AI evaluation ecosystems",
     "first_source_id": "blog-huggingface",
     "first_seen_at": "2026-12-17T00:00:00Z",
     "item_ids": [
@@ -664,8 +579,8 @@
   },
   {
     "event_id": "fc2042b77ac3232e4f3afee506591496eaba09825d2e0dd847c1885b64a4a7e3",
-    "title_zh": "AI从自己的答案学合作",
-    "title_en": "SmolSwarm learns teamwork from its own output",
+    "title_zh": "小规模蜂群学会协作",
+    "title_en": "SmolSwarm learns collaborative skills",
     "first_source_id": "blog-huggingface",
     "first_seen_at": "2026-12-17T00:00:00Z",
     "item_ids": [
@@ -676,8 +591,8 @@
   },
   {
     "event_id": "26d71685072890dc31cb4a47a074f1d8b9f81b2ad48a1a7d64637b109daa41b1",
-    "title_zh": "文章谈怎么应对疾病暴发",
-    "title_en": "Article explores preparing for disease outbreaks",
+    "title_zh": "AI对抗疾病流行暴发",
+    "title_en": "AI resists disease outbreaks",
     "first_source_id": "blog-google-research",
     "first_seen_at": "2026-12-16T21:50:44Z",
     "item_ids": [
@@ -688,8 +603,8 @@
   },
   {
     "event_id": "29230982f66ca7292552d112148388de25474b34db636deaf61866579f49cd17",
-    "title_zh": "谷歌想让AI聊天更自然",
-    "title_en": "Google explores more natural AI conversations",
+    "title_zh": "谷歌优化聊天体验",
+    "title_en": "Google improves natural conversation",
     "first_source_id": "blog-deepmind",
     "first_seen_at": "2026-12-16T20:03:38Z",
     "item_ids": [
@@ -700,8 +615,8 @@
   },
   {
     "event_id": "4f9d8a1b9efdc696a214d45c8d536b127e1f3f7db638f7595e9f48e6eee88835",
-    "title_zh": "教程教你单独改一段音乐",
-    "title_en": "Lyria 4 tutorial explains selective edits",
+    "title_zh": "演示音频编辑技巧",
+    "title_en": "Tutorial on audio editing",
     "first_source_id": "yt-deepmind",
     "first_seen_at": "2026-12-16T18:15:50Z",
     "item_ids": [
@@ -712,8 +627,8 @@
   },
   {
     "event_id": "7dc403c925b5ede811ae985cf42c3578d7c0b2d3759191ebe8b56d6de88c4242",
-    "title_zh": "英伟达讲解怎么处理实时行情",
-    "title_en": "NVIDIA explains live market data processing",
+    "title_zh": "实现金融数据处理",
+    "title_en": "Finance data processing tool",
     "first_source_id": "blog-nvidia",
     "first_seen_at": "2026-12-16T17:00:00Z",
     "item_ids": [
@@ -724,8 +639,8 @@
   },
   {
     "event_id": "b363fbf6e37a648270329e8c071c0ea37a61eb729e64e033630bb9703a7ccad1",
-    "title_zh": "团队给AI插件加上验证",
-    "title_en": "Teams check add-ons for coding assistants",
+    "title_zh": "智能体技能包增强安全",
+    "title_en": "Securing Agent Skills with OCI",
     "first_source_id": "blog-nvidia",
     "first_seen_at": "2026-12-16T17:00:00Z",
     "item_ids": [
@@ -736,8 +651,8 @@
   },
   {
     "event_id": "eed4d6369e8904cac67fec3d4f200ec64e6dcece1c5eef81e310d6f724fcc634",
-    "title_zh": "谷歌介绍AI怎么防网络攻击",
-    "title_en": "Google explores AI for cyber defense",
+    "title_zh": "谷歌强化网络防御",
+    "title_en": "Google advances cyber defense",
     "first_source_id": "blog-deepmind",
     "first_seen_at": "2026-12-16T16:00:35Z",
     "item_ids": [
@@ -748,8 +663,8 @@
   },
   {
     "event_id": "6bfa8aa656e5a033c6d2e2f0a225f5fbb06e32485c3c32115d1d65e63771c71e",
-    "title_zh": "教程教你给机器人加上对话",
-    "title_en": "Guide shows how to make robots talk",
+    "title_zh": "Jetson开发边缘AI项目",
+    "title_en": "Build AI on NVIDIA Jetson",
     "first_source_id": "blog-nvidia",
     "first_seen_at": "2026-12-16T16:00:00Z",
     "item_ids": [
@@ -760,8 +675,8 @@
   },
   {
     "event_id": "7f97063aaa9150c98c205ccccca9e13729000ea957a4fc979a7c8899d0b0f67d",
-    "title_zh": "科学家想用AI加快研究",
-    "title_en": "Scientists ask if AI can speed discovery",
+    "title_zh": "探讨AI科学发现",
+    "title_en": "Discussing AI scientific discoveries",
     "first_source_id": "yt-anthropic",
     "first_seen_at": "2026-12-16T15:38:16Z",
     "item_ids": [
@@ -772,8 +687,8 @@
   },
   {
     "event_id": "7ad29ceef624f0c449d891f9da6d69b6dffb8ddfaac023df762456045bfe559d",
-    "title_zh": "文章介绍备忘录系列",
-    "title_en": "Hugging Face lists its Memo series",
+    "title_zh": "公开系列备忘录",
+    "title_en": "Hugging Face memo series",
     "first_source_id": "blog-huggingface",
     "first_seen_at": "2026-12-16T12:20:44Z",
     "item_ids": [
@@ -784,8 +699,8 @@
   },
   {
     "event_id": "d6d6ec92ecaac729f8ed5b7171c40ea540d734e27a427dfe69f18d70f0c0bb47",
-    "title_zh": "教程教你从录音开始做歌",
-    "title_en": "Lyria 4 tutorial starts with audio",
+    "title_zh": "演示音频生成轨道",
+    "title_en": "Demo on audio track creation",
     "first_source_id": "yt-deepmind",
     "first_seen_at": "2026-12-16T12:05:24Z",
     "item_ids": [
@@ -796,8 +711,8 @@
   },
   {
     "event_id": "0d5e5f2410f8c71e0008dc5ba64f1adb5f39f07a14ccc2c7bd7c216416e7a57b",
-    "title_zh": "研究者用AI证明量子存储方案",
-    "title_en": "Researchers prove a quantum memory design",
+    "title_zh": "量子内存验证成功",
+    "title_en": "Proving Passive Quantum Memory",
     "first_source_id": "yt-deepmind",
     "first_seen_at": "2026-12-16T10:28:33Z",
     "item_ids": [
@@ -808,8 +723,8 @@
   },
   {
     "event_id": "891a80a73bc5a2319feaebaf043283499da4868464c2cce5f14d282dd7820ded",
-    "title_zh": "视频介绍深度求索新AI",
-    "title_en": "Video covers DeepSeek’s new AI",
+    "title_zh": "DeepSeek发布新AI",
+    "title_en": "DeepSeek releases new AI",
     "first_source_id": "yt-two-minute-papers",
     "first_seen_at": "2026-12-16T10:26:22Z",
     "item_ids": [
@@ -820,8 +735,8 @@
   },
   {
     "event_id": "0a7d2577d6a005c09467c87c468a783bbd5104b0cc6806335752103933ec9bcd",
-    "title_zh": "分词工具更新到1.0.0版",
-    "title_en": "Tokenizers reaches version 1.0.0",
+    "title_zh": "更新分词器版本",
+    "title_en": "Tokenizer update released",
     "first_source_id": "blog-huggingface",
     "first_seen_at": "2026-12-16T00:00:00Z",
     "item_ids": [
@@ -832,8 +747,8 @@
   },
   {
     "event_id": "a313c21b46ad28af9dc3e5369585a82c91ab6707565b28f98817994bb51dffb8",
-    "title_zh": "谷歌谈2026年研究",
-    "title_en": "Google discusses its research in 2026",
+    "title_zh": "谷歌发布研究愿景",
+    "title_en": "Google Research 2026 vision",
     "first_source_id": "blog-google-research",
     "first_seen_at": "2026-12-15T20:59:00Z",
     "item_ids": [
@@ -844,8 +759,8 @@
   },
   {
     "event_id": "a7464330e4ed95f4ec1e8a5752ec71e6a21606d9c32fdd3b0e020fd2d9735ee8",
-    "title_zh": "Lyria 4和人一起做歌",
-    "title_en": "Lyria 4 works with music creators",
+    "title_zh": "音乐生成功能升级",
+    "title_en": "Lyria Music Generation Evolution",
     "first_source_id": "blog-deepmind",
     "first_seen_at": "2026-12-15T18:01:30Z",
     "item_ids": [
@@ -856,8 +771,8 @@
   },
   {
     "event_id": "96ea2b738f63cd33357d0e13cab5604f44aa527824b76a44d1406bc7b5646ce1",
-    "title_zh": "英伟达盘点三项游戏画面更新",
-    "title_en": "NVIDIA covers three game graphics updates",
+    "title_zh": "DirectX更新游戏渲染",
+    "title_en": "DirectX Updates for Game Developers",
     "first_source_id": "blog-nvidia",
     "first_seen_at": "2026-12-15T18:00:00Z",
     "item_ids": [
@@ -868,8 +783,8 @@
   },
   {
     "event_id": "edd9203dda73b02e7d003041c5158f7fb15d0ce2c5fd730d0e2a08f8bb344682",
-    "title_zh": "音乐组合和AI一起做歌",
-    "title_en": "Mathame makes music with Lyria 4",
+    "title_zh": "音乐生成模型试用",
+    "title_en": "Creating Music With Lyria",
     "first_source_id": "yt-deepmind",
     "first_seen_at": "2026-12-15T17:57:04Z",
     "item_ids": [
@@ -880,8 +795,8 @@
   },
   {
     "event_id": "b57c91ca701e220b67e89aa6ba724e10e0555eb62518f8a8aea21716cfba143e",
-    "title_zh": "科学家用AI加快研究",
-    "title_en": "Scientists use Gemini 4 for research",
+    "title_zh": "科研辅助效率提升",
+    "title_en": "Gemini 4 Accelerating Research",
     "first_source_id": "blog-deepmind",
     "first_seen_at": "2026-12-15T17:53:30Z",
     "item_ids": [
@@ -892,8 +807,8 @@
   },
   {
     "event_id": "0cacb22aa04a540206adfc8c418d9bd53806412ba4d37d76ad7902acc2fe115a",
-    "title_zh": "Ash控制真实机械臂",
-    "title_en": "Ash operates a real robot arm",
+    "title_zh": "Ash系统驱动机械臂",
+    "title_en": "Ash controls robotic arm",
     "first_source_id": "blog-huggingface",
     "first_seen_at": "2026-12-15T15:47:52Z",
     "item_ids": [
@@ -904,24 +819,12 @@
   },
   {
     "event_id": "8756c0b0281e7fc5bd816474fdc2b9ecb80e45ced099ec9619eec0be595bc78d",
-    "title_zh": "视频称新版AI更难控制",
-    "title_en": "Video questions control over GPT-6.3 Astra",
+    "title_zh": "模型控制难度增加",
+    "title_en": "GPT Astra Control Difficulty",
     "first_source_id": "yt-two-minute-papers",
     "first_seen_at": "2026-12-15T12:39:27Z",
     "item_ids": [
       "2a51e3d32efe56ca8f741d2560b14e63f5194c4b74be0d1fe08a1f997e4f46b1"
-    ],
-    "status": "待核实",
-    "topic_candidate": false
-  },
-  {
-    "event_id": "42b56a30dc15b98212674eb59e96825aa3a2deaf61f51e827c35bf3ceaf8e027",
-    "title_zh": "谷歌介绍帮人做决定的AI",
-    "title_en": "Google introduces Gemini Decision 2",
-    "first_source_id": "blog-deepmind",
-    "first_seen_at": "2026-12-15T09:55:26Z",
-    "item_ids": [
-      "5efddc4eda891ef0d9d48ba75edd277a4468f9b0757ba173654059e3673b3cd5"
     ],
     "status": "待核实",
     "topic_candidate": false

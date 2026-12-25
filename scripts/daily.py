@@ -103,7 +103,7 @@ def snapshot(data):
         raise ValueError('missing snapshot data')
     labeled = {i['id']: i for i in items if i['status'] == 'labeled'}
     for item in labeled.values():
-        if item['pending_excerpt'] or item['prompt_version'] != 'label_v3':
+        if item['pending_excerpt'] or item['prompt_version'] != 'label_v3' or not item.get('labeled_by'):
             raise ValueError('invalid labeled item')
         validate([dict(item, n=1)], [dict(source_type=item['credibility'])])
     ids = []
@@ -115,7 +115,7 @@ def snapshot(data):
     if sorted(ids) != sorted(labeled):
         raise ValueError('duplicate or missing event members')
     for row in hot[:5]:
-        if not row['summary_zh'] or len(row['summary_zh']) > 40 or not 1 <= len(row['summary_en'].split()) <= 25:
+        if not row.get('labeled_by') or not row['summary_zh'] or len(row['summary_zh']) > 40 or not 1 <= len(row['summary_en'].split()) <= 25:
             raise ValueError('invalid GitHub summary')
     result = {key: state[key] for key in ('collect', 'label', 'github')}
     if any(v not in ('success', 'partial', 'failed', 'skipped') for v in result.values()):
@@ -185,8 +185,32 @@ def finish():
     print(json.dumps(result))
 
 
+def history(directory=DATA, env=None):
+    env = os.environ if env is None else env
+    if env['GITHUB_EVENT_NAME'] not in ('schedule', 'workflow_dispatch'):
+        raise ValueError('unsupported trigger')
+    path = directory / 'run_history.json'
+    rows = read(path) if path.exists() else []
+    run_id, attempt = env['GITHUB_RUN_ID'], int(env['GITHUB_RUN_ATTEMPT'])
+    if any((r['run_id'], r['attempt']) == (run_id, attempt) for r in rows):
+        return
+    steps = {k.lower(): env.get(k) or 'skipped' for k in
+             ('COLLECT', 'HOT', 'LABEL', 'INTEGRITY', 'COMMIT', 'DEPLOY', 'VERIFY', 'FINALIZE')}
+    steps['github'] = steps.pop('hot')
+    success = (steps['collect'] not in ('failed', 'failure') and steps['label'] not in ('failed', 'failure')
+               and all(steps[k] == 'success' for k in ('integrity', 'commit', 'deploy', 'verify', 'finalize')))
+    count = env.get('REQUESTS')
+    rows.append(dict(run_id=run_id, attempt=attempt, trigger=env['GITHUB_EVENT_NAME'],
+                     started_at=env['STARTED_AT'], finished_at=utc(datetime.now(UTC)), steps=steps,
+                     gemini_requests=int(count) if count else (0 if steps['label'] == 'skipped' else None),
+                     success=success))
+    save(path, rows)
+
+
 if __name__ == '__main__':
     match sys.argv[1]:
+        case 'history':
+            history()
         case 'snapshot':
             values = snapshot(DATA)
             with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf8') as output:

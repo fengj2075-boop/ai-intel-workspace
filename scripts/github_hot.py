@@ -163,7 +163,7 @@ def run(directory=DATA, fetch=get, now=None):
         for row in rows[:5]:
             old = previous.get(row['full_name'], {})
             if old.get('description') == row['description']:
-                for k in ('summary_zh', 'summary_en'):
+                for k in ('summary_zh', 'summary_en', 'labeled_by', 'prompt_version', 'status', 'last_error'):
                     row[k] = old.get(k, '')
         save(directory / 'github_hot.json', rows)
     else:

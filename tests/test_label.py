@@ -56,7 +56,9 @@ def simulate(monkeypatch, tmp_path):
             if response in ('label', 'long'):
                 part = obj['candidates'][0]['content']['parts'][0]
                 template = json.loads(part['text'])[0]
-                output = [dict(template, n=r['n']) for r in rows]
+                output = [dict(template, n=r['n'], credibility=r['source_type'],
+                               relevance=5 if len(rows)>1 and r['n'] <= (2 if len(rows)==20 else 1) else 3)
+                          for r in rows]
                 if response == 'long':
                     output[-1]['summary_zh'] = '字' * 61
                 part['text'] = json.dumps(output)
@@ -148,10 +150,10 @@ def test_429_stops_and_fifth_failure(tmp_path, simulate, capsys):
     data[-1]['retry_count'] = 4
     save(tmp_path / 'items.json', data)
     calls, items = simulate(429)
-    assert len(calls) == 1 and items[-1]['status'] == 'failed'
+    assert len(calls) == 1 and items[-1]['status'] == 'pending'
     assert items[-2]['retry_count'] == 1 and items[-2]['pending_excerpt']
     assert items[0]['retry_count'] == 0 and items[-1]['last_error'] == 'HTTP 429'
-    assert '待人工处理' in capsys.readouterr().out
+    assert items[-1]['retry_count'] == 5 and items[-1]['pending_excerpt']
     log = read_array(tmp_path / 'run_log.json')
     assert log[-1]['error'] == 'HTTP 429' and 'test-value' not in str(log)
 
@@ -266,3 +268,49 @@ def test_label_state(tmp_path, simulate, count, answers, expected):
     setup_data(tmp_path, count)
     simulate(*answers)
     assert simulate.state == expected
+
+
+def test_no_automatic_label_rewriting():
+    template = json.loads(json.loads(FIX.read_text(encoding='utf8'))['label']['candidates'][0]['content']['parts'][0]['text'])[0]
+    raw = [dict(template, n=1), dict(template, n=2), dict(template, n=3)]
+    rows = [dict(source_type=s) for s in ['官方发布', '官方发布', '本人发布']]
+    errors = {}
+    results = label.validate(raw, rows, isolate=True, errors=errors)
+    label.check_scores(results, errors)
+    assert results[0] == {k:v for k,v in raw[0].items() if k != 'n'}
+    assert results[1:] == [None, None] and set(errors) == {2, 3}
+    assert raw[1]['relevance'] == 5 and raw[2]['credibility'] == '官方发布'
+
+
+def test_model_identity_only_on_success(tmp_path, simulate):
+    setup_data(tmp_path, 2)
+    _, items = simulate('long', 'long')
+    assert items[0]['status'] == 'pending' and not items[0]['labeled_by']
+    assert '超过' in items[0]['last_error']
+    assert items[1]['labeled_by'] == label.MODEL
+
+
+def test_model_failure_remains_pending_even_after_cutoff(tmp_path, simulate):
+    rows = setup_data(tmp_path)
+    rows[0].update(retry_count=5, published_at=utc(NOW - timedelta(days=15)))
+    save(tmp_path / 'items.json', rows)
+    _, items = simulate(429)
+    assert items[0]['status'] == 'pending' and items[0]['last_error'] == 'HTTP 429'
+    assert items[0]['pending_excerpt'] and not items[0]['labeled_by']
+
+
+def test_400_is_redacted_and_actions_counts_requests(monkeypatch, tmp_path):
+    from scripts.gemini import Failure
+    diagnostic = json.loads((FIX.parent / 'v3-schema-diagnostic.json').read_text(encoding='utf8'))
+    monkeypatch.setenv('GEMINI_API_KEY', 'fixture-value')
+    monkeypatch.setenv('GITHUB_OUTPUT', str(tmp_path/'steps'))
+    client = Gemini()
+    def reject(req, timeout):
+        schema = json.loads(req.data)['generationConfig']['responseSchema']
+        assert 'minItems' not in schema and 'maxItems' not in schema
+        raise HTTPError(req.full_url, 400, 'fixture-value', {}, io.BytesIO(json.dumps(diagnostic['attempts'][0]).encode()))
+    monkeypatch.setattr(client.opener, 'open', reject)
+    with pytest.raises(Failure, match='too many states') as exc:
+        client.once('label', '', [{}]*20, label.FIELDS, 'label')
+    assert 'fixture-value' not in str(exc.value)
+    assert (tmp_path/'steps').read_text().strip() == 'requests=1'

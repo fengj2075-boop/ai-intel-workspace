@@ -170,7 +170,7 @@ def read_entry(node, atom, source, host):
     return dict(id=hashlib.sha256(url.encode()).hexdigest(), source_id=source['id'],
                 url=url, title=title, published_at=published(stamp), fetched_at=utc(dt.datetime.now(dt.UTC)),
                 headline_zh='', headline_en='', summary_zh='', summary_en='', info_type='', relevance=None, credibility=None,
-                collect_method='auto', status='pending', prompt_version='',
+                collect_method='auto', status='pending', prompt_version='', labeled_by='',
                 summary_basis='description' if snippet else 'title', pending_excerpt=snippet,
                 retry_count=0, last_error='', labeled_at=None)
 

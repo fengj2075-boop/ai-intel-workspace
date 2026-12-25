@@ -14,6 +14,8 @@
 8. 不编造:URL、接口字段、额度、限制,先实际请求或查官方文档;验证不了的写进汇报的“未验证”项。
 9. 公开仓库隐私:仓库和网页都是公开的。data/、日志、公开 CSV 里不得出现私人备注、私人链接、密钥或请求头;日志里凡是密钥、令牌一律脱敏;提交前运行 scripts/check_secrets.py(自写的正则检查),命中就中止提交。
 
+10. 标题、摘要、分类、评分、可信度等所有由流水线生成的内容字段，只能逐字采用通过校验的模型输出。任何情况下不得手写、改写、补写、自动降分或用默认值代填。事件标题仅复制通过校验的首发条目标题。模型失败的条目始终保持 pending，保留合法输入片段，如实记录原因和次数，不得伪造模型或提示词来源。只有成功才写 prompt_version 和 labeled_by（实际模型名）。原始输入无法恢复时按指挥官明确授权标记 failed。时间戳、标识、计数和状态由程序据实记录。
+
 ## 技术约定
 - 每轮 Gemini 请求合计最多 6 次，包括最多 4 次常规标注（每批最多 20 条）、1 次常规归并，以及两项共用的 1 次重试（格式校验失败或 HTTP 503）。HTTP 429 立即停发。使用 JSON 结构化输出，校验失败时仅在运行记录保留脱敏后最多 500 字的诊断。
 - 采集与处理用 Python 3;网页用原生 HTML、CSS、JavaScript,不引入需要构建的框架(要用先征得同意)。
@@ -25,9 +27,10 @@
 
 ## 数据结构
 - 来源档案(data/sources.csv):id, name, kind(youtube|blog|github_repo), url, feed_url, source_type, enabled, note
-- 条目(data/items.json):id, source_id, url, title, published_at, fetched_at, headline_zh, headline_en, summary_zh, summary_en, info_type, relevance, credibility, collect_method(auto|manual), status(pending|labeled|failed), prompt_version, summary_basis(title|description), pending_excerpt, retry_count, last_error, labeled_at
+- 条目(data/items.json):id, source_id, url, title, published_at, fetched_at, headline_zh, headline_en, summary_zh, summary_en, info_type, relevance, credibility, collect_method(auto|manual), status(pending|labeled|failed), prompt_version, labeled_by, summary_basis(title|description), pending_excerpt, retry_count, last_error, labeled_at
 - 事件(data/events.json，双语标题取首发条目的 headline_zh 和 headline_en):event_id, title_zh, title_en, first_source_id, first_seen_at, item_ids, status(待核实|已确认), topic_candidate
 - 运行记录(data/run_log.json):date, source_id, status(success|failed), new_count, error
+- 工作流历史(data/run_history.json):run_id, attempt, trigger(schedule|workflow_dispatch), started_at, finished_at, steps, gemini_requests, success
 - 固定标签:信息类型 = 新模型与产品发布 | 论文与技术观点 | 融资与人事变动 | 政策与行业争议 | 其他;来源类型 = 官方发布 | 本人发布 | 媒体转述 | 传闻待核实
 
 ## 完成的定义

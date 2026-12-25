@@ -7,10 +7,10 @@ from urllib.error import HTTPError
 from urllib.request import Request, build_opener
 
 if __package__:
-    from .probe import GOOGLE, NoRedirect
+    from .probe import GOOGLE, NoRedirect, google_error
     from .check_secrets import unsafe
 else:
-    from probe import GOOGLE, NoRedirect
+    from probe import GOOGLE, NoRedirect, google_error
     from check_secrets import unsafe
 
 
@@ -85,11 +85,22 @@ class Gemini:
                           headers={'Content-Type': 'application/json', 'x-goog-api-key': key},
                           method='POST')
         self.calls[slot] += 1
+        if os.getenv('GITHUB_OUTPUT'):
+            with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf8') as out:
+                print(f"requests={sum(self.calls.values())}", file=out)
         try:
             with self.opener.open(request, timeout=120) as response:
                 content = response.read()
         except HTTPError as exc:
             self.stopped = exc.code in (401, 403, 429)
+            if exc.code == 400:
+                try:
+                    info = google_error(json.load(exc)['error'], key)
+                    # Keep only allowlisted schema diagnostics, never echo payloads.
+                    if 'too many states' in (info.get('message') or ''):
+                        raise Failure('HTTP 400 INVALID_ARGUMENT: schema constraint has too many states') from None
+                except (ValueError, KeyError, AttributeError, OSError, TypeError):
+                    pass
             if exc.code == 503:
                 raise TemporaryFailure('HTTP 503') from None
             raise Failure(f'HTTP {exc.code}') from None

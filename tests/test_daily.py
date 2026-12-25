@@ -105,7 +105,7 @@ def test_reject_stale_pages(data, key):
 
 
 def test_snapshot_checks_coverage_and_headlines(tmp_path):
-    item = dict(id='abc', status='labeled', prompt_version='label_v3', pending_excerpt='',
+    item = dict(id='abc', status='labeled', prompt_version='label_v3', labeled_by='fixture', pending_excerpt='',
                 headline_zh='甲发布乙', headline_en='A launches B', summary_zh='甲推出了乙。',
                 summary_en='A launched B.', relevance=3, credibility='官方发布', info_type='其他')
     event = dict(item_ids=['abc'], title_zh='甲发布乙', title_en='A launches B')
@@ -118,3 +118,16 @@ def test_snapshot_checks_coverage_and_headlines(tmp_path):
         daily.save(tmp_path / 'events.json', rows)
         with pytest.raises(ValueError):
             daily.snapshot(tmp_path)
+
+
+def test_history_one_per_attempt(tmp_path):
+    env = dict(GITHUB_RUN_ID='810', GITHUB_RUN_ATTEMPT='1', GITHUB_EVENT_NAME='schedule',
+               STARTED_AT='2026-12-24T00:40:00Z', REQUESTS='3', COLLECT='success',
+               HOT='partial', LABEL='partial', INTEGRITY='success', COMMIT='success',
+               DEPLOY='success', VERIFY='success', FINALIZE='success')
+    daily.history(tmp_path, env)
+    daily.history(tmp_path, env)
+    daily.history(tmp_path, env | dict(GITHUB_RUN_ATTEMPT='2', LABEL='failed'))
+    rows = daily.read(tmp_path / 'run_history.json')
+    assert len(rows) == 2 and rows[0]['success'] and not rows[1]['success']
+    assert rows[0]['steps']['label'] == 'partial' and rows[0]['gemini_requests'] == 3

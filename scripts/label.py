@@ -7,10 +7,12 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 if __package__:
+    from .probe import MODEL
     from .collect import DATA, read_array, save, utc
     from .gemini import Gemini, Failure, FieldError, valid_text
     from .merge_events import merge
 else:
+    from probe import MODEL
     from collect import DATA, read_array, save, utc
     from gemini import Gemini, Failure, FieldError, valid_text
     from merge_events import merge
@@ -18,15 +20,15 @@ else:
 PROMPT = Path(__file__).resolve().parents[1] / 'prompts' / 'label_v3.md'
 TYPES = ['新模型与产品发布', '论文与技术观点', '融资与人事变动', '政策与行业争议', '其他']
 SOURCES = ['官方发布', '本人发布', '媒体转述', '传闻待核实']
-FIELDS = {'n': {'type': 'INTEGER'}, 'headline_zh': {'type': 'STRING', 'description': '谁做了什么，尽量不超过12字符，最多16字符'},
+FIELDS = {'n': {'type': 'INTEGER'}, 'headline_zh': {'type': 'STRING', 'description': '短主语加动作，6至9个汉字，禁止长英文型号'},
           'headline_en': {'type': 'STRING', 'description': '最多8词'},
-          'summary_zh': {'type': 'STRING', 'description': '一句大白话，目标25字'},
+          'summary_zh': {'type': 'STRING', 'description': '只用一句口语短句，目标18字，最多一行'},
           'summary_en': {'type': 'STRING'}, 'info_type': {'type': 'STRING', 'enum': TYPES},
           'relevance': {'type': 'INTEGER', 'minimum': 1, 'maximum': 5},
           'credibility': {'type': 'STRING', 'enum': SOURCES}}
 
 
-def validate(response, rows, *, isolate=False):
+def validate(response, rows, *, isolate=False, errors=None):
     results = {}
     for pos, obj in enumerate(response, 1):
         n, score = obj['n'], obj['relevance']
@@ -63,27 +65,29 @@ def validate(response, rows, *, isolate=False):
             error = 'relevance'
         if obj['info_type'] not in TYPES or obj['credibility'] not in SOURCES:
             error = 'info_type 或 credibility'
+        if obj['credibility'] != source['source_type']:
+            error = 'credibility 与来源不符'
         if error:
+            if errors is not None:
+                errors[n] = error
             if not isolate:
                 raise FieldError(f'n={n} {error}')
             results[n] = None
             continue
         results[n] = {k: v for k, v in obj.items() if k != 'n'}
-        results[n]['credibility'] = rows[n-1]['source_type']
     if len(results) != len(rows):
         raise FieldError(f'应返回 {len(rows)} 条，实收 {len(results)} 条')
-    ordered = [results[n] for n in range(1, len(rows)+1)]
-    return ordered
+    return [results[n] for n in range(1, len(rows)+1)]
 
 
-def limit_scores(ordered):
-    limit = 2 if len(ordered) == 20 else 1
-    top = [r for r in ordered if r and r['relevance'] == 5]
-    for extra in top[limit:]:
-        extra['relevance'] = 4
-    if len(top) > limit:
-        print(f'relevance 5 -> 4: {len(top) - limit}')
-    return ordered
+def check_scores(results, errors):
+    """Reject overflow scores, never adjust a model value."""
+    limit = 2 if len(results) == 20 else 1
+    top = [i for i, r in enumerate(results) if r and r['relevance'] == 5]
+    for i in top[limit:]:
+        results[i] = None
+        errors[i+1] = '5 分条数超过批次限制'
+    return results
 
 
 def label(batch, sources, client):
@@ -97,27 +101,34 @@ def label(batch, sources, client):
             row['kind'] = 'github'
         rows.append(row)
     prompt = PROMPT.read_text(encoding='utf8')
+    errors = {}
     results = client.generate('label', prompt, rows, FIELDS,
-                              lambda r: validate(r, rows, isolate=True))
+                              lambda r: validate(r, rows, isolate=True, errors=errors))
+    check_scores(results, errors)
     bad = [i for i, result in enumerate(results) if result is None]
-    error = '标题或摘要等字段校验失败'
+    error = '标注字段校验失败'
     if bad:
-        client.on_invalid('label', f'{error} n={[i+1 for i in bad]} | {client.sample}'[:500])
+        client.on_invalid('label', f'{error} {errors} | {client.sample}'[:500])
     if bad and client.available('retry'):
+        retry_errors = {}
         retry_rows = [dict(rows[i], n=n) for n, i in enumerate(bad, 1)]
         try:
             fixed = client.generate('label', prompt + '\n仅重写下列条目的标题和摘要，缩短且不得照抄。',
                                     retry_rows, FIELDS,
-                                    lambda r: validate(r, retry_rows, isolate=True), retry=True)
+                                    lambda r: validate(r, retry_rows, isolate=True, errors=retry_errors), retry=True)
             for i, value in zip(bad, fixed, strict=True):
                 results[i] = value
-            if None in fixed:
+            for n, reason in retry_errors.items():
+                errors[bad[n-1]+1] = reason
+            check_scores(results, errors)
+            if None in results:
                 client.on_invalid('label', f'重试后仍不合格 | {client.sample}'[:500])
         except Failure as exc:
+            errors.update({i+1: str(exc) for i in bad})
             error = str(exc)
             if not exc.recorded:
                 client.on_invalid('label', error)
-    return limit_scores(results), error
+    return results, errors
 
 
 def run(directory=DATA, client=None, now=None):
@@ -141,7 +152,7 @@ def run(directory=DATA, client=None, now=None):
         if x['status'] != 'pending':
             continue
         date = datetime.fromisoformat(x['published_at'])
-        if date < now - timedelta(days=14):
+        if date < now - timedelta(days=14) and not x.get('retry_count'):
             x.update(status='failed', last_error='过期', pending_excerpt='')
             expired += 1
         elif date <= now:
@@ -163,7 +174,7 @@ def run(directory=DATA, client=None, now=None):
     projects = [dict(repo=r, title=r['full_name'], source_id='github', retry_count=0,
                      summary_basis='description' if r['description'] else 'title',
                      pending_excerpt=r['description']) for r in hot[:5]
-                if not (r.get('summary_zh') and r.get('summary_en'))]
+                if not (r.get('summary_zh') and r.get('summary_en') and r.get('labeled_by'))]
     pending = projects + pending
     scores = Counter()
     succeeded = failed = 0
@@ -173,24 +184,29 @@ def run(directory=DATA, client=None, now=None):
             break
         batch = pending[start:start+20]
         try:
-            results, error = label(batch, sources, client)
+            results, errors = label(batch, sources, client)
         except Failure as exc:
-            results, error = [None] * len(batch), str(exc)
+            results = [None] * len(batch)
+            errors = dict.fromkeys(range(1, len(batch)+1), str(exc))
             if not exc.recorded:
-                record('label', 0, error)
+                record('label', 0, str(exc))
         stamp = utc(datetime.now(UTC))
-        for x, result in zip(batch, results, strict=True):
+        for n, (x, result) in enumerate(zip(batch, results, strict=True), 1):
             if result is None:
                 x['retry_count'] += 1
-                x['last_error'] = error
-                if x['retry_count'] >= 5:
-                    x.update(status='failed', pending_excerpt='')
+                target = x.get('repo', x)
+                target.update(status='pending', last_error=errors[n], labeled_by='', prompt_version='',
+                              summary_zh='', summary_en='')
+                if 'repo' not in x:
+                    x.update(headline_zh='', headline_en='', info_type='', relevance=None,
+                             credibility=None, labeled_at=None)
             else:
                 if 'repo' in x:
-                    x['repo'].update(summary_zh=result['summary_zh'], summary_en=result['summary_en'])
+                    x['repo'].update(summary_zh=result['summary_zh'], summary_en=result['summary_en'],
+                                     status='labeled', prompt_version=PROMPT.stem, labeled_by=MODEL, last_error='')
                     continue
                 x.update(result, status='labeled', labeled_at=stamp, pending_excerpt='',
-                         prompt_version=PROMPT.stem, last_error='')
+                         prompt_version=PROMPT.stem, labeled_by=MODEL, last_error='')
                 scores[x['relevance']] += 1
         save(path, items)
         if projects:
@@ -199,7 +215,7 @@ def run(directory=DATA, client=None, now=None):
         failed += lost
         succeeded += len(batch) - lost
         if lost:
-            print(f'label failed={lost} error={error}')
+            print(f'label failed={lost} errors={errors}')
         if len(batch) > lost:
             record('label', len(batch)-lost)
             print(f'label success={len(batch)-lost}')
@@ -234,6 +250,9 @@ def run(directory=DATA, client=None, now=None):
 
 
 if __name__ == '__main__':
+    if os.getenv('GITHUB_OUTPUT'):
+        with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf8') as out:
+            print('requests=0', file=out)
     state = run()
     if os.getenv('GITHUB_OUTPUT'):
         with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf8') as out:

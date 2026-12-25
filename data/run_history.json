@@ -1,0 +1,116 @@
+[
+  {
+    "run_id": "51271519262",
+    "attempt": 1,
+    "trigger": "workflow_dispatch",
+    "started_at": "2026-12-23T07:00:57Z",
+    "finished_at": "2026-12-23T07:02:08Z",
+    "steps": {
+      "collect": "partial",
+      "github": "skipped",
+      "label": "success",
+      "integrity": "success",
+      "commit": "success",
+      "deploy": "success",
+      "verify": "success",
+      "finalize": "success"
+    },
+    "gemini_requests": 2,
+    "success": true
+  },
+  {
+    "run_id": "51273889752",
+    "attempt": 1,
+    "trigger": "workflow_dispatch",
+    "started_at": "2026-12-23T07:14:43Z",
+    "finished_at": "2026-12-23T07:17:08Z",
+    "steps": {
+      "collect": "partial",
+      "github": "success",
+      "label": "success",
+      "integrity": "success",
+      "commit": "success",
+      "deploy": "success",
+      "verify": "success",
+      "finalize": "success"
+    },
+    "gemini_requests": 2,
+    "success": true
+  },
+  {
+    "run_id": "51276162244",
+    "attempt": 1,
+    "trigger": "workflow_dispatch",
+    "started_at": "2026-12-23T07:28:00Z",
+    "finished_at": "2026-12-23T07:31:45Z",
+    "steps": {
+      "collect": "partial",
+      "github": "success",
+      "label": "success",
+      "integrity": "success",
+      "commit": "success",
+      "deploy": "success",
+      "verify": "success",
+      "finalize": "success"
+    },
+    "gemini_requests": 2,
+    "success": true
+  },
+  {
+    "run_id": "51475209684",
+    "attempt": 1,
+    "trigger": "schedule",
+    "started_at": "2026-12-24T00:40:38Z",
+    "finished_at": "2026-12-24T00:42:42Z",
+    "steps": {
+      "collect": "success",
+      "github": "success",
+      "label": "success",
+      "integrity": "success",
+      "commit": "success",
+      "deploy": "success",
+      "verify": "success",
+      "finalize": "success"
+    },
+    "gemini_requests": 2,
+    "success": true
+  },
+  {
+    "run_id": "51499141699",
+    "attempt": 1,
+    "trigger": "workflow_dispatch",
+    "started_at": "2026-12-24T03:18:13Z",
+    "finished_at": "2026-12-24T03:18:49Z",
+    "steps": {
+      "collect": "skipped",
+      "github": "skipped",
+      "label": "skipped",
+      "integrity": "success",
+      "commit": "success",
+      "deploy": "success",
+      "verify": "success",
+      "finalize": "success"
+    },
+    "gemini_requests": 0,
+    "success": true
+  },
+  {
+    "run_id": "51695659591",
+    "attempt": 1,
+    "trigger": "schedule",
+    "started_at": "2026-12-25T00:40:27Z",
+    "finished_at": "2026-12-25T00:41:44Z",
+    "steps": {
+      "collect": "success",
+      "github": "success",
+      "label": "failed",
+      "integrity": "success",
+      "commit": "success",
+      "deploy": "success",
+      "verify": "success",
+      "finalize": "failed"
+    },
+    "gemini_requests": 3,
+    "success": false
+  }
+]

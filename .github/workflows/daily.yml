@@ -27,6 +27,8 @@ jobs:
       name: github-pages
       url: ${{ steps.pages.outputs.page_url }}
     steps:
+      - name: Record start time
+        run: echo "STARTED_AT=$(date -u +%FT%TZ)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v6
         with:
           ref: main
@@ -102,6 +104,7 @@ jobs:
         run: python scripts/daily.py verify
 
       - name: Save final status and logs
+        id: finalize
         if: ${{ !cancelled() && steps.guard.outcome == 'success' }}
         env:
           HOT_RESULT: ${{ steps.guard.outputs.github }}
@@ -118,3 +121,19 @@ jobs:
           test "$VERIFY" = success
           test "$COLLECT" != failed
           test "$LABEL" = success || test "$LABEL" = partial
+
+      - name: Append workflow history
+        if: always() && steps.finalize.outcome != 'cancelled'
+        env:
+          COLLECT: ${{ steps.collect.outputs.result || steps.collect.outcome }}
+          HOT: ${{ steps.hot.outputs.result || steps.hot.outcome }}
+          LABEL: ${{ steps.label.outputs.result || steps.label.outcome }}
+          REQUESTS: ${{ steps.label.outputs.requests }}
+          INTEGRITY: ${{ steps.guard.outputs.integrity || steps.guard.outcome }}
+          COMMIT: ${{ steps.commit.outcome }}
+          DEPLOY: ${{ steps.pages.outcome }}
+          VERIFY: ${{ steps.verify.outcome }}
+          FINALIZE: ${{ steps.finalize.outcome }}
+        run: |
+          python scripts/daily.py history
+          bash scripts/commit-data.sh history

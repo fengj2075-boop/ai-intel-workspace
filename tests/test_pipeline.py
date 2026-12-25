@@ -49,7 +49,7 @@ def test_offline_pipeline(tmp_path, monkeypatch):
             response = responses['label']
             part = response['candidates'][0]['content']['parts'][0]
             template = json.loads(part['text'])[0]
-            part['text'] = json.dumps([dict(template, n=x['n']) for x in rows])
+            part['text'] = json.dumps([dict(template, n=x['n'], relevance=4, credibility=x['source_type']) for x in rows])
         else:
             assert len(rows) == 2 and rows[0]['matches'] == [2]
             response = responses['merge']

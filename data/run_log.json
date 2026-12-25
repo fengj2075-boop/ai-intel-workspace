@@ -1097,5 +1097,26 @@
     "status": "success",
     "new_count": 2,
     "error": ""
+  },
+  {
+    "date": "2026-12-25",
+    "source_id": "label",
+    "status": "failed",
+    "new_count": 0,
+    "error": "本地返工：第 1 次复现 HTTP 400 INVALID_ARGUMENT (too many states)，第 2 次对照 HTTP 200，第 5 次连接失败。"
+  },
+  {
+    "date": "2026-12-25",
+    "source_id": "label",
+    "status": "success",
+    "new_count": 74,
+    "error": ""
+  },
+  {
+    "date": "2026-12-25",
+    "source_id": "label",
+    "status": "failed",
+    "new_count": 0,
+    "error": "事实复核 8 条待重试，1 条原始输入无法恢复（yt-yannic-kilcher HTTP 503），详见条目 last_error。"
   }
 ]
