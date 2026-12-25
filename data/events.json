@@ -520,6 +520,18 @@
     "topic_candidate": false
   },
   {
+    "event_id": "7ae0f5e0df44f9ee14502dd546306e5e76fd4c95733bbfcf9344605753666d69",
+    "title_zh": "Anthropic发布科研预测库",
+    "title_en": "Anthropic Releases Scientific Conjecture Catalog",
+    "first_source_id": "yt-anthropic",
+    "first_seen_at": "2026-12-17T17:12:59Z",
+    "item_ids": [
+      "35fee1490a8d049bcf0afaff6674f14a92cc5e8b650ed0b5e212f6479e3956d3"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
     "event_id": "879013066309aff29a2fcc02d7d6ea08793b57512afe576fac43cec17ecf936f",
     "title_zh": "NVIDIA推业务语义模型",
     "title_en": "NVIDIA Launches Auto-Ontology Tool",

@@ -132,6 +132,14 @@ def model_rows(recent):
     return rows
 
 
+def late_singletons(items, events, now):
+    # Late labels outside the model window still need an event for the dashboard.
+    covered = {i for e in events for i in e['item_ids']}
+    return assemble([], [x for x in items if x['status'] == 'labeled'
+                         and x['id'] not in covered
+                         and datetime.fromisoformat(x['published_at']) < now - timedelta(days=7)])
+
+
 def merge(directory, items, now, client):
     path = directory / 'events.json'
     previous = read_array(path)
@@ -149,6 +157,7 @@ def merge(directory, items, now, client):
         events = client.generate('merge', PROMPT, rows, FIELDS, lambda g: assemble(g, recent))
     else:
         events = assemble([], recent)
+    events.extend(late_singletons(items, keep, now))
     save(path, sorted(keep + events, key=lambda e: e['first_seen_at'], reverse=True))
     old_ids = {e['event_id'] for e in previous}
     return len(events), sum(e['event_id'] not in old_ids for e in events)

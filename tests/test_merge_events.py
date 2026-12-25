@@ -85,3 +85,17 @@ def test_replay_five_model_proposals():
         ['53','72'], ['56','57'], ['69','71']]
     assert len(events) == 71
     assert sorted(int(i) for e in events for i in e['item_ids']) == list(range(1,75))
+
+
+def test_late_label_outside_window_gets_one_event_without_request(tmp_path):
+    from scripts.merge_events import merge, read_array, save
+    now = datetime(2026, 12, 31, tzinfo=UTC)
+    row = dict(item(1, FINANCE[0]), status='labeled', headline_zh='标题', headline_en='Headline')
+    path = tmp_path / 'events.json'
+    save(path, [])
+    rows = [row, dict(row, id='2', status='pending')]
+    assert merge(tmp_path, rows, now, None) == (1, 1)
+    assert merge(tmp_path, rows, now, None) == (0, 0)
+    only, = read_array(path)
+    assert only['item_ids'] == ['1']
+    assert only['title_zh'] == row['headline_zh']
