@@ -112,5 +112,24 @@
     },
     "gemini_requests": 3,
     "success": false
+  },
+  {
+    "run_id": "51731254194",
+    "attempt": 1,
+    "trigger": "workflow_dispatch",
+    "started_at": "2026-12-25T05:22:11Z",
+    "finished_at": "2026-12-25T05:25:20Z",
+    "steps": {
+      "collect": "partial",
+      "label": "partial",
+      "integrity": "success",
+      "commit": "success",
+      "deploy": "success",
+      "verify": "success",
+      "finalize": "success",
+      "github": "success"
+    },
+    "gemini_requests": 2,
+    "success": true
   }
 ]
