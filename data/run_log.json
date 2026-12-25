@@ -929,5 +929,173 @@
     "status": "success",
     "new_count": 4,
     "error": ""
+  },
+  {
+    "date": "2026-12-25",
+    "source_id": "yt-openai",
+    "status": "success",
+    "new_count": 1,
+    "error": ""
+  },
+  {
+    "date": "2026-12-25",
+    "source_id": "yt-anthropic",
+    "status": "success",
+    "new_count": 0,
+    "error": ""
+  },
+  {
+    "date": "2026-12-25",
+    "source_id": "yt-deepmind",
+    "status": "success",
+    "new_count": 0,
+    "error": ""
+  },
+  {
+    "date": "2026-12-25",
+    "source_id": "yt-huggingface",
+    "status": "success",
+    "new_count": 0,
+    "error": ""
+  },
+  {
+    "date": "2026-12-25",
+    "source_id": "yt-karpathy",
+    "status": "success",
+    "new_count": 0,
+    "error": ""
+  },
+  {
+    "date": "2026-12-25",
+    "source_id": "yt-two-minute-papers",
+    "status": "success",
+    "new_count": 2,
+    "error": ""
+  },
+  {
+    "date": "2026-12-25",
+    "source_id": "yt-yannic-kilcher",
+    "status": "success",
+    "new_count": 0,
+    "error": ""
+  },
+  {
+    "date": "2026-12-25",
+    "source_id": "yt-ai-explained",
+    "status": "success",
+    "new_count": 0,
+    "error": ""
+  },
+  {
+    "date": "2026-12-25",
+    "source_id": "blog-openai",
+    "status": "success",
+    "new_count": 1,
+    "error": ""
+  },
+  {
+    "date": "2026-12-25",
+    "source_id": "blog-deepmind",
+    "status": "success",
+    "new_count": 0,
+    "error": ""
+  },
+  {
+    "date": "2026-12-25",
+    "source_id": "blog-huggingface",
+    "status": "success",
+    "new_count": 0,
+    "error": ""
+  },
+  {
+    "date": "2026-12-25",
+    "source_id": "blog-google-research",
+    "status": "success",
+    "new_count": 0,
+    "error": ""
+  },
+  {
+    "date": "2026-12-25",
+    "source_id": "blog-nvidia",
+    "status": "success",
+    "new_count": 0,
+    "error": ""
+  },
+  {
+    "date": "2026-12-25",
+    "source_id": "github:openai/openai-python",
+    "status": "success",
+    "new_count": 1,
+    "error": "core_remaining=4999"
+  },
+  {
+    "date": "2026-12-25",
+    "source_id": "github:huggingface/transformers",
+    "status": "success",
+    "new_count": 1,
+    "error": "core_remaining=4998"
+  },
+  {
+    "date": "2026-12-25",
+    "source_id": "github:ggml-org/llama.cpp",
+    "status": "success",
+    "new_count": 1,
+    "error": "core_remaining=4997"
+  },
+  {
+    "date": "2026-12-25",
+    "source_id": "github:langchain-ai/langchain",
+    "status": "success",
+    "new_count": 1,
+    "error": "core_remaining=4996"
+  },
+  {
+    "date": "2026-12-25",
+    "source_id": "github:search-1",
+    "status": "success",
+    "new_count": 5,
+    "error": "search_remaining=29"
+  },
+  {
+    "date": "2026-12-25",
+    "source_id": "github:search-2",
+    "status": "success",
+    "new_count": 5,
+    "error": "search_remaining=28"
+  },
+  {
+    "date": "2026-12-25",
+    "source_id": "github:search-3",
+    "status": "success",
+    "new_count": 5,
+    "error": "search_remaining=27"
+  },
+  {
+    "date": "2026-12-25",
+    "source_id": "label",
+    "status": "failed",
+    "new_count": 0,
+    "error": "标题或摘要等字段校验失败 n=[2, 3, 4] | [\n  {\n    \"n\": 1,\n    \"headline_zh\": \"…\",\n    \"headline_en\": \"…\",\n    \"summary_zh\": \"…\",\n    \"summary_en\": \"…\",\n    \"info_type\": \"…\",\n    \"relevance\": 3,\n    \"credibility\": \"…\"\n  },\n  {\n    \"n\": 2,\n    \"headline_zh\": \"…\",\n    \"headline_en\": \"…\",\n    \"summary_zh\": \"…\",\n    \"summary_en\": \"…\",\n    \"info_type\": \"…\",\n    \"relevance\": 4,\n    \"credibility\": \"…\"\n  },\n  {\n    \"n\": 3,\n    \"headline_zh\": \"…\",\n    \"headline_en\": \"…\",\n    \"summary_zh\": \"…\",\n    \"summary_en\": \"…\",\n "
+  },
+  {
+    "date": "2026-12-25",
+    "source_id": "label",
+    "status": "failed",
+    "new_count": 0,
+    "error": "重试后仍不合格 | [\n  {\n    \"n\": 1,\n    \"headline_zh\": \"…\",\n    \"headline_en\": \"…\",\n    \"summary_zh\": \"…\",\n    \"summary_en\": \"…\",\n    \"info_type\": \"…\",\n    \"relevance\": 3,\n    \"credibility\": \"…\"\n  },\n  {\n    \"n\": 2,\n    \"headline_zh\": \"…\",\n    \"headline_en\": \"…\",\n    \"summary_zh\": \"…\",\n    \"summary_en\": \"…\",\n    \"info_type\": \"…\",\n    \"relevance\": 3,\n    \"credibility\": \"…\"\n  },\n  {\n    \"n\": 3,\n    \"headline_zh\": \"…\",\n    \"headline_en\": \"…\",\n    \"summary_zh\": \"…\",\n    \"summary_en\": \"…\",\n    \"info_type\": \""
+  },
+  {
+    "date": "2026-12-25",
+    "source_id": "label",
+    "status": "success",
+    "new_count": 2,
+    "error": ""
+  },
+  {
+    "date": "2026-12-25",
+    "source_id": "merge",
+    "status": "success",
+    "new_count": 2,
+    "error": ""
   }
 ]

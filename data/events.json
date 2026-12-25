@@ -1,5 +1,29 @@
 [
   {
+    "event_id": "706e02a1ff7dc3b17f5f4b1b34cdbef1966958eb71f91074ae7ef604f5933d16",
+    "title_zh": "DeepSeek发布新AI模型",
+    "title_en": "DeepSeek releases new AI model",
+    "first_source_id": "yt-two-minute-papers",
+    "first_seen_at": "2026-12-24T19:59:42Z",
+    "item_ids": [
+      "24d3edf6d26c7c7b14402dd6e18891e9773c3f4e567ad4085a230c1892a613fe"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
+    "event_id": "50d182b2bed6f0bffc151b5df1a1ad951a705a7a12da3e126e1525ccd17a45ef",
+    "title_zh": "OpenAI人工智能挑战数学难题",
+    "title_en": "OpenAI AI Solves Math Problem",
+    "first_source_id": "yt-two-minute-papers",
+    "first_seen_at": "2026-12-24T16:44:59Z",
+    "item_ids": [
+      "7935e928d5fe7e771375d5125745d3b9f861d641c697efbc5c0794bc84b2bc86"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
     "event_id": "e0e5cdbdb6dc5c64853f191aa3a3a7ac9192bba5da270eae645d83eac97c9cf6",
     "title_zh": "ChatGPT里的dot陪你收尾",
     "title_en": "ChatGPT’s dot keeps you company",
