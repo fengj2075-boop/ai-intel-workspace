@@ -15,21 +15,21 @@
   <div class="brand"><svg viewBox="0 0 40 42" aria-hidden="true"><defs><linearGradient id="blue" x2="0" y2="1"><stop stop-color="#3ecaff"/><stop offset="1" stop-color="#0871ff"/></linearGradient></defs><path fill="url(#blue)" d="M20 1L39 11L20 21L1 11Z M1 17L5 15L20 23L35 15L39 17V20L20 30L1 20Z M1 26L5 24L20 32L35 24L39 26V29L20 40L1 29Z"/></svg><span id="brand"></span></div>
   <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6"/></svg><input id="search" type="search" autocomplete="off" placeholder="搜索条目、事件、来源"></label>
   <div class="seg" id="language"><button data-lang="zh">中文</button><button data-lang="en">EN</button><button data-lang="both">双语</button></div>
-  <a class="add" href="#submit" id="add"></a><span id="me" aria-hidden="true"></span>
 </header>
-<aside id="sidebar"><nav></nav><svg id="ribbon" viewBox="0 0 210 280" preserveAspectRatio="none" aria-hidden="true"></svg><button id="settings" disabled></button></aside>
+<aside id="sidebar"><button id="closeMenu" aria-label="关闭菜单">×</button><nav></nav><svg id="ribbon" viewBox="0 0 210 280" preserveAspectRatio="none" aria-hidden="true"></svg></aside>
+<div id="shade" hidden></div>
 <main>
   <section id="stats"></section>
   <div id="notice" role="status" hidden></div>
   <div class="columns">
-    <section class="events"><h1></h1><div id="cards" aria-live="polite"></div></section>
+    <section class="events"><h1></h1><div id="filters" hidden></div><div id="cards" aria-live="polite"></div></section>
     <div class="right">
-      <section class="panel" id="github">
+      <section class="panel" id="githubPanel">
         <div class="heading"><h2 id="ghTitle"></h2><div class="seg" id="views"><button data-view="hot"></button><button data-view="new"></button></div>
         <button id="more" aria-expanded="false"></button></div>
         <div id="repos"></div>
       </section>
-      <section class="panel" id="status">
+      <section class="panel" id="statusPanel">
         <div class="heading"><h2 id="stateTitle"></h2><span id="collect"></span></div>
         <div id="sources"></div>
         <details id="checks"><summary></summary><div id="steps"></div></details>
@@ -38,6 +38,5 @@
   </div>
   <footer id="updated"></footer>
 </main>
-<dialog id="submit"><form method="dialog"><p></p><button>OK</button></form></dialog>
 </body>
 </html>

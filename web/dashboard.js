@@ -1,13 +1,29 @@
 'use strict'
 const $ = s => document.querySelector(s)
-const sources = {
-  'yt-openai':'OpenAI','yt-anthropic':'Anthropic','yt-deepmind':'Google DeepMind',
-  'yt-huggingface':'Hugging Face','yt-karpathy':'Andrej Karpathy',
-  'yt-two-minute-papers':'Two Minute Papers','yt-yannic-kilcher':'Yannic Kilcher',
-  'yt-ai-explained':'AI Explained','blog-openai':'OpenAI News','blog-deepmind':'Google DeepMind',
-  'blog-huggingface':'Hugging Face Blog','blog-google-research':'Google Research',
-  'blog-nvidia':'NVIDIA Technical Blog'
-}
+// Public fields from data/sources.csv, available even when GitHub limits anonymous reads.
+let directory = [
+  ["yt-openai", "OpenAI", "youtube", true],
+  ["yt-anthropic", "Anthropic", "youtube", true],
+  ["yt-deepmind", "Google DeepMind", "youtube", true],
+  ["yt-huggingface", "Hugging Face", "youtube", true],
+  ["yt-karpathy", "Andrej Karpathy", "youtube", true],
+  ["yt-two-minute-papers", "Two Minute Papers", "youtube", true],
+  ["yt-yannic-kilcher", "Yannic Kilcher", "youtube", true],
+  ["yt-ai-explained", "AI Explained", "youtube", true],
+  ["blog-openai", "OpenAI News", "blog", true],
+  ["blog-deepmind", "Google DeepMind", "blog", true],
+  ["blog-huggingface", "Hugging Face Blog", "blog", true],
+  ["blog-google-research", "Google Research", "blog", true],
+  ["blog-nvidia", "NVIDIA Technical Blog", "blog", true],
+  ["repo-openai", "openai/openai-python", "github_repo", false],
+].map(([id,name,kind,enabled])=>({id,name,kind,enabled}))
+const sources = Object.fromEntries(directory.filter(x=>x.enabled).map(x=>[x.id,x.name]))
+const routes=['overview','feed','events','sources','github','status']
+const activePage=()=>routes.includes(location.hash?.slice(1))?location.hash.slice(1):'overview'
+let page=activePage()
+const filters={source_id:'',info_type:'',relevance:''}
+const term=()=>$('#search').value.toLowerCase().trim()
+const matches=(...fields)=>fields.join(' ').toLowerCase().includes(term())
 const paths = {
   home:'M2 11 12 2l10 9-2 1v9h-6v-7h-4v7H4v-9Z',
   layers:'M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',
@@ -15,7 +31,6 @@ const paths = {
   folder:'M2 5h8l3 3h9v13H2Z',
   box:'M12 2 2 7v11l10 5 10-5V7ZM2 7l10 5 10-5m-10 5v11',
   pulse:'M1 13h5l3-10 5 18 3-12 2 4h4',
-  settings:'M9 4l1-2h4l1 2 3 1 2 0 2 4-2 2v3l2 2-2 4-3-1-2 1-1 2h-4l-1-2-3-1-2 1-2-4 2-2v-4L2 8l2-4 2 1ZM16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0',
   file:'M4 2h10l6 6v14H4zM14 2v7h6M8 13h8m-8 4h6',
   check:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M6 12l4 4 8-9',
   alert:'M12 2 1.5 21h21ZM12 9v5m0 3v.1',
@@ -57,7 +72,7 @@ function link(url,title,css='') {
 const tag=(value,color)=>`<span class="tag clip" style="--tag:${color}" title="${esc(value)}">${esc(value)}</span>`
 function titles(zh,en) {
   const first=t(zh,en)
-  const second=lang==='both'&&zh&&en?en:''
+  const second=lang==='both'&&zh&&en&&zh!==en?en:''
   return [first||t('未命名','Untitled'),second]
 }
 const labels={
@@ -68,19 +83,27 @@ const labels={
 function renderHeader() {
   document.documentElement.lang=t('zh-CN','en')
   $('#brand').textContent=t('AI 情报工作台','AI Intel Desk')
-  document.title=t('今日总览','Overview')+' · '+$('#brand').textContent
-  $('#me').textContent=t('我','Me')
-  $('#add').textContent=t('收录链接','Add link')
-  $('#submit p').textContent=t('收录链接入口暂未开放。','Link submission is not available yet.')
+  $('#closeMenu').setAttribute('aria-label',t('关闭菜单','Close menu'))
   $('#menu').setAttribute('aria-label',t('菜单','Menu'))
-  $('#search').placeholder=t('搜索条目、事件、来源','Search items, events, sources')
+  $('.search').hidden=page==='status'
+  $('#search').placeholder=page==='github'?t('搜索项目、主题','Search projects and topics'):
+    page==='sources'?t('搜索来源','Search sources'):t('搜索条目、事件、来源','Search items, events, sources')
   $('#search').setAttribute('aria-label',$('#search').placeholder)
   document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)))
   const nav=[['home','今日总览','Overview'],['layers','信息流','Feed'],['calendar','事件','Events'],
     ['folder','来源档案','Sources'],['box','GitHub 热门','GitHub'],['pulse','运行状态','Status']]
-  $('nav').innerHTML=nav.map(([key,zh,en],i)=>`<button ${i?'disabled':'aria-current="page"'}>${icon(key)}${t(zh,en)}</button>`).join('')
-  $('#settings').innerHTML=icon('settings')+t('设置','Settings')
-  $('h1').textContent=t('今日事件','Today’s events')
+  $('nav').innerHTML=nav.map(([key,zh,en],i)=>`<a href="#${routes[i]}" ${page===routes[i]?'aria-current="page"':''}>${icon(key)}${t(zh,en)}</a>`).join('')
+  const [,zh,en]=nav[routes.indexOf(page)]
+  document.title=t(zh,en)+' · '+$('#brand').textContent
+  $('h1').innerHTML=(page==='overview'?t('今日事件','Today’s events'):t(zh,en))+'<span id="resultCount"></span>'
+  const overview=page==='overview'
+  $('#stats').hidden=!overview
+  $('.columns').className=overview?'columns':'columns single'
+  $('.events').hidden=['github','status'].includes(page)
+  $('.right').hidden=!overview&&!$('.events').hidden
+  $('#githubPanel').hidden=!overview&&page!=='github'
+  $('#statusPanel').hidden=!overview&&page!=='status'
+  $('#filters').hidden=page!=='feed'
   $('#ghTitle').innerHTML=icon('code')+t('GitHub 热门','GitHub')
   $('#stateTitle').innerHTML=icon('layers')+t('来源运行状态','Source status')
   $('#notice').hidden=!missing.length
@@ -91,7 +114,7 @@ function stats(rows,events,logs) {
   const cards=[
     ['file','#348dff',t('今日新条目','New items'),rows.filter(r=>isToday(r.fetched_at)).length],
     ['calendar','#ae61ff',t('今日新事件','New events'),events.length],
-    ['check','#00e49c',t('来源正常','Healthy feeds'),Object.values(logs).filter(r=>r.status==='success').length+'/13'],
+    ['check','#00e49c',t('来源正常','Healthy feeds'),Object.values(logs).filter(r=>r.status==='success').length+'/'+Object.keys(sources).length],
     ['alert','#ffa336',t('待核实','Unverified'),data.events.filter(e=>e.status==='待核实').length]]
   $('#stats').innerHTML=cards.map(([key,tone,label,value])=>`
     <section class="stat" style="--tone:${tone}">
@@ -107,41 +130,48 @@ function stats(rows,events,logs) {
 }
 let current=[],index=new Map()
 function renderEvents() {
+  const feed=page==='feed'
   const term=$('#search').value.toLowerCase().trim()
   const cards=[]
   for(const event of current) {
     const items=(Array.isArray(event.item_ids)?event.item_ids:[]).map(id=>index.get(id)).filter(Boolean)
     const first=items.find(x=>x.source_id===event.first_source_id)||items[0]||{}
+    if(feed&&Object.entries(filters).some(([key,value])=>value&&String(first[key]??'')!==value)) continue
     const name=sourceName(event.first_source_id)
     const haystack=[name,event.title_zh,event.title_en,...items.flatMap(r=>[r.title,r.headline_zh,r.headline_en,r.summary_zh,r.summary_en,sourceName(r.source_id),r.info_type,r.credibility])]
     if(term&&!haystack.join(' ').toLowerCase().includes(term)) continue
-    const [primary,secondary]=titles(first.headline_zh||event.title_zh,first.headline_en||event.title_en)
+    const [primary,secondary]=titles(first.headline_zh||event.title_zh||first.title,first.headline_en||event.title_en||first.title)
     const sentence=t(first.summary_zh,first.summary_en)
     const count=new Set(items.map(r=>r.source_id)).size||'—'
-    const clock=beijing(event.first_seen_at).slice(11,16)
+    const clock=beijing(event.first_seen_at).slice(page==='overview'?11:0,16).replaceAll('-','&#8209;')
+    const byline=feed?'':count+' '+t('个来源',count===1?'source':'sources')+' · '+t('首发','First')+' '
+    const score=first.relevance!=null?t('相关度 ','Relevance ')+first.relevance+'/5':
+      first.status==='failed'?t('标注失败','Failed'):t('待标注','Pending')
     const tags=[first.info_type,first.credibility].filter(Boolean).map(v=>tag(t(v,labels[v]||v),
       ({'官方发布':'#00d688','本人发布':'#018cff','媒体转述':'#ff9b25','传闻待核实':'#fa618a'})[v]||'#9a4bff')).join('')
     cards.push(`<article class="card">${avatar(name[0],cards.length%4)}
       <div class="cardBody"><h3 class="clip" title="${esc(primary)}">${esc(primary)}</h3>
       ${secondary?`<p class="subtitle clip" lang="en" title="${esc(secondary)}">${esc(secondary)}</p>`:''}
       ${sentence?`<p class="sentence">${esc(sentence)}</p>`:''}
-      <div class="tags">${tags}</div>
-      <div class="cardEnd"><div class="meta">${count} ${t('个来源',count===1?'source':'sources')} · ${t('首发','First')} ${esc(name)} · ${t('北京时间','Beijing')} ${clock}</div>
+      <div class="tags">${tags}${feed?tag(score,'#56abff'):''}</div>
+      <div class="cardEnd"><div class="meta">${byline}${esc(name)} · ${t('北京时间','Beijing')} ${clock}</div>
       ${link(first.url,t('查看原文 ↗','Original ↗'))}</div></div></article>`)
   }
-  $('#cards').innerHTML=cards.join('')||empty(term?t('没有匹配的今日事件','No matches today'):t('今天暂无新事件','No new events today'))
+  if(page!=='overview') $('#resultCount').textContent=cards.length
+  $('#cards').innerHTML=cards.join('')||empty(page!=='overview'?t('暂无符合条件的内容','No matching results'):term?t('没有匹配的今日事件','No matches today'):t('今天暂无新事件','No new events today'))
 }
 function renderRepos() {
   const rows=data.github_hot.filter(r=>typeof r.full_name==='string'&&r.full_name.includes('/')&&
+    (page!=='github'||matches(r.full_name,r.description,r.summary_zh,r.summary_en,r.tags))&&
     (view==='hot'||Date.parse(r.created_at)>Date.now()-90*86400000))
   document.querySelectorAll('[data-view]').forEach((b,i)=>{
     b.textContent=i?t('新兴','New'):t('热门','Hot')
     b.setAttribute('aria-pressed',String(b.dataset.view===view))
   })
-  $('#more').hidden=rows.length<=5
+  $('#more').hidden=page==='github'||rows.length<=5
   $('#more').textContent=expanded?t('收起 ↑','Less ↑'):t('查看全部 →','All →')
   $('#more').setAttribute('aria-expanded',String(expanded))
-  $('#repos').innerHTML=rows.slice(0,expanded?rows.length:5).map((r,i)=>{
+  $('#repos').innerHTML=rows.slice(0,expanded||page==='github'?rows.length:5).map((r,i)=>{
     const name=r.full_name.split('/').pop()
     const topic=String(Array.isArray(r.tags)&&r.tags[0]||'GitHub').replace(/^topic:/,'')
     const growth=r.growth_7d==null?t('暂无增长数据','No growth data'):t('7 天 ','7d ')+(r.growth_7d>0?'+':'')+r.growth_7d
@@ -194,22 +224,113 @@ function renderStatus(logs) {
     '<h3>'+t('待人工处理','Needs review')+'</h3>'+
     (failed.map(x=>`<p>${link(x.url,x.title)} · ${esc(x.source_id)} · ${esc(x.last_error)} · ${t('累计失败','Failures')} ${esc(x.retry_count)}</p>`).join('')||t('暂无失败条目','No failed items'))
 }
+function renderFilters() {
+  const options=[
+    ['source_id',t('来源','Source'),[...new Set(data.items.map(x=>x.source_id))],sourceName],
+    ['info_type',t('信息类型','Type'),[...new Set(data.items.map(x=>x.info_type).filter(Boolean))],v=>t(v,labels[v]||v)],
+    ['relevance',t('相关度','Relevance'),[5,4,3,2,1],v=>v+'/5']
+  ]
+  $('#filters').innerHTML=options.map(([key,title,values,name])=>
+    `<label>${title}<select name="${key}"><option value="">${t('全部','All')}</option>`+
+    values.map(v=>`<option value="${esc(v)}" ${filters[key]===String(v)?'selected':''}>${esc(name(v))}</option>`).join('')+
+    '</select></label>').join('')+`<button type="button" id="clearFilters">${t('重置','Reset')}</button>`
+  $('#clearFilters').disabled=!Object.values(filters).some(Boolean)
+}
+
+// Quoted fields may contain commas, line breaks or escaped quotes.
+function parseDirectory(text) {
+  const rows=[]
+  let row=[],field='',quoted=false
+  text=text.replace(/^\uFEFF/,'')+'\n'
+  for(let i=0;i<text.length;i++){
+    const ch=text[i]
+    if(ch==='"'){
+      if(quoted&&text[i+1]==='"'){field+='"';i++}
+      else quoted=!quoted
+    }else if(!quoted&&(ch===','||ch==='\n')){
+      row.push(field.trim())
+      field=''
+      if(ch==='\n'){if(row[0])rows.push(row);row=[]}
+    }else field+=ch
+  }
+  const header=rows.shift()||[]
+  if(quoted||!rows.length||!['id','name','kind','enabled'].every(k=>header.includes(k))) throw Error()
+  return rows.map(fields=>{
+    const get=k=>fields[header.indexOf(k)]
+    if(!get('name')||!get('id')||!get('kind'))throw Error()
+    return {id:get('id'),name:get('name'),kind:get('kind'),enabled:get('enabled')?.toLowerCase()==='true'}
+  })
+}
+let directoryState='idle'
+async function loadDirectory(){
+  directoryState='loading'
+  try {
+    const local=['localhost','127.0.0.1'].includes(location.hostname)
+    const url=local?root+'sources.csv':'https://api.github.com/repos/fengj2075-boop/ai-intel-workspace/contents/data/sources.csv?ref=main'
+    const response=await fetch(url,{headers:{Accept:'application/vnd.github.raw+json'},
+      credentials:'omit',signal:AbortSignal.timeout(8000)})
+    if(!response.ok)throw Error()
+    directory=parseDirectory(await response.text())
+    directoryState='ready'
+  }catch{directoryState='fallback'}
+  if(page==='sources') renderProfiles()
+}
+let latest={}
+function renderProfiles(){
+  const cards=[]
+  for(const {id,name,kind,enabled} of directory){
+    const type=({youtube:'YouTube',blog:t('官方博客','Blog'),github_repo:'GitHub'})[kind]||kind
+    if(!matches(name,id,type)) continue
+    const items=data.items.filter(x=>x.source_id===id)
+    const fetched=items.map(x=>beijing(x.fetched_at)).sort().at(-1)
+    const log=latest[id]
+    cards.push(`<article class="profile panel">
+      <div><strong>${esc(name)}</strong><small>${esc(type)}</small></div>
+      <div><small>${t('最近抓取入库 · 北京时间','Last item · Beijing')}</small>${fetched||'—'}</div>
+      <div><small>${t('条目数','Items')}</small>${items.length}</div>
+      <div><small>${t('最近状态','Latest status')} ${esc(log?.date)}${log?' UTC':''}</small>
+      ${enabled?state(log?.status):t('已停用','Disabled')} ${esc(log?.error)}</div>
+    </article>`)
+  }
+  const note=directoryState==='ready'?'':empty(directoryState==='loading'?t('正在读取来源档案…','Loading sources…'):
+    t('暂时无法读取 CSV，显示随页面保存的来源名单。','CSV unavailable. Showing the bundled source list.'))
+  $('#resultCount').textContent=cards.length
+  $('#cards').innerHTML=note+(cards.join('')||empty(t('没有匹配的来源','No matching sources')))
+}
+function results(){
+  if(page==='sources') renderProfiles()
+  else if(page==='github') renderRepos()
+  else if(page!=='status') renderEvents()
+}
 function render() {
   renderHeader()
-  const latest={}
+  latest=Object.create(null)
   for(const entry of data.run_log) {
     const id=entry.source_id
-    if(Object.hasOwn(sources,id)&&(!latest[id]||entry.date>=latest[id].date)) latest[id]=entry
+    if(!latest[id]||entry.date>=latest[id].date) latest[id]=entry
   }
   index=new Map(data.items.map(x=>[x.id,x]))
-  current=data.events.filter(e=>isToday(e.first_seen_at)).sort((a,b)=>Date.parse(b.first_seen_at)-Date.parse(a.first_seen_at))
-  stats(data.items,current,latest)
-  renderEvents()
-  renderRepos()
-  renderStatus(latest)
+  if(page==='overview'||page==='events'){
+    current=data.events.filter(e=>page==='events'||isToday(e.first_seen_at)).sort((a,b)=>Date.parse(b.first_seen_at)-Date.parse(a.first_seen_at))
+    if(page==='overview')stats(data.items,current,Object.fromEntries(Object.keys(sources).filter(id=>latest[id]).map(id=>[id,latest[id]])))
+  }
+  if(page==='feed'){
+    current=data.items.map(x=>({item_ids:[x.id],first_source_id:x.source_id,first_seen_at:x.published_at}))
+      .sort((a,b)=>Date.parse(b.first_seen_at)-Date.parse(a.first_seen_at))
+    renderFilters()
+  }
+  if(page==='sources'&&directoryState==='idle')loadDirectory()
+  if(page==='overview')renderRepos()
+  if(page==='overview'||page==='status')renderStatus(latest)
+  results()
 }
+function menu(open){
+  $('#sidebar').classList.toggle('open',open)
+  $('#menu').setAttribute('aria-expanded',String(open))
+  $('#shade').hidden=!open
+}
+const root=location.pathname.endsWith('/web/')||location.pathname.endsWith('/web/index.html')?'../data/':'./data/'
 async function start() {
-  const root=location.pathname.endsWith('/web/')||location.pathname.endsWith('/web/index.html')?'../data/':'./data/'
   await Promise.all(['items','events','status','github_hot','run_log'].map(async key=>{
     const isStatus=key==='status'
     try {
@@ -223,14 +344,36 @@ async function start() {
       missing.push(key+'.json')
     }
   }))
+  page=activePage()
+  $('#checks').open=page==='status'
   render()
+  globalThis.onhashchange=()=>{
+    page=activePage()
+    $('#search').value=''
+    $('#checks').open=page==='status'
+    expanded=false
+    menu(false)
+    render()
+    globalThis.scrollTo(0,0)
+  }
   $('#language').onclick=event=>{
     if(!event.target.dataset.lang)return
     lang=event.target.dataset.lang
     try {localStorage.setItem('intel-language',lang)} catch {}
     render()
   }
-  $('#search').oninput=renderEvents
+  $('#search').oninput=results
+  $('#filters').onchange=e=>{
+    filters[e.target.name]=e.target.value
+    $('#clearFilters').disabled=!Object.values(filters).some(Boolean)
+    results()
+  }
+  $('#filters').onclick=e=>{
+    if(e.target.id!=='clearFilters')return
+    for(const key of Object.keys(filters))filters[key]=''
+    renderFilters()
+    results()
+  }
   $('#views').onclick=event=>{
     if(!event.target.dataset.view)return
     view=event.target.dataset.view
@@ -238,15 +381,16 @@ async function start() {
     renderRepos()
   }
   $('#more').onclick=()=>{expanded=!expanded;renderRepos()}
-  $('#menu').onclick=()=>$('#menu').setAttribute('aria-expanded',String($('#sidebar').classList.toggle('open')))
+  $('#menu').onclick=()=>menu(!$('#sidebar').classList.contains('open'))
+  $('#shade').onclick=()=>menu(false)
+  $('#closeMenu').onclick=()=>{menu(false);$('#menu').focus()}
+  document.onkeydown=e=>{if(e.key==='Escape')menu(false)}
   $('nav').onclick=e=>{
-    if(e.target.closest('[aria-current]')) {
-      $('#sidebar').classList.remove('open')
-      $('#menu').setAttribute('aria-expanded','false')
-      window.scrollTo(0,0)
+    if(e.target.closest('a')){
+      menu(false)
+      globalThis.scrollTo(0,0)
     }
   }
-  $('#add').onclick=e=>{e.preventDefault();$('#submit').showModal()}
   let day=today()
   setInterval(()=>{if(day!==today()){day=today();render()}},30000)
 }
