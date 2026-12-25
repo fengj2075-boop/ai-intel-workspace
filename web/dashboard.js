@@ -19,7 +19,14 @@ let directory = [
 ].map(([id,name,kind,enabled])=>({id,name,kind,enabled}))
 const sources = Object.fromEntries(directory.filter(x=>x.enabled).map(x=>[x.id,x.name]))
 const routes=['overview','feed','events','sources','github','status']
-const activePage=()=>routes.includes(location.hash?.slice(1))?location.hash.slice(1):'overview'
+const shortcuts={
+  'feed?today':['今日新条目','New items today'],
+  'events?today':['今日新事件','New events today'],
+  'sources?healthy':['正常来源','Healthy sources'],
+  'events?unverified':['待核实事件','Unverified events']
+}
+const route=()=>location.hash?.slice(1)||'overview'
+const activePage=()=>routes.includes(route())?route():Object.hasOwn(shortcuts,route())?route().split('?')[0]:'overview'
 let page=activePage()
 const filters={source_id:'',info_type:'',relevance:''}
 const term=()=>$('#search').value.toLowerCase().trim()
@@ -94,8 +101,11 @@ function renderHeader() {
     ['folder','来源档案','Sources'],['box','GitHub 热门','GitHub'],['pulse','运行状态','Status']]
   $('nav').innerHTML=nav.map(([key,zh,en],i)=>`<a href="#${routes[i]}" ${page===routes[i]?'aria-current="page"':''}>${icon(key)}${t(zh,en)}</a>`).join('')
   const [,zh,en]=nav[routes.indexOf(page)]
-  document.title=t(zh,en)+' · '+$('#brand').textContent
-  $('h1').innerHTML=(page==='overview'?t('今日事件','Today’s events'):t(zh,en))+'<span id="resultCount"></span>'
+  const scoped=Object.hasOwn(shortcuts,route())
+  const heading=scoped?t(...shortcuts[route()]):t(zh,en)
+  document.title=heading+' · '+$('#brand').textContent
+  $('h1').innerHTML=(page==='overview'?t('今日事件','Today’s events'):heading)+'<span id="resultCount"></span>'+
+    (scoped?`<a class="allResults" href="#${page}">${t('查看全部','Show all')} →</a>`:'')
   const overview=page==='overview'
   $('#stats').hidden=!overview
   $('.columns').className=overview?'columns':'columns single'
@@ -112,13 +122,13 @@ function renderHeader() {
 }
 function stats(rows,events,logs) {
   const cards=[
-    ['file','#348dff',t('今日新条目','New items'),rows.filter(r=>isToday(r.fetched_at)).length],
-    ['calendar','#ae61ff',t('今日新事件','New events'),events.length],
-    ['check','#00e49c',t('来源正常','Healthy feeds'),Object.values(logs).filter(r=>r.status==='success').length+'/'+Object.keys(sources).length],
-    ['alert','#ffa336',t('待核实','Unverified'),data.events.filter(e=>e.status==='待核实').length]]
-  $('#stats').innerHTML=cards.map(([key,tone,label,value])=>`
-    <section class="stat" style="--tone:${tone}">
-      <span class="square">${icon(key)}</span><div><label>${label}</label><strong>${value}</strong></div>
+    ['feed?today','file','#348dff',t('今日新条目','New items'),rows.filter(r=>isToday(r.fetched_at)).length],
+    ['events?today','calendar','#ae61ff',t('今日新事件','New events'),events.length],
+    ['sources?healthy','check','#00e49c',t('来源正常','Healthy feeds'),Object.values(logs).filter(r=>r.status==='success').length+'/'+Object.keys(sources).length],
+    ['events?unverified','alert','#ffa336',t('待核实','Unverified'),data.events.filter(e=>e.status==='待核实').length]]
+  $('#stats').innerHTML=cards.map(([target,key,tone,label,value])=>`
+    <a href="#${target}" class="stat" style="--tone:${tone}">
+      <span class="square">${icon(key)}</span><div><span class="statLabel">${label}</span><strong>${value}</strong></div>
       <svg class="wave" viewBox="0 0 300 48" preserveAspectRatio="none" aria-hidden="true">
         <defs><linearGradient id="${key}" x1="0" y1="0" x2="0" y2="1">
           <stop stop-color="${tone}" stop-opacity=".8"/><stop offset=".57" stop-color="${tone}" stop-opacity=".1"/>
@@ -126,7 +136,7 @@ function stats(rows,events,logs) {
         <path fill="url(#${key})" d="M0 48Q175 50 210 31T265 12T310 24V48Z"/>
         <path fill="none" stroke="${tone}" stroke-opacity=".72" d="M0 48Q175 50 210 31T265 12T310 24"/>
       </svg>
-    </section>`).join('')
+    </a>`).join('')
 }
 let current=[],index=new Map()
 function renderEvents() {
@@ -143,7 +153,7 @@ function renderEvents() {
     const [primary,secondary]=titles(first.headline_zh||event.title_zh||first.title,first.headline_en||event.title_en||first.title)
     const sentence=t(first.summary_zh,first.summary_en)
     const count=new Set(items.map(r=>r.source_id)).size||'—'
-    const clock=beijing(event.first_seen_at).slice(page==='overview'?11:0,16).replaceAll('-','&#8209;')
+    const clock=beijing(route()==='feed?today'?first.fetched_at:event.first_seen_at).slice(page==='overview'?11:0,16).replaceAll('-','&#8209;')
     const byline=feed?'':count+' '+t('个来源',count===1?'source':'sources')+' · '+t('首发','First')+' '
     const score=first.relevance!=null?t('相关度 ','Relevance ')+first.relevance+'/5':
       first.status==='failed'?t('标注失败','Failed'):t('待标注','Pending')
@@ -154,7 +164,7 @@ function renderEvents() {
       ${secondary?`<p class="subtitle clip" lang="en" title="${esc(secondary)}">${esc(secondary)}</p>`:''}
       ${sentence?`<p class="sentence">${esc(sentence)}</p>`:''}
       <div class="tags">${tags}${feed?tag(score,'#56abff'):''}</div>
-      <div class="cardEnd"><div class="meta">${byline}${esc(name)} · ${t('北京时间','Beijing')} ${clock}</div>
+      <div class="cardEnd"><div class="meta">${byline}${esc(name)} · ${route()==='feed?today'?t('入库 · ','Collected · '):''}${t('北京时间','Beijing')} ${clock}</div>
       ${link(first.url,t('查看原文 ↗','Original ↗'))}</div></div></article>`)
   }
   if(page!=='overview') $('#resultCount').textContent=cards.length
@@ -279,6 +289,7 @@ let latest={}
 function renderProfiles(){
   const cards=[]
   for(const {id,name,kind,enabled} of directory){
+    if(route()==='sources?healthy'&&(!enabled||latest[id]?.status!=='success'))continue
     const type=({youtube:'YouTube',blog:t('官方博客','Blog'),github_repo:'GitHub'})[kind]||kind
     if(!matches(name,id,type)) continue
     const items=data.items.filter(x=>x.source_id===id)
@@ -311,11 +322,15 @@ function render() {
   }
   index=new Map(data.items.map(x=>[x.id,x]))
   if(page==='overview'||page==='events'){
-    current=data.events.filter(e=>page==='events'||isToday(e.first_seen_at)).sort((a,b)=>Date.parse(b.first_seen_at)-Date.parse(a.first_seen_at))
+    current=data.events.filter(e=>{
+      if(page==='overview'||route()==='events?today')return isToday(e.first_seen_at)
+      return route()!=='events?unverified'||e.status==='待核实'
+    }).sort((a,b)=>Date.parse(b.first_seen_at)-Date.parse(a.first_seen_at))
     if(page==='overview')stats(data.items,current,Object.fromEntries(Object.keys(sources).filter(id=>latest[id]).map(id=>[id,latest[id]])))
   }
   if(page==='feed'){
-    current=data.items.map(x=>({item_ids:[x.id],first_source_id:x.source_id,first_seen_at:x.published_at}))
+    current=data.items.filter(x=>route()!=='feed?today'||isToday(x.fetched_at))
+      .map(x=>({item_ids:[x.id],first_source_id:x.source_id,first_seen_at:x.published_at}))
       .sort((a,b)=>Date.parse(b.first_seen_at)-Date.parse(a.first_seen_at))
     renderFilters()
   }
@@ -350,6 +365,7 @@ async function start() {
   globalThis.onhashchange=()=>{
     page=activePage()
     $('#search').value=''
+    for(const key of Object.keys(filters))filters[key]=''
     $('#checks').open=page==='status'
     expanded=false
     menu(false)

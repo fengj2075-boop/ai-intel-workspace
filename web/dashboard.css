@@ -34,7 +34,7 @@ main{margin-left:var(--side);padding:.4vw 1.38vw 1.8vw}
 .stat{position:relative;overflow:hidden;gap:1.35vw;padding:0 1.45vw;height:7.35vw;border-color:color-mix(in srgb,var(--tone) 30%,#101a34);background:linear-gradient(140deg,#09152c,#081329 64%,color-mix(in srgb,var(--tone) 10%,#08152b))}
 .stat .square{display:grid;place-items:center;width:4.45vw;height:4.45vw;border-radius:1.1vw;color:var(--tone);background:color-mix(in srgb,var(--tone) 23%,#041332);flex:none}
 .square svg{width:63%;height:63%;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--tone) 40%,transparent))}
-.stat label{font-weight:650;display:block;font-size:.98em}
+.statLabel{font-weight:650;display:block;font-size:.98em}
 .stat strong{font-size:2.17em;line-height:1.15;display:block;margin-top:.08em;letter-spacing:-.035em;text-shadow:0 3px 10px #0009}
 .stat>div{position:relative;z-index:1}
 .wave{position:absolute;bottom:-1px;right:0;width:96%;height:37%;color:var(--tone)}
@@ -205,3 +205,9 @@ select{display:block;width:100%;font:inherit;background:#0d1e39;border:1px solid
   .brand svg{display:none}
   #language button{padding:0 .5em}
 }
+
+.stat{color:var(--ink);transition:border-color .18s,box-shadow .18s}
+.stat:hover,.stat:focus-visible{text-decoration:none;border-color:var(--tone);box-shadow:0 0 15px color-mix(in srgb,var(--tone) 20%,transparent)}
+.stat::after{content:'›';position:absolute;right:6%;top:10%;color:var(--tone);font-size:1.25em}
+.allResults{font-size:.56em;letter-spacing:0;white-space:nowrap}
+@media(max-width:560px){.stat::after{font-size:1em;right:4%;top:4%}}
