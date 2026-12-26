@@ -12,6 +12,18 @@
     "topic_candidate": false
   },
   {
+    "event_id": "e0e5cdbdb6dc5c64853f191aa3a3a7ac9192bba5da270eae645d83eac97c9cf6",
+    "title_zh": "ChatGPT推火炉互动功能",
+    "title_en": "ChatGPT Launches Holiday Fireplace",
+    "first_source_id": "yt-openai",
+    "first_seen_at": "2026-12-23T20:25:21Z",
+    "item_ids": [
+      "c1e77aeada001f7201457c20bbee56bc652a161963c9f4d2f3ec20145b67d80b"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
     "event_id": "5177918900a903f6441534ba34071ce0a9439189633d6b1e51bba4d8789eaeca",
     "title_zh": "盘点年度开发成果",
     "title_en": "Year-end development review",
@@ -19,6 +31,18 @@
     "first_seen_at": "2026-12-23T19:01:17Z",
     "item_ids": [
       "87e03470f0cef99390d6825d5360141bf304929d4a8ff653c612e3a0c6b75f82"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
+    "event_id": "f67e68447d0ff181a4f4ab32084cdecfc9a84fc2351a1a3b3e814c393a98f5ae",
+    "title_zh": "科学团队研究分子结构转化",
+    "title_en": "Researchers Map Molecular Structures",
+    "first_source_id": "blog-google-research",
+    "first_seen_at": "2026-12-23T15:21:10Z",
+    "item_ids": [
+      "7d56e53af66c6f03faf0010e6953a8360cb5dbf63f22a2d5a1fae8e415ad63d1"
     ],
     "status": "待核实",
     "topic_candidate": false
@@ -43,6 +67,18 @@
     "first_seen_at": "2026-12-23T00:00:00Z",
     "item_ids": [
       "4fab33da78714cc20d4d123fce384cd72a33a76d263d67cd14414a13e7cb4e74"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
+    "event_id": "5c79699ff8613e05033711df248f6fa16d7ff7b0aa587fbf7a0ca81fbe501036",
+    "title_zh": "Skydive实现现场视频编辑",
+    "title_en": "Skydive Enables Live Video Editing",
+    "first_source_id": "yt-openai",
+    "first_seen_at": "2026-12-22T21:00:18Z",
+    "item_ids": [
+      "dd0d2bd75a98efa44946e9573e9ea897f6cf5e74d6307243f8794b39ade703a8"
     ],
     "status": "待核实",
     "topic_candidate": false
