@@ -57,7 +57,7 @@ try {
   if(['zh','en','both'].includes(saved)) lang=saved
 } catch {}
 const t=(zh,en)=>lang==='en'?en:zh
-const data={}, missing=[]
+const data={status:{},items:[],events:[],run_log:[],github_hot:[]}, missing=[]
 const beijing = value => {
   const d=new Date(Date.parse(value)+8*3600000)
   return Number.isFinite(+d)?d.toISOString().slice(0,19).replace('T',' '):''
@@ -297,9 +297,9 @@ function renderProfiles(){
     const log=latest[id]
     cards.push(`<article class="profile panel">
       <div><strong>${esc(name)}</strong><small>${esc(type)}</small></div>
-      <div><small>${t('最近抓取入库 · 北京时间','Last item · Beijing')}</small>${fetched||'—'}</div>
+      <div><small>${t('最近入库 · 北京时间','Last item · Beijing')}</small>${fetched||'—'}</div>
       <div><small>${t('条目数','Items')}</small>${items.length}</div>
-      <div><small>${t('最近状态','Latest status')} ${esc(log?.date)}${log?' UTC':''}</small>
+      <div><small>${t('最近抓取','Last fetch')} ${esc(log?.date)}${log?' UTC':''}</small>
       ${enabled?state(log?.status):t('已停用','Disabled')} ${esc(log?.error)}</div>
     </article>`)
   }
@@ -346,22 +346,16 @@ function menu(open){
 }
 const root=location.pathname.endsWith('/web/')||location.pathname.endsWith('/web/index.html')?'../data/':'./data/'
 async function start() {
-  await Promise.all(['items','events','status','github_hot','run_log'].map(async key=>{
-    const isStatus=key==='status'
-    try {
-      const response=await fetch(root+key+'.json',{cache:'no-store'})
-      if(!response.ok) throw Error()
-      const value=await response.json()
-      if(!value||typeof value!=='object'||Array.isArray(value)===isStatus) throw Error()
-      data[key]=isStatus?value:listRows(value)
-    } catch {
-      data[key]=isStatus?{}:[]
-      missing.push(key+'.json')
-    }
-  }))
   page=activePage()
   $('#checks').open=page==='status'
-  render()
+  let loading=true
+  function paint(){
+    if(!loading)return render()
+    renderHeader()
+    $('#notice').hidden=false
+    $('#notice').textContent=t('正在加载数据…','Loading data…')
+  }
+  paint()
   globalThis.onhashchange=()=>{
     page=activePage()
     $('#search').value=''
@@ -369,16 +363,16 @@ async function start() {
     $('#checks').open=page==='status'
     expanded=false
     menu(false)
-    render()
+    paint()
     globalThis.scrollTo(0,0)
   }
   $('#language').onclick=event=>{
     if(!event.target.dataset.lang)return
     lang=event.target.dataset.lang
     try {localStorage.setItem('intel-language',lang)} catch {}
-    render()
+    paint()
   }
-  $('#search').oninput=results
+  $('#search').oninput=()=>{if(!loading)results()}
   $('#filters').onchange=e=>{
     filters[e.target.name]=e.target.value
     $('#clearFilters').disabled=!Object.values(filters).some(Boolean)
@@ -403,10 +397,30 @@ async function start() {
   document.onkeydown=e=>{if(e.key==='Escape')menu(false)}
   $('nav').onclick=e=>{
     if(e.target.closest('a')){
+      if(e.target.closest('a').hash===location.hash){
+        $('#search').value=''
+        for(const key of Object.keys(filters))filters[key]=''
+        paint()
+      }
       menu(false)
       globalThis.scrollTo(0,0)
     }
   }
+  await Promise.all(['items','events','status','github_hot','run_log'].map(async key=>{
+    const isStatus=key==='status'
+    try {
+      const response=await fetch(root+key+'.json',{cache:'no-store',signal:globalThis.AbortSignal?.timeout?.(15000)})
+      if(!response.ok) throw Error()
+      const value=await response.json()
+      if(!value||typeof value!=='object'||Array.isArray(value)===isStatus) throw Error()
+      data[key]=isStatus?value:listRows(value)
+    } catch {
+      data[key]=isStatus?{}:[]
+      missing.push(key+'.json')
+    }
+  }))
+  loading=false
+  render()
   let day=today()
   setInterval(()=>{if(day!==today()){day=today();render()}},30000)
 }
