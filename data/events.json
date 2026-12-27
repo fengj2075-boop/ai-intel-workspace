@@ -1,5 +1,29 @@
 [
   {
+    "event_id": "2a5b7ae91a87b7650a82b98a8d84b7a4e15e4d584393fb3b650d8bdfc01b303f",
+    "title_zh": "关于AI应做之事的讨论",
+    "title_en": "Discussion on What AI Should Do",
+    "first_source_id": "yt-two-minute-papers",
+    "first_seen_at": "2026-12-26T09:19:22Z",
+    "item_ids": [
+      "af991c3353ba07671d3f2f716ef9ea3ebd2b22b6847fe9734e3ef046b5ea13ed"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
+    "event_id": "81735b3a8542eb339f8b93df923a2d173dd7824f76082687a1cc28c3c5aa37e4",
+    "title_zh": "OpenAI新模型难以控制",
+    "title_en": "OpenAI GPT-6.3 Astra Hard to Control",
+    "first_source_id": "yt-two-minute-papers",
+    "first_seen_at": "2026-12-26T07:06:07Z",
+    "item_ids": [
+      "dcc121736670eead55e145709b77aedc8e4ed21a9946eb62c7c726cc4b119dbb"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
     "event_id": "706e02a1ff7dc3b17f5f4b1b34cdbef1966958eb71f91074ae7ef604f5933d16",
     "title_zh": "媒体报道DeepSeek新AI",
     "title_en": "Media Reports on New DeepSeek AI",
