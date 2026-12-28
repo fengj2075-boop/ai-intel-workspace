@@ -1,5 +1,17 @@
 [
   {
+    "event_id": "f925423c518a29bcfee2042f36302bf32fcdd427cacbab539aa7df538639b3f7",
+    "title_zh": "某人进行圣诞流媒体直播",
+    "title_en": "Someone hosts a Christmas stream",
+    "first_source_id": "yt-yannic-kilcher",
+    "first_seen_at": "2026-12-27T16:58:34Z",
+    "item_ids": [
+      "b7e5769c4da940893dc02188b9bb1a2cf9694c7e9c5d9f892f510c0d3b29395f"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
     "event_id": "2a5b7ae91a87b7650a82b98a8d84b7a4e15e4d584393fb3b650d8bdfc01b303f",
     "title_zh": "关于AI应做之事的讨论",
     "title_en": "Discussion on What AI Should Do",
