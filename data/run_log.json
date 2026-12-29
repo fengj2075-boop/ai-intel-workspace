@@ -1965,5 +1965,12 @@
     "status": "success",
     "new_count": 1,
     "error": ""
+  },
+  {
+    "date": "2026-12-29",
+    "source_id": "deploy",
+    "status": "failed",
+    "new_count": 0,
+    "error": "Pages deployment or verification failed"
   }
 ]

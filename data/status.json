@@ -1,10 +1,10 @@
 {
-  "run_id": "52196811222",
+  "run_id": "52422336152",
   "attempt": "1",
   "last_success_at": "2026-12-28T00:42:55Z",
   "collect": "success",
   "label": "partial",
   "github": "success",
   "commit": "success",
-  "deploy": "success"
+  "deploy": "failed"
 }
