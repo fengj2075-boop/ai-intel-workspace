@@ -1,5 +1,17 @@
 [
   {
+    "event_id": "148619469a7afc5028e1d438d4e3889d2405afff07618ceb88777dcdb8162bce",
+    "title_zh": "回顾AI在2026年的发展",
+    "title_en": "Recapping AI development in 2026",
+    "first_source_id": "yt-huggingface",
+    "first_seen_at": "2026-12-28T00:45:09Z",
+    "item_ids": [
+      "2dd27de16dd6ed36dba96f9077c20f8c5d6764097b1913a886b17a288462627c"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
     "event_id": "f925423c518a29bcfee2042f36302bf32fcdd427cacbab539aa7df538639b3f7",
     "title_zh": "某人进行圣诞流媒体直播",
     "title_en": "Someone hosts a Christmas stream",

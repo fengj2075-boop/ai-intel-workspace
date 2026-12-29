@@ -2,15 +2,15 @@
   {
     "full_name": "morluto/rea",
     "description": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries. Discord:",
-    "stars": 512735,
-    "forks": 121629,
+    "stars": 514129,
+    "forks": 121824,
     "created_at": "2026-04-14T00:51:32Z",
-    "updated_at": "2026-12-28T00:41:18Z",
+    "updated_at": "2026-12-29T01:06:25Z",
     "tags": [
       "topic:mcp"
     ],
     "latest_release": "rea-agents-7.2.0",
-    "growth_7d": null,
+    "growth_7d": 5911,
     "rank": 1,
     "summary_zh": "这款工具能帮你拆解应用程序行为，甚至分析底层的二进制代码。",
     "summary_en": "This tool helps you reverse engineer app behaviors and analyze binary files.",
@@ -20,19 +20,39 @@
     "last_error": ""
   },
   {
+    "full_name": "Panniantong/Agent-Reach",
+    "description": "Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees.",
+    "stars": 128650,
+    "forks": 11603,
+    "created_at": "2026-02-24T02:10:24Z",
+    "updated_at": "2026-12-29T01:06:29Z",
+    "tags": [
+      "topic:ai-agent"
+    ],
+    "latest_release": "v1.6.3",
+    "growth_7d": 5589,
+    "rank": 2,
+    "status": "pending",
+    "last_error": "headline_zh 22 字超过 16",
+    "labeled_by": "",
+    "prompt_version": "",
+    "summary_zh": "",
+    "summary_en": ""
+  },
+  {
     "full_name": "affaan-m/ECC",
     "description": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
-    "stars": 330449,
-    "forks": 48127,
+    "stars": 331081,
+    "forks": 48200,
     "created_at": "2026-01-18T00:51:51Z",
-    "updated_at": "2026-12-28T00:42:12Z",
+    "updated_at": "2026-12-29T01:07:01Z",
     "tags": [
       "topic:llm",
       "topic:mcp"
     ],
     "latest_release": "v2.2.3",
-    "growth_7d": null,
-    "rank": 2,
+    "growth_7d": 4036,
+    "rank": 3,
     "summary_zh": "这套系统为多种编程助手工具提供技能、记忆、安全等性能支持。",
     "summary_en": "This system improves performance, skills, and memory for various coding agents.",
     "labeled_by": "gemini-3.1-flash-lite",
@@ -41,59 +61,18 @@
     "last_error": ""
   },
   {
-    "full_name": "NousResearch/hermes-agent",
-    "description": "The agent that grows with you",
-    "stars": 276696,
-    "forks": 63584,
-    "created_at": "2025-07-22T22:22:28Z",
-    "updated_at": "2026-12-28T00:34:50Z",
-    "tags": [
-      "topic:llm",
-      "topic:ai-agent"
-    ],
-    "latest_release": "v1.1.1",
-    "growth_7d": null,
-    "rank": 3,
-    "summary_zh": "赫尔墨斯智能体项目支持动态成长。",
-    "summary_en": "Hermes Agent grows with you as a smart tool.",
-    "labeled_by": "gemini-3.1-flash-lite",
-    "prompt_version": "label_v3",
-    "status": "labeled",
-    "last_error": ""
-  },
-  {
-    "full_name": "firecrawl/firecrawl",
-    "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
-    "stars": 224618,
-    "forks": 11724,
-    "created_at": "2024-04-15T21:02:29Z",
-    "updated_at": "2026-12-28T00:41:38Z",
-    "tags": [
-      "topic:llm"
-    ],
-    "latest_release": "v2.11.0",
-    "growth_7d": null,
-    "rank": 4,
-    "summary_zh": "它能把网页内容和知识库连到你的智能助手上，让它们更聪明。",
-    "summary_en": "It connects web content and knowledge bases to agents to boost intelligence.",
-    "labeled_by": "gemini-3.1-flash-lite",
-    "prompt_version": "label_v4",
-    "status": "labeled",
-    "last_error": ""
-  },
-  {
     "full_name": "DietrichGebert/ponytail",
     "description": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
-    "stars": 220573,
-    "forks": 13119,
+    "stars": 221203,
+    "forks": 13159,
     "created_at": "2026-06-12T00:52:37Z",
-    "updated_at": "2026-12-28T00:42:30Z",
+    "updated_at": "2026-12-29T01:03:49Z",
     "tags": [
       "topic:llm"
     ],
     "latest_release": "v5.4.0",
-    "growth_7d": null,
-    "rank": 5,
+    "growth_7d": 2727,
+    "rank": 4,
     "summary_zh": "这个工具能让AI像追求效率的程序员一样，帮你少写点没用的代码。",
     "summary_en": "This tool helps AI write code like an efficient senior developer.",
     "labeled_by": "gemini-3.1-flash-lite",
@@ -102,170 +81,191 @@
     "last_error": ""
   },
   {
-    "full_name": "n8n-io/n8n",
-    "description": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
-    "stars": 215758,
-    "forks": 62015,
-    "created_at": "2019-06-22T09:24:21Z",
-    "updated_at": "2026-12-28T00:39:35Z",
+    "full_name": "Graphify-Labs/graphify",
+    "description": "Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Cursor, Codex, and Gemini CLI: local deterministic AST parsing, every edge explained, no vector store.",
+    "stars": 166021,
+    "forks": 16065,
+    "created_at": "2026-04-03T15:49:07Z",
+    "updated_at": "2026-12-29T01:07:01Z",
     "tags": [
       "topic:mcp"
     ],
-    "latest_release": null,
-    "growth_7d": null,
-    "rank": 6
+    "latest_release": "v0.9.137",
+    "growth_7d": 1883,
+    "rank": 5,
+    "status": "pending",
+    "last_error": "headline_zh 18 字超过 16",
+    "labeled_by": "",
+    "prompt_version": "",
+    "summary_zh": "",
+    "summary_en": ""
   },
   {
-    "full_name": "ollama/ollama",
-    "description": "Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models.",
-    "stars": 191627,
-    "forks": 19939,
-    "created_at": "2023-06-26T19:39:32Z",
-    "updated_at": "2026-12-28T00:40:31Z",
+    "full_name": "firecrawl/firecrawl",
+    "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+    "stars": 225044,
+    "forks": 11739,
+    "created_at": "2024-04-15T21:02:29Z",
+    "updated_at": "2026-12-29T01:05:20Z",
     "tags": [
       "topic:llm"
     ],
-    "latest_release": "v0.40.26",
-    "growth_7d": null,
-    "rank": 7
+    "latest_release": "v2.11.0",
+    "growth_7d": 1826,
+    "rank": 6
   },
   {
-    "full_name": "Significant-Gravitas/AutoGPT",
-    "description": "AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access.",
-    "stars": 188775,
-    "forks": 45754,
-    "created_at": "2023-03-16T09:21:07Z",
-    "updated_at": "2026-12-27T23:40:51Z",
+    "full_name": "NousResearch/hermes-agent",
+    "description": "The agent that grows with you",
+    "stars": 276982,
+    "forks": 63714,
+    "created_at": "2025-07-22T22:22:28Z",
+    "updated_at": "2026-12-29T01:06:50Z",
     "tags": [
-      "topic:mcp"
-    ],
-    "latest_release": "autogpt-platform-beta-v0.12.26",
-    "growth_7d": null,
-    "rank": 8
-  },
-  {
-    "full_name": "huggingface/transformers",
-    "description": "🤗 Transformers: the model-definition framework for state-of-the-art machine learning models in text, vision, audio, and multimodal models, for both inference and training.",
-    "stars": 170420,
-    "forks": 35633,
-    "created_at": "2018-10-29T13:56:00Z",
-    "updated_at": "2026-12-28T00:31:51Z",
-    "tags": [
-      "模型库"
-    ],
-    "latest_release": "v5.27.1",
-    "growth_7d": null,
-    "rank": 9
-  },
-  {
-    "full_name": "Graphify-Labs/graphify",
-    "description": "Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Cursor, Codex, and Gemini CLI: local deterministic AST parsing, every edge explained, no vector store.",
-    "stars": 165605,
-    "forks": 16029,
-    "created_at": "2026-04-03T15:49:07Z",
-    "updated_at": "2026-12-28T00:39:40Z",
-    "tags": [
-      "topic:mcp"
-    ],
-    "latest_release": "v0.9.136",
-    "growth_7d": null,
-    "rank": 10
-  },
-  {
-    "full_name": "langchain-ai/langchain",
-    "description": "The agent engineering platform.",
-    "stars": 151263,
-    "forks": 25405,
-    "created_at": "2022-10-17T02:58:36Z",
-    "updated_at": "2026-12-28T00:09:03Z",
-    "tags": [
-      "应用框架"
-    ],
-    "latest_release": "langchain-core==1.9.7",
-    "growth_7d": null,
-    "rank": 11
-  },
-  {
-    "full_name": "ggml-org/llama.cpp",
-    "description": "LLM inference in C/C++",
-    "stars": 140987,
-    "forks": 28000,
-    "created_at": "2023-03-10T18:58:00Z",
-    "updated_at": "2026-12-28T00:01:03Z",
-    "tags": [
-      "本地推理"
-    ],
-    "latest_release": "v1.2.0",
-    "growth_7d": null,
-    "rank": 12
-  },
-  {
-    "full_name": "Panniantong/Agent-Reach",
-    "description": "Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees.",
-    "stars": 126690,
-    "forks": 11478,
-    "created_at": "2026-02-24T02:10:24Z",
-    "updated_at": "2026-12-28T00:42:44Z",
-    "tags": [
+      "topic:llm",
       "topic:ai-agent"
     ],
-    "latest_release": "v1.6.3",
-    "growth_7d": null,
-    "rank": 13
+    "latest_release": "v1.1.2",
+    "growth_7d": 1414,
+    "rank": 7
   },
   {
     "full_name": "career-ops-hq/career-ops",
     "description": "Open-source AI job search agent and job finder with a shared map of who's hiring: millions of job postings from tens of thousands of companies. Scores each job 1-5 against your CV, tailors an ATS-friendly resume and cover letter, preps interviews and tracks applications. You press Submit. Runs local",
-    "stars": 91026,
-    "forks": 16415,
+    "stars": 91361,
+    "forks": 16450,
     "created_at": "2026-04-04T18:21:18Z",
-    "updated_at": "2026-12-28T00:40:41Z",
+    "updated_at": "2026-12-29T01:06:47Z",
     "tags": [
       "topic:ai-agent"
     ],
     "latest_release": "career-ops-v2.0.0",
-    "growth_7d": null,
-    "rank": 14
-  },
-  {
-    "full_name": "mvanhorn/last30days-skill",
-    "description": "The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket & 15+ sources.",
-    "stars": 88141,
-    "forks": 7832,
-    "created_at": "2026-01-23T20:37:37Z",
-    "updated_at": "2026-12-28T00:35:58Z",
-    "tags": [
-      "topic:ai-agent"
-    ],
-    "latest_release": "v5.1.2",
-    "growth_7d": null,
-    "rank": 15
+    "growth_7d": 1200,
+    "rank": 8
   },
   {
     "full_name": "hugohe3/ppt-master",
     "description": "AI turns documents or topics into real, native PowerPoint decks—with native shapes, transitions and animations, data-backed charts and tables on demand, audio narration from speaker notes, and support for your own .pptx templates. · by Hugo He",
-    "stars": 87227,
-    "forks": 6693,
+    "stars": 87462,
+    "forks": 6714,
     "created_at": "2025-12-10T06:54:33Z",
-    "updated_at": "2026-12-28T00:42:34Z",
+    "updated_at": "2026-12-29T01:02:55Z",
     "tags": [
       "topic:ai-agent"
     ],
     "latest_release": "v8.3.0",
-    "growth_7d": null,
-    "rank": 16
+    "growth_7d": 1071,
+    "rank": 9
+  },
+  {
+    "full_name": "n8n-io/n8n",
+    "description": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
+    "stars": 215864,
+    "forks": 62032,
+    "created_at": "2019-06-22T09:24:21Z",
+    "updated_at": "2026-12-29T01:03:35Z",
+    "tags": [
+      "topic:mcp"
+    ],
+    "latest_release": null,
+    "growth_7d": 845,
+    "rank": 10
+  },
+  {
+    "full_name": "ggml-org/llama.cpp",
+    "description": "LLM inference in C/C++",
+    "stars": 141100,
+    "forks": 28045,
+    "created_at": "2023-03-10T18:58:00Z",
+    "updated_at": "2026-12-29T01:03:01Z",
+    "tags": [
+      "本地推理"
+    ],
+    "latest_release": "v1.2.0",
+    "growth_7d": 799,
+    "rank": 11
+  },
+  {
+    "full_name": "ollama/ollama",
+    "description": "Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models.",
+    "stars": 191752,
+    "forks": 19969,
+    "created_at": "2023-06-26T19:39:32Z",
+    "updated_at": "2026-12-29T00:02:33Z",
+    "tags": [
+      "topic:llm"
+    ],
+    "latest_release": "v0.40.26",
+    "growth_7d": 633,
+    "rank": 12
+  },
+  {
+    "full_name": "huggingface/transformers",
+    "description": "🤗 Transformers: the model-definition framework for state-of-the-art machine learning models in text, vision, audio, and multimodal models, for both inference and training.",
+    "stars": 170470,
+    "forks": 35648,
+    "created_at": "2018-10-29T13:56:00Z",
+    "updated_at": "2026-12-28T23:49:49Z",
+    "tags": [
+      "模型库"
+    ],
+    "latest_release": "v5.27.1",
+    "growth_7d": 295,
+    "rank": 13
+  },
+  {
+    "full_name": "langchain-ai/langchain",
+    "description": "The agent engineering platform.",
+    "stars": 151305,
+    "forks": 25409,
+    "created_at": "2022-10-17T02:58:36Z",
+    "updated_at": "2026-12-29T01:06:09Z",
+    "tags": [
+      "应用框架"
+    ],
+    "latest_release": "langchain-core==1.9.7",
+    "growth_7d": 185,
+    "rank": 14
+  },
+  {
+    "full_name": "Significant-Gravitas/AutoGPT",
+    "description": "AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access.",
+    "stars": 188801,
+    "forks": 45749,
+    "created_at": "2023-03-16T09:21:07Z",
+    "updated_at": "2026-12-29T00:58:26Z",
+    "tags": [
+      "topic:mcp"
+    ],
+    "latest_release": "autogpt-platform-beta-v0.12.27",
+    "growth_7d": 121,
+    "rank": 15
   },
   {
     "full_name": "openai/openai-python",
     "description": "The official Python library for the OpenAI API",
-    "stars": 32469,
-    "forks": 5247,
+    "stars": 32477,
+    "forks": 5250,
     "created_at": "2020-10-25T23:23:54Z",
-    "updated_at": "2026-12-27T21:33:33Z",
+    "updated_at": "2026-12-28T22:09:52Z",
     "tags": [
       "OpenAI SDK"
     ],
     "latest_release": "v3.76.1",
+    "growth_7d": 12,
+    "rank": 16
+  },
+  {
+    "full_name": "mvanhorn/last30days-skill",
+    "description": "The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket & 15+ sources.",
+    "stars": 88483,
+    "forks": 7856,
+    "created_at": "2026-01-23T20:37:37Z",
+    "updated_at": "2026-12-29T00:58:34Z",
+    "tags": [
+      "topic:ai-agent"
+    ],
+    "latest_release": "v5.1.2",
     "growth_7d": null,
     "rank": 17
   }
