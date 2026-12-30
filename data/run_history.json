@@ -302,5 +302,24 @@
     },
     "gemini_requests": 3,
     "success": false
+  },
+  {
+    "run_id": "52647679100",
+    "attempt": 1,
+    "trigger": "schedule",
+    "started_at": "2026-12-30T00:39:50Z",
+    "finished_at": "2026-12-30T00:40:36Z",
+    "steps": {
+      "collect": "success",
+      "label": "failed",
+      "integrity": "success",
+      "commit": "success",
+      "deploy": "success",
+      "verify": "success",
+      "finalize": "failure",
+      "github": "success"
+    },
+    "gemini_requests": 3,
+    "success": false
   }
 ]
