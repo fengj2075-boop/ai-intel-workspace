@@ -24,6 +24,18 @@
     "topic_candidate": false
   },
   {
+    "event_id": "84656b8f5d5f9ab12c6f23968ba9e99e6bf55450908f74854ea31668270a7d49",
+    "title_zh": "Gemini提供密码分析保护机制",
+    "title_en": "Gemini offers dedicated cryptanalysis safeguards",
+    "first_source_id": "blog-deepmind",
+    "first_seen_at": "2026-12-27T14:50:31Z",
+    "item_ids": [
+      "a696edd28276d6cb91fad21d5e7233102da96e3207a0570129ca6818d7a5b962"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
     "event_id": "2a5b7ae91a87b7650a82b98a8d84b7a4e15e4d584393fb3b650d8bdfc01b303f",
     "title_zh": "关于AI应做之事的讨论",
     "title_en": "Discussion on What AI Should Do",
