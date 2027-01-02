@@ -1,5 +1,17 @@
 [
   {
+    "event_id": "f8732728d0a7db296b963f2c386be2c11fbd17d9828a0ebf2ef3c86ab575bd3a",
+    "title_zh": "Codex云平台支持预览App",
+    "title_en": "Codex Cloud adds mobile app preview",
+    "first_source_id": "yt-openai",
+    "first_seen_at": "2026-12-30T22:48:47Z",
+    "item_ids": [
+      "669701af61e53229a7a79901ea6ffc99cc8da2f092af222c07bb6b3de9619af8"
+    ],
+    "status": "待核实",
+    "topic_candidate": false
+  },
+  {
     "event_id": "148619469a7afc5028e1d438d4e3889d2405afff07618ceb88777dcdb8162bce",
     "title_zh": "回顾AI在2026年的发展",
     "title_en": "Recapping AI development in 2026",
